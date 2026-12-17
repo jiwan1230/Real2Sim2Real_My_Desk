@@ -1,0 +1,23 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+MUJOCO_LOG.TXT
+*.egg-info/
+.venv/
+
+# large or private inputs, not published
+capture/
+recon/
+withheld_test/
+sim/third_party/
+sim/loop_variants/
+sim/render_v1/
+*.MOV
+*.npz
+*.h5
+*.pt
+*.db
+*.ply
+real/**/*.png
+real/**/*.jpg
