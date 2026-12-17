@@ -1,0 +1,132 @@
+{
+  "identity": "White handheld keyboard cleaning brush with a cylindrical plastic handle and cream nylon bristles; brand unknown.",
+  "notes": "Shortened and narrowed the handle, reduced the holder's bulky profile, and added its raised rear strip. Extended the bristles slightly to match the photographed tips; the stated dense-cloud footprint appears to exclude much of the handle.",
+  "parts": [
+    {
+      "name": "head_holder",
+      "type": "box",
+      "size": [0.037, 0.0028, 0.0105],
+      "pos": [0, 0.005, 0.0135],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "holder_left_end",
+      "type": "capsule",
+      "size": [0.0028],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.037, 0.005, 0.0058, -0.037, 0.005, 0.0212],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "holder_right_end",
+      "type": "capsule",
+      "size": [0.0028],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.037, 0.005, 0.0058, 0.037, 0.005, 0.0212],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "holder_rear_strip",
+      "type": "box",
+      "size": [0.0305, 0.0024, 0.009],
+      "pos": [0, 0.0095, 0.020],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.84, 0.88, 1]
+    },
+    {
+      "name": "handle_mount",
+      "type": "ellipsoid",
+      "size": [0.0115, 0.0048, 0.0105],
+      "pos": [0, 0.0125, 0.014],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.84, 0.88, 1]
+    },
+    {
+      "name": "handle_collar",
+      "type": "cylinder",
+      "size": [0.0068],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0, 0.016, 0.01, 0, 0.0205, 0.01],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "handle",
+      "type": "capsule",
+      "size": [0.0058],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0, 0.020, 0.009, 0, 0.1085, 0.009],
+      "rgba": [0.84, 0.84, 0.88, 1]
+    },
+    {
+      "name": "bristle_bundle_1",
+      "type": "box",
+      "size": [0.0053, 0.016, 0.0105],
+      "pos": [-0.033, -0.012, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.85, 0.85, 0.81, 1]
+    },
+    {
+      "name": "bristle_bundle_2",
+      "type": "box",
+      "size": [0.0053, 0.0165, 0.0105],
+      "pos": [-0.022, -0.0125, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.89, 0.89, 0.85, 1]
+    },
+    {
+      "name": "bristle_bundle_3",
+      "type": "box",
+      "size": [0.0053, 0.0165, 0.0105],
+      "pos": [-0.011, -0.0125, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.87, 0.87, 0.83, 1]
+    },
+    {
+      "name": "bristle_bundle_4",
+      "type": "box",
+      "size": [0.0053, 0.0165, 0.0105],
+      "pos": [0, -0.0125, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.90, 0.90, 0.86, 1]
+    },
+    {
+      "name": "bristle_bundle_5",
+      "type": "box",
+      "size": [0.0053, 0.0165, 0.0105],
+      "pos": [0.011, -0.0125, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.87, 0.87, 0.83, 1]
+    },
+    {
+      "name": "bristle_bundle_6",
+      "type": "box",
+      "size": [0.0053, 0.0165, 0.0105],
+      "pos": [0.022, -0.0125, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.89, 0.89, 0.85, 1]
+    },
+    {
+      "name": "bristle_bundle_7",
+      "type": "box",
+      "size": [0.0053, 0.016, 0.0105],
+      "pos": [0.033, -0.012, 0.0105],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.85, 0.85, 0.81, 1]
+    }
+  ]
+}

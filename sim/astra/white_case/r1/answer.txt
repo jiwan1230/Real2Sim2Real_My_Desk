@@ -1,0 +1,132 @@
+{
+  "identity": "Small white plastic storage case or tray with translucent raised sides; exact purpose and brand unclear.",
+  "notes": "Replaced the solid ellipsoid with a flat rounded base and thin raised walls, preserving the footprint centre and an open interior for grasping. Dimensions are approximately 158 × 60 × 35 mm; corner curvature and translucent material are approximated.",
+  "parts": [
+    {
+      "name": "base_middle",
+      "type": "box",
+      "size": [0.064, 0.027, 0.003],
+      "pos": [0, 0, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "base_cross",
+      "type": "box",
+      "size": [0.076, 0.015, 0.003],
+      "pos": [0, 0, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "base_corner_pp",
+      "type": "cylinder",
+      "size": [0.012, 0.003],
+      "pos": [0.064, 0.015, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "base_corner_pn",
+      "type": "cylinder",
+      "size": [0.012, 0.003],
+      "pos": [0.064, -0.015, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "base_corner_np",
+      "type": "cylinder",
+      "size": [0.012, 0.003],
+      "pos": [-0.064, 0.015, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "base_corner_nn",
+      "type": "cylinder",
+      "size": [0.012, 0.003],
+      "pos": [-0.064, -0.015, 0.003],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.9, 0.89, 1]
+    },
+    {
+      "name": "wall_positive_y",
+      "type": "box",
+      "size": [0.064, 0.0013, 0.015],
+      "pos": [0, 0.0266, 0.0198],
+      "euler_deg": [-8, 0, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_negative_y",
+      "type": "box",
+      "size": [0.064, 0.0013, 0.015],
+      "pos": [0, -0.0266, 0.0198],
+      "euler_deg": [8, 0, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_positive_x",
+      "type": "box",
+      "size": [0.0013, 0.015, 0.015],
+      "pos": [0.0756, 0, 0.0198],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_negative_x",
+      "type": "box",
+      "size": [0.0013, 0.015, 0.015],
+      "pos": [-0.0756, 0, 0.0198],
+      "euler_deg": [0, -8, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_corner_pp",
+      "type": "box",
+      "size": [0.0096, 0.0013, 0.015],
+      "pos": [0.0698, 0.0208, 0.0198],
+      "euler_deg": [0, 0, -45],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_corner_pn",
+      "type": "box",
+      "size": [0.0096, 0.0013, 0.015],
+      "pos": [0.0698, -0.0208, 0.0198],
+      "euler_deg": [0, 0, 45],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_corner_np",
+      "type": "box",
+      "size": [0.0096, 0.0013, 0.015],
+      "pos": [-0.0698, 0.0208, 0.0198],
+      "euler_deg": [0, 0, 45],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    },
+    {
+      "name": "wall_corner_nn",
+      "type": "box",
+      "size": [0.0096, 0.0013, 0.015],
+      "pos": [-0.0698, -0.0208, 0.0198],
+      "euler_deg": [0, 0, -45],
+      "fromto": [],
+      "rgba": [0.84, 0.89, 0.9, 0.55]
+    }
+  ]
+}

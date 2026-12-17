@@ -1,0 +1,416 @@
+{
+ "object": "car_key",
+ "model": "gpt-6-astra",
+ "effort": "medium",
+ "round": 2,
+ "frame": {
+  "origin": [
+   0.285,
+   -0.014,
+   0.0
+  ],
+  "yaw_deg": -46.0
+ },
+ "identity": "Black four-button folding car-key remote with a silver split key ring; brand uncertain.",
+ "notes": "Reduced housing thickness and width, flattened the rounded ends, and added the exposed silver end insert. Slightly shortened the ring overhang while retaining its upright tilt and approximately 23 mm maximum height; the overall footprint centre is preserved.",
+ "parts": [
+  {
+   "name": "housing_core",
+   "type": "box",
+   "size": [
+    0.025,
+    0.014,
+    0.007
+   ],
+   "pos": [
+    0.003,
+    0,
+    0.007
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.055,
+    0.06,
+    0.07,
+    1
+   ]
+  },
+  {
+   "name": "housing_ring_end",
+   "type": "ellipsoid",
+   "size": [
+    0.007,
+    0.014,
+    0.007
+   ],
+   "pos": [
+    -0.022,
+    0,
+    0.007
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.055,
+    0.06,
+    0.07,
+    1
+   ]
+  },
+  {
+   "name": "housing_pivot_end",
+   "type": "ellipsoid",
+   "size": [
+    0.007,
+    0.014,
+    0.007
+   ],
+   "pos": [
+    0.028,
+    0,
+    0.007
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.055,
+    0.06,
+    0.07,
+    1
+   ]
+  },
+  {
+   "name": "raised_face",
+   "type": "ellipsoid",
+   "size": [
+    0.024,
+    0.012,
+    0.001
+   ],
+   "pos": [
+    -0.001,
+    0,
+    0.014
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.07,
+    0.075,
+    0.085,
+    1
+   ]
+  },
+  {
+   "name": "rubber_button_bank",
+   "type": "box",
+   "size": [
+    0.0175,
+    0.009,
+    0.0004
+   ],
+   "pos": [
+    -0.002,
+    0,
+    0.0149
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.085,
+    0.09,
+    0.1,
+    1
+   ]
+  },
+  {
+   "name": "silver_pivot",
+   "type": "cylinder",
+   "size": [
+    0.0031,
+    0.0004
+   ],
+   "pos": [
+    0.027,
+    0,
+    0.014
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.74,
+    0.75,
+    0.73,
+    1
+   ]
+  },
+  {
+   "name": "silver_end_insert",
+   "type": "box",
+   "size": [
+    0.0006,
+    0.0068,
+    0.0035
+   ],
+   "pos": [
+    0.0337,
+    0,
+    0.0068
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.65,
+    0.66,
+    0.64,
+    1
+   ]
+  },
+  {
+   "name": "ring_01",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.028,
+    0,
+    0.0115,
+    -0.031953,
+    0.002893,
+    0.019553
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_02",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.031953,
+    0.002893,
+    0.019553,
+    -0.040837,
+    0.003607,
+    0.021542
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_03",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.040837,
+    0.003607,
+    0.021542,
+    -0.04796,
+    0.001605,
+    0.015969
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_04",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.04796,
+    0.001605,
+    0.015969,
+    -0.04796,
+    -0.001605,
+    0.007031
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_05",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.04796,
+    -0.001605,
+    0.007031,
+    -0.040837,
+    -0.003607,
+    0.001458
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_06",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.040837,
+    -0.003607,
+    0.001458,
+    -0.031953,
+    -0.002893,
+    0.003447
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  },
+  {
+   "name": "ring_07",
+   "type": "capsule",
+   "size": [
+    0.0009
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.031953,
+    -0.002893,
+    0.003447,
+    -0.028,
+    0,
+    0.0115
+   ],
+   "rgba": [
+    0.72,
+    0.73,
+    0.75,
+    1
+   ]
+  }
+ ]
+}

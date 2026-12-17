@@ -1,0 +1,114 @@
+{
+  "identity": "Black ergonomic right-handed wireless mouse, likely a Logitech M500/M705-style design; exact model uncertain.",
+  "notes": "Moved and shortened the thumb rest, raised the side buttons and front controls, and reshaped the palm hump toward the rear with a higher left shoulder. Dimensions and model identification remain approximate from the supplied views.",
+  "parts": [
+    {
+      "name": "bottom_shell",
+      "type": "ellipsoid",
+      "size": [0.0295, 0.0475, 0.006],
+      "pos": [0.002, 0, 0.006],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.025, 0.029, 0.033, 1]
+    },
+    {
+      "name": "palm_shell",
+      "type": "ellipsoid",
+      "size": [0.029, 0.0385, 0.019],
+      "pos": [0.002, -0.01, 0.026],
+      "euler_deg": [-12, 12, 0],
+      "fromto": [],
+      "rgba": [0.055, 0.063, 0.071, 1]
+    },
+    {
+      "name": "lower_rear_shell",
+      "type": "ellipsoid",
+      "size": [0.0285, 0.032, 0.013],
+      "pos": [0.003, -0.014, 0.015],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.038, 0.045, 0.051, 1]
+    },
+    {
+      "name": "front_shell",
+      "type": "ellipsoid",
+      "size": [0.028, 0.025, 0.015],
+      "pos": [0.002, 0.022, 0.022],
+      "euler_deg": [-8, 5, 0],
+      "fromto": [],
+      "rgba": [0.035, 0.042, 0.047, 1]
+    },
+    {
+      "name": "thumb_rest",
+      "type": "ellipsoid",
+      "size": [0.010, 0.023, 0.004],
+      "pos": [-0.025, 0.003, 0.0045],
+      "euler_deg": [0, 0, -8],
+      "fromto": [],
+      "rgba": [0.048, 0.056, 0.063, 1]
+    },
+    {
+      "name": "left_click",
+      "type": "ellipsoid",
+      "size": [0.0135, 0.022, 0.003],
+      "pos": [-0.0115, 0.027, 0.036],
+      "euler_deg": [-12, 5, -2],
+      "fromto": [],
+      "rgba": [0.043, 0.051, 0.057, 1]
+    },
+    {
+      "name": "right_click",
+      "type": "ellipsoid",
+      "size": [0.0125, 0.022, 0.003],
+      "pos": [0.016, 0.027, 0.0335],
+      "euler_deg": [-12, 8, 2],
+      "fromto": [],
+      "rgba": [0.039, 0.047, 0.053, 1]
+    },
+    {
+      "name": "wheel",
+      "type": "cylinder",
+      "size": [0.006, 0.003],
+      "pos": [0.004, 0.0335, 0.038],
+      "euler_deg": [0, 90, 0],
+      "fromto": [],
+      "rgba": [0.105, 0.114, 0.12, 1]
+    },
+    {
+      "name": "wheel_center_tread",
+      "type": "cylinder",
+      "size": [0.0063, 0.0021],
+      "pos": [0.004, 0.0335, 0.038],
+      "euler_deg": [0, 90, 0],
+      "fromto": [],
+      "rgba": [0.029, 0.034, 0.038, 1]
+    },
+    {
+      "name": "top_button",
+      "type": "box",
+      "size": [0.003, 0.0032, 0.001],
+      "pos": [0.004, 0.018, 0.040],
+      "euler_deg": [-10, 5, 0],
+      "fromto": [],
+      "rgba": [0.025, 0.03, 0.034, 1]
+    },
+    {
+      "name": "thumb_button_front",
+      "type": "ellipsoid",
+      "size": [0.002, 0.0075, 0.0025],
+      "pos": [-0.0265, 0.026, 0.035],
+      "euler_deg": [-10, 0, -8],
+      "fromto": [],
+      "rgba": [0.065, 0.079, 0.086, 1]
+    },
+    {
+      "name": "thumb_button_rear",
+      "type": "ellipsoid",
+      "size": [0.002, 0.0065, 0.0025],
+      "pos": [-0.027, 0.0115, 0.037],
+      "euler_deg": [-6, 0, 0],
+      "fromto": [],
+      "rgba": [0.060, 0.072, 0.079, 1]
+    }
+  ]
+}

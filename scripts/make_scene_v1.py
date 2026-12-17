@@ -16,10 +16,14 @@ from pathlib import Path
 
 import numpy as np
 
+ROOT = Path(__file__).resolve().parents[1]
 DESK_YAW = -4.01  # front edge y = -0.1643 - 0.0701 x (dense cloud, 3.8 mm residual)
 FLOOR_Z = -0.73   # assumed desk height, floor not reconstructed
 
 WHITE, BLACK, DARK = [0.93, 0.93, 0.91, 1], [0.06, 0.06, 0.07, 1], [0.15, 0.16, 0.19, 1]
+# thin wires pass through each other under MuJoCo's default soft contact (solref 0.02):
+# stiffer contacts for the hooks and the hanging chain (timeconst >= 2 x timestep)
+WIRE_SOLREF, WIRE_SOLIMP = [0.004, 1], [0.95, 0.99, 0.0005]
 FABRIC, METAL = [0.56, 0.59, 0.65, 1], [0.72, 0.73, 0.75, 1]
 
 
@@ -29,6 +33,46 @@ def box(size, pos=(0, 0, 0), **kw):
 
 def rod(a, b, r, **kw):
     return {"type": "capsule", "size": [r], "fromto": list(a) + list(b), **kw}
+
+
+def loop(centre, semi, wire, plane="yz", n=12, name="loop", **kw):
+    """Closed ring of capsules (an oval with semi-axes semi = (a, b)) in the yz or xz plane."""
+    c = np.asarray(centre, float)
+    t = 2 * np.pi * np.arange(n + 1) / n
+    u, v = semi[0] * np.cos(t), semi[1] * np.sin(t)
+    pts = [c + (np.array([0, a, b]) if plane == "yz" else np.array([a, 0, b])) for a, b in zip(u, v)]
+    return [rod(pts[i], pts[i + 1], wire, name=f"{name}{i}", **kw) for i in range(n)]
+
+
+def hollow_tumbler(prof, n=24, wall=0.0035, floor=0.010, rim=0.008):
+    """Open tumbler: a floor disc and n flat wall facets on the tapered profile, plus a
+    steel liner inside that is drawn but takes no contacts. prof = Astra's stacked cylinders."""
+    cyl = [p for p in prof["parts"] if p["type"] == "cylinder"]
+    r0, r1 = cyl[0]["size"][0], max(p["size"][0] for p in cyl)
+    H = max(p["pos"][2] + p["size"][1] for p in cyl)
+    k = (r1 - r0) / H
+    t = np.arctan(k)
+    black, steel, lip = cyl[1]["rgba"], [0.62, 0.6, 0.56, 1], [0.72, 0.71, 0.68, 1]
+    parts = [{"type": "cylinder", "size": [r0 - wall + 0.0005, floor / 2], "pos": [0, 0, floor / 2], "name": "floor", "rgba": black}]
+    for band, (za, zb, rgba) in enumerate(((0, H - rim, black), (H - rim, H, lip))):
+        zc, length = (za + zb) / 2, (zb - za) / np.cos(t)
+        r_mid = r0 + k * zc - wall / 2
+        width = 2 * (r_mid + wall / 2) * np.tan(np.pi / n) * 1.03
+        for j in range(n):
+            ph = 2 * np.pi * j / n
+            x_ax = [np.cos(t) * np.cos(ph), np.cos(t) * np.sin(ph), -np.sin(t)]
+            y_ax = [-np.sin(ph), np.cos(ph), 0]
+            parts.append({"type": "box", "size": [wall / 2, width / 2, length / 2], "pos": [r_mid * np.cos(ph), r_mid * np.sin(ph), zc],
+                          "xyaxes": x_ax + y_ax, "name": f"wall{band}_{j}", "rgba": rgba})
+    zc, length = (floor + H) / 2, (H - floor) / np.cos(t)
+    r_in = r0 + k * zc - wall - 0.0003
+    width = 2 * r_in * np.tan(np.pi / n) * 1.03
+    for j in range(n):
+        ph = 2 * np.pi * j / n
+        parts.append({"type": "box", "size": [0.0002, width / 2, length / 2], "pos": [r_in * np.cos(ph), r_in * np.sin(ph), zc],
+                      "xyaxes": [np.cos(t) * np.cos(ph), np.cos(t) * np.sin(ph), -np.sin(t), -np.sin(ph), np.cos(ph), 0],
+                      "name": f"liner{j}", "rgba": steel, "collide": False})
+    return parts
 
 
 def desk_top():
@@ -135,8 +179,9 @@ def desk_items():
     add("wrist_rest", [box([0.445, 0.085, 0.019], (0, 0, 0.0095))], 0.25, [0.8, 0.64, 0.41, 1], pos=(0.024, 0.170, 0))
     add("mouse", [{"type": "ellipsoid", "size": [0.042, 0.062, 0.0235], "pos": [0, 0, 0.0235]}], 0.141, BLACK, pos=(0.333, 0.205, 0.003))
     add("notebook", [box([0.128, 0.140, 0.018], (0, 0, 0.009))], 0.25, [0.1, 0.1, 0.1, 1], pos=(-0.266, 0.280, 0))
-    add("tumbler", [{"type": "cylinder", "size": [0.0445, 0.083], "pos": [0, 0, 0.083]}], 0.35, [0.2, 0.2, 0.21, 1],
-        "hollow mesh later (open top); solid cylinder for grasping now", pos=(0.369, -0.018, 0))
+    # tapered profile from Astra (sim/astra/tumbler/r2), built hollow with an open top
+    prof = json.loads((ROOT / "sim/astra/tumbler/r2/result.json").read_text())
+    add("tumbler", hollow_tumbler(prof), 0.35, [0.065, 0.07, 0.08, 1], "same (hollow, open top)", pos=(0.369, -0.018, 0))
     for nm, c, yaw, rgba in (("pen_green", (0.137, 0.062), -66, [0.5, 0.65, 0.6, 1]), ("pen_gray", (0.163, 0.062), -70, [0.6, 0.6, 0.6, 1]),
                              ("pen_blue", (0.210, 0.057), -86, [0.2, 0.55, 0.85, 1])):
         # square section so pens do not roll (real ones have clips and hex grips)
@@ -192,16 +237,45 @@ def soft_and_hanging():
                          + stems + band,
                 "later": "free rigid body (cups + band) leaning on the partition; headband slider and cup swivel as joints"})
     # dense cloud: tray x 0.633-0.665, y -0.240..-0.011, z 0.362-0.395; hook pegs every 4.3 cm
-    hooks = [rod((0.660, y, 0.338), (0.645, y, 0.346), 0.004, name=f"hook{i + 1}") for i, y in enumerate(-0.016 - 0.043 * np.arange(6))]
-    out.append({"name": "hook_shelf", "class": "static", "pos": [0, 0, 0], "rgba": WHITE,
+    # J hooks: the arm rises away from the plate and the tip turns up (photos B/03602, B/04035)
+    hook_y = -0.016 - 0.043 * np.arange(6)
+    hooks = sum(([rod((0.663, y, 0.337), (0.642, y, 0.345), 0.0025, name=f"hook{i + 1}_arm"),
+                  rod((0.642, y, 0.345), (0.636, y, 0.355), 0.0025, name=f"hook{i + 1}_tip")] for i, y in enumerate(hook_y)), [])
+    out.append({"name": "hook_shelf", "class": "static", "pos": [0, 0, 0], "rgba": WHITE, "solref": WIRE_SOLREF, "solimp": WIRE_SOLIMP,
                 "parts": [box([0.032, 0.232, 0.033], (0.649, -0.1255, 0.3785), name="tray"),
                           box([0.012, 0.225, 0.03], (0.659, -0.1255, 0.350), name="bar")] + hooks,
                 "later": "same; open tray with thin walls if objects are put in it"})
-    out.append({"name": "airpods_case", "class": "hanging", "pos": [0, 0, 0], "rgba": [0.95, 0.95, 0.95, 1],
-                "parts": [box([0.025, 0.055, 0.052], (0.6535, -0.1045, 0.2375), name="case"),
-                          rod((0.654, -0.104, 0.264), (0.652, -0.102, 0.336), 0.004, name="carabiner", rgba=METAL)],
-                "later": "ball joint at hook 3 (y = -0.102, z = 0.338)"})
+    out += airpods_chain(hook_y[2])
     return out
+
+
+def airpods_chain(y, x=0.6485):
+    """AirPods case hanging from hook 3 as linked free bodies: S-biner on the hook arm, split
+    ring through the biner's lower loop and through the eyelet on the case's top. Loops
+    alternate between the yz and xz planes so each passes through the next. Heights are
+    set so each link rests on the one above (dense cloud: case z 0.205-0.265)."""
+    rw, rr, re = 0.002, 0.0013, 0.0015       # wire radii: biner, ring, eyelet
+    hl, a, R, Re = 0.031, 0.0075, 0.008, 0.004
+    arm_z = 0.337 + (0.663 - x) / 0.021 * 0.008
+    top = arm_z + 0.0025 + rw                # biner's top wire rests on the hook arm
+    zb = top - hl                            # biner centre (two loops of wire height hl)
+    bot = top - 2 * hl
+    zr = bot + rw + rr - R                   # ring centre: its top wire rests on the biner's bottom wire
+    ze = zr - R + rr + re - Re               # eyelet centre
+    case_top = ze - Re - re + 0.0007
+    metal = METAL
+    stiff = {"solref": WIRE_SOLREF, "solimp": WIRE_SOLIMP}
+    return [
+        {"name": "carabiner", "class": "free", "pos": [x, y, zb], "mass": 0.008, "rgba": metal, **stiff,
+         "parts": loop((0, 0, hl / 2), (a, hl / 2), rw, name="top") + loop((0, 0, -hl / 2), (a, hl / 2), rw, name="bottom"),
+         "later": "same (rigid S-biner, gates closed)"},
+        {"name": "key_ring", "class": "free", "pos": [x, y, zr], "mass": 0.003, "rgba": metal, **stiff,
+         "parts": loop((0, 0, 0), (R, R), rr, plane="xz", n=14, name="ring"), "later": "same"},
+        {"name": "airpods_case", "class": "free", "pos": [x, y, case_top - 0.030], "mass": 0.06, "rgba": [0.95, 0.95, 0.95, 1], **stiff,
+         "parts": [box([0.024, 0.046, 0.060], name="case")]
+                  + loop((0, 0, 0.030 + Re + re - 0.0007), (Re, Re), re, n=10, name="eyelet", rgba=[0.85, 0.87, 0.9, 1]),
+         "later": "same"},
+    ]
 
 
 def electronics():
@@ -216,7 +290,7 @@ def electronics():
                    rod((-0.84, 0.50, 0.04), (-0.78, 0.66, 0.02), 0.003, name="brick_back"),
                    rod((-0.80, 0.44, 0.05), (-0.62, 0.30, 0.15), 0.0025, name="hub_laptop"),
                    rod((-0.90, 0.38, 0.03), (-0.98, 0.20, 0.01), 0.003, name="to_sill"),
-                   rod((-0.26, -0.01, 0.01), (-0.22, 0.03, 0.004), 0.002, name="power_bank_loop", rgba=WHITE)],
+                   ],
          "later": "VBD rods in Newton (approx paths, visual only now)"},
     ]
 
@@ -232,11 +306,40 @@ def robot_pedestal(front_y, width=0.16, depth=0.14):
             "later": "same (a real setup would clamp the PiPER to the desk edge instead)"}
 
 
+SIZE_LEN = {"box": 3, "ellipsoid": 3, "sphere": 1, "cylinder": 2, "capsule": 2}
+
+
+def apply_astra(objects):
+    """Replace parts with Astra's refined shapes (sim/astra/<name>.json from astra_shape.py).
+    The pose is the packet frame, which is the measured pose for posed objects."""
+    for o in objects:
+        f = ROOT / "sim/astra" / f"{o['name']}.json"
+        if not f.exists():
+            continue
+        a = json.loads(f.read_text())
+        parts = []
+        for p in a["parts"]:
+            q = {"type": p["type"], "name": p["name"], "size": p["size"], "rgba": p["rgba"]}
+            want = 1 if p["fromto"] else SIZE_LEN[p["type"]]
+            if len(p["size"]) != want:
+                raise ValueError(f"{o['name']}/{p['name']}: {p['type']} needs {want} sizes, got {p['size']}")
+            if p["fromto"]:
+                q["fromto"] = p["fromto"]
+            else:
+                q["pos"] = p["pos"]
+                if any(p["euler_deg"]):
+                    q["euler_deg"] = p["euler_deg"]
+            parts.append(q)
+        o.update(pos=a["frame"]["origin"], yaw_deg=a["frame"]["yaw_deg"], parts=parts, identity=a["identity"],
+                 shape_source=f"astra {a['model']} round {a['round']}")
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "sim/scene_v1.json")
     front_y = -0.1643
     objects = ([desk_top()] + partitions() + monitors() + laptop() + electronics() + soft_and_hanging() + desk_items()
                + [robot_pedestal(front_y)])
+    apply_astra(objects)
     scene = {
         "frame": "desk frame: origin ChArUco board centre, X right, Y towards the monitors, Z up, metres",
         "robot": {"model": "agilex_piper (mujoco_menagerie c78175e)", "pos": [0.0, front_y - 0.04, 0.0], "yaw_deg": 90 + DESK_YAW,

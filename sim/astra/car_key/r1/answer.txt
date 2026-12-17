@@ -1,0 +1,132 @@
+{
+  "identity": "Black four-button folding car key fob with a silver split key ring; brand uncertain.",
+  "notes": "Shortened and rounded the housing, added the raised button panel and silver pivot, and replaced the solid ring with an open, tilted loop. Ring tilt and hidden underside geometry are approximate; dimensions are inferred from the supplied views.",
+  "parts": [
+    {
+      "name": "housing_core",
+      "type": "box",
+      "size": [0.025, 0.015, 0.008],
+      "pos": [0.003, 0, 0.008],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.055, 0.06, 0.07, 1]
+    },
+    {
+      "name": "housing_ring_end",
+      "type": "capsule",
+      "size": [0.008],
+      "pos": [-0.022, 0, 0.008],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.022, -0.007, 0.008, -0.022, 0.007, 0.008],
+      "rgba": [0.055, 0.06, 0.07, 1]
+    },
+    {
+      "name": "housing_pivot_end",
+      "type": "capsule",
+      "size": [0.008],
+      "pos": [0.028, 0, 0.008],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.028, -0.007, 0.008, 0.028, 0.007, 0.008],
+      "rgba": [0.055, 0.06, 0.07, 1]
+    },
+    {
+      "name": "raised_face",
+      "type": "ellipsoid",
+      "size": [0.025, 0.013, 0.0014],
+      "pos": [-0.001, 0, 0.016],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.075, 0.08, 0.09, 1]
+    },
+    {
+      "name": "rubber_button_bank",
+      "type": "box",
+      "size": [0.018, 0.009, 0.0005],
+      "pos": [-0.002, 0, 0.017],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.085, 0.09, 0.10, 1]
+    },
+    {
+      "name": "silver_pivot",
+      "type": "cylinder",
+      "size": [0.0031, 0.00045],
+      "pos": [0.028, 0, 0.0161],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.68, 0.69, 0.67, 1]
+    },
+    {
+      "name": "ring_01",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.030282, 0.001614, 0.014761],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.0287, 0, 0.0113, -0.031863, 0.003227, 0.018221],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_02",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.035682, 0.003896, 0.019655],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.031863, 0.003227, 0.018221, -0.0395, 0.004564, 0.021088],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_03",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.043318, 0.003896, 0.019655],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.0395, 0.004564, 0.021088, -0.047137, 0.003227, 0.018221],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_04",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.048718, 0.001614, 0.014761],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.047137, 0.003227, 0.018221, -0.0503, 0, 0.0113],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_05",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.048718, -0.001614, 0.007839],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.0503, 0, 0.0113, -0.047137, -0.003227, 0.004379],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_06",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.043318, -0.003896, 0.002946],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.047137, -0.003227, 0.004379, -0.0395, -0.004564, 0.001512],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_07",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.035682, -0.003896, 0.002946],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.0395, -0.004564, 0.001512, -0.031863, -0.003227, 0.004379],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    },
+    {
+      "name": "ring_08",
+      "type": "capsule",
+      "size": [0.001],
+      "pos": [-0.030282, -0.001614, 0.007839],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.031863, -0.003227, 0.004379, -0.0287, 0, 0.0113],
+      "rgba": [0.72, 0.73, 0.75, 1]
+    }
+  ]
+}

@@ -12,6 +12,7 @@ Classes:
     visual      fixed, no collision (cables, background)
     hinge       body on a hinge joint, e.g. the laptop lid: needs "hinge": {"pos", "axis", "range_deg"}
 Part "size" follows MuJoCo: box half extents, cylinder/capsule [radius, half length].
+A part with "collide": false is drawn but takes no contacts.
 Cameras named after a COLMAP image get that image's pose and field of view, for
 render-vs-photo checks.
 
@@ -55,6 +56,8 @@ def part_volume(p):
 
 def geom_xml(obj, i, p, mass):
     con, aff, group = CLASS_STYLE[obj["class"]]
+    if p.get("collide") is False:  # appearance only, e.g. the steel liner inside the tumbler
+        con, aff = 0, 0
     attrs = {
         "name": f"{obj['name']}/{p.get('name', i)}", "type": p["type"], "size": fmt(p["size"]),
         "rgba": fmt(p.get("rgba", obj.get("rgba", [0.7, 0.7, 0.7, 1]))),
@@ -72,6 +75,9 @@ def geom_xml(obj, i, p, mass):
         attrs["mass"] = f"{mass:.6g}"
     if "friction" in obj:
         attrs["friction"] = fmt(obj["friction"])
+    for key in ("solref", "solimp"):  # stiffer contacts for thin wire parts (hooks, rings)
+        if key in obj:
+            attrs[key] = fmt(obj[key])
     return "<geom " + " ".join(f"{k}={quoteattr(str(v))}" for k, v in attrs.items()) + "/>"
 
 
