@@ -1,0 +1,150 @@
+{
+  "summary": "The scene captures the desk layout and most object poses reasonably well. The largest contact and grasping discrepancies are the lens cloth, keyboard brush, and headphones, followed by several overly thick or simplified objects.",
+  "missing": [],
+  "issues": [
+    {
+      "object": "lens_cloth",
+      "kind": "shape",
+      "severity": 5,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The render substitutes rounded, inflated lobes for a thin, loosely folded cloth, creating a substantially wrong contact surface and grasp volume.",
+      "fix": "Replace the ellipsoids with a thin folded sheet mesh matching the photographed footprint, with irregular corners and localized creases rather than a domed body."
+    },
+    {
+      "object": "keyboard_brush",
+      "kind": "shape",
+      "severity": 5,
+      "images": ["region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The brush head consists of large rounded fingers instead of a rectangular bank of fine bristles. The gaps and rounded ends substantially change its contact geometry.",
+      "fix": "Use a thin rectangular head with closely spaced narrow bristle bundles; approximate collision with a shallow rectangular bristle envelope rather than separate large ellipsoids."
+    },
+    {
+      "object": "headphones",
+      "kind": "missing_part",
+      "severity": 5,
+      "images": ["region_right_2.jpg", "region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The real headphones are enclosed in a dark protective carrier with a broad connecting flap and flattened lower lobes. The render shows exposed oval earcups and an extra-looking central oval, producing the wrong outer envelope.",
+      "fix": "Add the carrier around the earcups, including its broad upper flap and flattened lower edges; fit the combined silhouette to both partition views."
+    },
+    {
+      "object": "headphones",
+      "kind": "resting",
+      "severity": 4,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The real carrier rests on the desktop and leans against the partition. The rendered headphones appear suspended against the wall, without the same broad bottom support.",
+      "fix": "After adding the carrier, lower and tilt the assembly until its lower edges contact the desk and its rear surface leans against the partition."
+    },
+    {
+      "object": "laptop",
+      "kind": "missing_part",
+      "severity": 3,
+      "images": ["region_left_1.jpg"],
+      "problem": "The visible laptop deck is a featureless slab; the raised keyboard key surfaces are absent. These are physical surface features, beyond the omitted legends or texture.",
+      "fix": "Add a shallow recessed keyboard area and low-profile key geometry approximately 1–2 mm above the deck, matching the photographed keyboard footprint."
+    },
+    {
+      "object": "wrist_rest",
+      "kind": "size",
+      "severity": 3,
+      "images": ["region_centre_1.jpg", "region_centre_2.jpg", "region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The rendered rest looks thicker and more heavily rounded than the thin bamboo board, especially along its front edge; the excess appears approximately 4–7 mm.",
+      "fix": "Reduce vertical thickness by approximately 4–7 mm while keeping the bottom on the desk, and reduce the edge bevel to a small radius."
+    },
+    {
+      "object": "notebook",
+      "kind": "size",
+      "severity": 3,
+      "images": ["region_left_1.jpg", "region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The rendered page block and covers form a noticeably thicker slab than the photographed notebook, by roughly 3–5 mm.",
+      "fix": "Reduce the page-block thickness by approximately 3–5 mm, retain thin separate covers, and keep the bottom cover in contact with the desk."
+    },
+    {
+      "object": "pen_green",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_centre_1.jpg", "region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered pen has a bulky, nearly uniform barrel and a large exposed cone. The real pen has a slimmer cap/barrel assembly and a more compact end profile.",
+      "fix": "Reduce the thickest barrel sections by approximately 1–2 mm in diameter and model the photographed cap and short tapered end explicitly."
+    },
+    {
+      "object": "pen_gray",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The render gives the pen a thick, smooth cylindrical body and a conspicuous pointed cone; the photo shows a slimmer body with a narrow cap/clip profile.",
+      "fix": "Slim the barrel by approximately 1–2 mm, shorten the exposed cone, and reproduce the cap and clip silhouette."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered case is an angular block with broad flat chamfers. The real case has substantially rounder corners and a rounded protective shell.",
+      "fix": "Increase corner curvature and round the front-to-side transitions; include the shell's small lower protrusion in the outer collision envelope."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "orientation",
+      "severity": 2,
+      "images": ["region_partition_2.jpg"],
+      "problem": "The real hanging case is visibly tilted, while the rendered case hangs nearly upright; the difference is approximately 15–20 degrees in this view.",
+      "fix": "Rotate the case approximately 15–20 degrees to match the photographed tilt, retaining attachment at the upper ring."
+    },
+    {
+      "object": "note_dell",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_right_1.jpg", "region_right_2.jpg", "region_partition_1.jpg"],
+      "problem": "The note is modeled as a flat rectangle, whereas the real sheet curls outward from the monitor, particularly at the lower edge.",
+      "fix": "Replace the box with a thin curved sheet, keeping the attached edge fixed and bending the free lower portion outward by approximately 10–20 mm."
+    },
+    {
+      "object": "note_riser_left",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_left_1.jpg", "region_centre_1.jpg", "region_centre_2.jpg"],
+      "problem": "The real note bows outward and curls at its lower edge; the rendered note is a rigid flat panel.",
+      "fix": "Use a thin curved mesh with the upper attachment preserved and approximately 10–15 mm of outward bow toward the lower edge."
+    },
+    {
+      "object": "note_riser_right",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_centre_2.jpg", "region_right_1.jpg"],
+      "problem": "The rendered note is flat and partly merges visually with the riser support, while the real note projects forward as a curved sheet.",
+      "fix": "Curve the free portion outward approximately 10–20 mm and match its visible extent in front of the riser support."
+    },
+    {
+      "object": "power_bank",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_left_1.jpg", "region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The attached white loop is an angular, open polygon in the render. The real attachment forms a rounded, doubled loop lying close to the tabletop.",
+      "fix": "Replace the polygonal loop with smooth, closely spaced curved strands and lower them to match the photographed resting height."
+    },
+    {
+      "object": "hook_shelf",
+      "kind": "missing_part",
+      "severity": 2,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The real shelf has a shallow recessed tray with a raised perimeter lip; the rendered upper surface reads as a solid rectangular bar.",
+      "fix": "Add a shallow tray recess and thin raised perimeter walls, preserving the existing mounting and hook positions."
+    },
+    {
+      "object": "wrist_rest",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_centre_1.jpg", "region_centre_2.jpg", "region_front_2.jpg"],
+      "problem": "The rendered rest is a saturated peach-yellow, compared with the more muted tan bamboo in the photos.",
+      "fix": "Reduce orange/yellow saturation and shift the base colour toward a muted light tan; no wood texture is necessary."
+    },
+    {
+      "object": "note_dell",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_right_1.jpg", "region_right_2.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered note is noticeably darker and greyer than the photographed pale mint sheet.",
+      "fix": "Increase material brightness and shift the base colour toward pale mint; apply the same correction to note_riser_left and note_riser_right."
+    }
+  ]
+}

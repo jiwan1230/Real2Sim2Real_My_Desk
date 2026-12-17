@@ -1,0 +1,417 @@
+{
+ "object": "headphones",
+ "model": "gpt-6-astra",
+ "effort": "medium",
+ "round": 5,
+ "frame": {
+  "origin": [
+   0.63389,
+   0.085,
+   0.0009
+  ],
+  "yaw_deg": 0.0
+ },
+ "identity": "Apple AirPods Max in a dark Smart Case",
+ "notes": "Enlarged the case to 195 mm long and approximately 118 mm high, extended the flap down to 50 mm, and raised the cup attachments. Reshaped the band to the updated 200 mm crown height; these explicit measurements take precedence over the older footprint and height estimates.",
+ "parts": [
+  {
+   "name": "case_left_lobe",
+   "type": "ellipsoid",
+   "size": [
+    0.031,
+    0.049,
+    0.059
+   ],
+   "pos": [
+    -0.005,
+    -0.046,
+    0.05859
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.105,
+    0.125,
+    0.15,
+    1
+   ]
+  },
+  {
+   "name": "case_right_lobe",
+   "type": "ellipsoid",
+   "size": [
+    0.031,
+    0.049,
+    0.059
+   ],
+   "pos": [
+    -0.005,
+    0.051,
+    0.05859
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.105,
+    0.125,
+    0.15,
+    1
+   ]
+  },
+  {
+   "name": "case_front_flap",
+   "type": "box",
+   "size": [
+    0.004,
+    0.066,
+    0.032
+   ],
+   "pos": [
+    -0.024,
+    0.0025,
+    0.0825
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.115,
+    0.135,
+    0.16,
+    1
+   ]
+  },
+  {
+   "name": "case_top_flap",
+   "type": "box",
+   "size": [
+    0.019,
+    0.066,
+    0.003
+   ],
+   "pos": [
+    -0.001,
+    0.0025,
+    0.1125
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.115,
+    0.135,
+    0.16,
+    1
+   ]
+  },
+  {
+   "name": "left_cup_visible_shoulder",
+   "type": "ellipsoid",
+   "size": [
+    0.018,
+    0.029,
+    0.03
+   ],
+   "pos": [
+    0.009,
+    -0.064,
+    0.089
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.27,
+    0.31,
+    0.35,
+    1
+   ]
+  },
+  {
+   "name": "right_cup_visible_shoulder",
+   "type": "ellipsoid",
+   "size": [
+    0.018,
+    0.029,
+    0.03
+   ],
+   "pos": [
+    0.009,
+    0.069,
+    0.089
+   ],
+   "euler_deg": [
+    0,
+    8,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.27,
+    0.31,
+    0.35,
+    1
+   ]
+  },
+  {
+   "name": "slider_left",
+   "type": "capsule",
+   "size": [
+    0.0026
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.012,
+    -0.078,
+    0.112,
+    0.014,
+    -0.078,
+    0.125
+   ],
+   "rgba": [
+    0.57,
+    0.6,
+    0.62,
+    1
+   ]
+  },
+  {
+   "name": "slider_right",
+   "type": "capsule",
+   "size": [
+    0.0026
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.012,
+    0.081,
+    0.112,
+    0.014,
+    0.081,
+    0.125
+   ],
+   "rgba": [
+    0.57,
+    0.6,
+    0.62,
+    1
+   ]
+  },
+  {
+   "name": "band_left_side",
+   "type": "capsule",
+   "size": [
+    0.0055
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.014,
+    -0.078,
+    0.123,
+    0.02,
+    -0.065,
+    0.1685
+   ],
+   "rgba": [
+    0.04,
+    0.052,
+    0.065,
+    1
+   ]
+  },
+  {
+   "name": "band_left_shoulder",
+   "type": "capsule",
+   "size": [
+    0.0065
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.02,
+    -0.065,
+    0.1685,
+    0.0216,
+    -0.048,
+    0.1925
+   ],
+   "rgba": [
+    0.04,
+    0.05,
+    0.062,
+    1
+   ]
+  },
+  {
+   "name": "band_crown",
+   "type": "capsule",
+   "size": [
+    0.0075
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.0216,
+    -0.048,
+    0.1925,
+    0.0216,
+    0.038,
+    0.1925
+   ],
+   "rgba": [
+    0.04,
+    0.05,
+    0.062,
+    1
+   ]
+  },
+  {
+   "name": "band_right_shoulder",
+   "type": "capsule",
+   "size": [
+    0.0065
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.0216,
+    0.038,
+    0.1925,
+    0.02,
+    0.065,
+    0.1685
+   ],
+   "rgba": [
+    0.04,
+    0.05,
+    0.062,
+    1
+   ]
+  },
+  {
+   "name": "band_right_side",
+   "type": "capsule",
+   "size": [
+    0.0055
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.02,
+    0.065,
+    0.1685,
+    0.014,
+    0.081,
+    0.123
+   ],
+   "rgba": [
+    0.04,
+    0.052,
+    0.065,
+    1
+   ]
+  },
+  {
+   "name": "headband_mesh_canopy",
+   "type": "ellipsoid",
+   "size": [
+    0.015,
+    0.052,
+    0.005
+   ],
+   "pos": [
+    0.013,
+    -0.005,
+    0.187
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.075,
+    0.085,
+    0.1,
+    1
+   ]
+  }
+ ]
+}

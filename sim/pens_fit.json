@@ -1,0 +1,35 @@
+{
+ "pen_green": {
+  "centre": [
+   0.1402,
+   0.0743
+  ],
+  "yaw_deg": -65.9,
+  "length_with_spread_mm": 183.0,
+  "top_z_mm_p95": 15.1,
+  "n": 7400,
+  "across_spread_mm": 2.5
+ },
+ "pen_gray": {
+  "centre": [
+   0.1833,
+   0.0744
+  ],
+  "yaw_deg": -82.2,
+  "length_with_spread_mm": 167.7,
+  "top_z_mm_p95": 15.3,
+  "n": 9795,
+  "across_spread_mm": 2.8
+ },
+ "pen_blue": {
+  "centre": [
+   0.2203,
+   0.0706
+  ],
+  "yaw_deg": -91.8,
+  "length_with_spread_mm": 172.3,
+  "top_z_mm_p95": 14.4,
+  "n": 12775,
+  "across_spread_mm": 2.8
+ }
+}

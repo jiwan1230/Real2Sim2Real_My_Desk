@@ -1,0 +1,226 @@
+{
+ "object": "centre_monitor",
+ "model": "gpt-6-astra",
+ "effort": "medium",
+ "round": 1,
+ "frame": {
+  "origin": [
+   0.0,
+   0.48471,
+   0.098
+  ],
+  "yaw_deg": 0.0
+ },
+ "identity": "Black landscape desktop monitor with a recessed rectangular pedestal stand; brand and model unclear.",
+ "notes": "Kept the panel exactly unchanged. Rebuilt the base with a recessed bed, low front lip, rising side rails, raised rear support, and a narrower neck; hidden stand dimensions remain approximate.",
+ "parts": [
+  {
+   "name": "panel",
+   "type": "box",
+   "size": [
+    0.3075,
+    0.0175,
+    0.182
+   ],
+   "pos": [
+    0.0,
+    0.04829,
+    0.287
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.15,
+    0.16,
+    0.19,
+    1
+   ]
+  },
+  {
+   "name": "base_bottom",
+   "type": "box",
+   "size": [
+    0.11,
+    0.078,
+    0.003
+   ],
+   "pos": [
+    0.0,
+    -0.00971,
+    0.003
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.055,
+    0.06,
+    0.065,
+    1
+   ]
+  },
+  {
+   "name": "recessed_base_bed",
+   "type": "box",
+   "size": [
+    0.092,
+    0.061,
+    0.002
+   ],
+   "pos": [
+    0.0,
+    -0.00971,
+    0.008
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.045,
+    0.05,
+    0.055,
+    1
+   ]
+  },
+  {
+   "name": "front_lip",
+   "type": "box",
+   "size": [
+    0.109,
+    0.009,
+    0.005
+   ],
+   "pos": [
+    -0.00972,
+    -0.07802,
+    0.008
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.075,
+    0.08,
+    0.085,
+    1
+   ]
+  },
+  {
+   "name": "left_sloped_side",
+   "type": "box",
+   "size": [
+    0.009,
+    0.07,
+    0.006
+   ],
+   "pos": [
+    -0.09999,
+    0.00452,
+    0.019
+   ],
+   "euler_deg": [
+    9,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.065,
+    0.07,
+    0.075,
+    1
+   ]
+  },
+  {
+   "name": "right_sloped_side",
+   "type": "box",
+   "size": [
+    0.009,
+    0.07,
+    0.006
+   ],
+   "pos": [
+    0.09999,
+    -0.02394,
+    0.019
+   ],
+   "euler_deg": [
+    9,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.065,
+    0.07,
+    0.075,
+    1
+   ]
+  },
+  {
+   "name": "raised_rear_support",
+   "type": "box",
+   "size": [
+    0.101,
+    0.017,
+    0.015
+   ],
+   "pos": [
+    0.0086,
+    0.05068,
+    0.026
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.045,
+    0.05,
+    0.055,
+    1
+   ]
+  },
+  {
+   "name": "neck",
+   "type": "box",
+   "size": [
+    0.017,
+    0.012,
+    0.098
+   ],
+   "pos": [
+    0.01043,
+    0.06355,
+    0.138
+   ],
+   "euler_deg": [
+    0,
+    0,
+    -8.1
+   ],
+   "fromto": [],
+   "rgba": [
+    0.035,
+    0.04,
+    0.045,
+    1
+   ]
+  }
+ ]
+}

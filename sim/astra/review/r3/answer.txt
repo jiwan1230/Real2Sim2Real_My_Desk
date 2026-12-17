@@ -1,0 +1,142 @@
+{
+  "summary": "The scene captures the desk layout and most object dimensions reasonably well. The largest remaining contact and grasping discrepancies are the headphone assembly, brush bristles, cloth folds, notebook footprint, and curled notes.",
+  "missing": [],
+  "issues": [
+    {
+      "object": "headphones",
+      "kind": "shape",
+      "severity": 4,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg", "region_right_2.jpg"],
+      "problem": "The lower assembly has bulbous exposed earcups and a rectangular crosspiece, whereas the photo shows a close-fitting cover with flatter faces, shaped lower lobes, and a rounded central flap.",
+      "fix": "Reshape the lower assembly around the photographed cover silhouette: flatten the front faces, reduce the spherical protrusions, and replace the rectangular crosspiece with a rounded flap."
+    },
+    {
+      "object": "keyboard_brush",
+      "kind": "shape",
+      "severity": 4,
+      "images": ["region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The bristles form a dense, square-ended block. The real brush has separated, slender, slightly splayed tufts with a softer rounded contact outline.",
+      "fix": "Replace the broad box bristles with narrow separated tufts, taper their ends, and slightly splay the outer rows while preserving the overall head width."
+    },
+    {
+      "object": "lens_cloth",
+      "kind": "shape",
+      "severity": 4,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The render has tall pointed folds and a deeply crumpled silhouette. The real cloth lies mostly flat, with shallow wrinkles and a folded corner.",
+      "fix": "Flatten the main sheet against the desk, reduce the raised peaks, and retain only a small folded region along the right edge."
+    },
+    {
+      "object": "notebook",
+      "kind": "size",
+      "severity": 3,
+      "images": ["region_left_1.jpg", "region_front_1.jpg"],
+      "problem": "The rendered notebook has a noticeably broader footprint, approximately 15–25% too wide in these views, while its length is closer.",
+      "fix": "Reduce the notebook's short-axis dimension by approximately 15–20%, scaling the covers, pages, binding, and tabs together."
+    },
+    {
+      "object": "headphones",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The headband has a nearly straight top and abrupt angular corners. The real headband forms a continuous rounded arch.",
+      "fix": "Replace the polygonal headband path with a smooth elliptical arch, maintaining the photographed endpoints and overall height."
+    },
+    {
+      "object": "note_riser_left",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_left_1.jpg", "region_centre_1.jpg", "region_centre_2.jpg"],
+      "problem": "The note is a short flat rectangle. The real note extends farther down and curls outward; the rendered lower edge is approximately 25–40 mm too high in the left view.",
+      "fix": "Extend the sheet downward by approximately 30 mm and curve its lower half outward, keeping the upper attachment fixed."
+    },
+    {
+      "object": "note_riser_right",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_centre_2.jpg", "region_right_1.jpg"],
+      "problem": "The real note bows outward and has a curled lower edge; the rendered flat sheet has a different silhouette and desk clearance.",
+      "fix": "Use a curved thin sheet with the upper edge attached to the riser and the bottom curling outward by approximately 10–20 mm."
+    },
+    {
+      "object": "note_dell",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg", "region_partition_1.jpg"],
+      "problem": "The rendered note is broad and nearly square. The real note is taller and narrower in projection, with a pronounced curl away from the monitor.",
+      "fix": "Narrow the sheet, extend its lower edge approximately 15–25 mm, and curve the free portion away from the monitor."
+    },
+    {
+      "object": "hook_shelf",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The render reads as a solid rectangular bar. The photo shows a shallow upper tray with a raised rim and a thinner mounting apron beneath it.",
+      "fix": "Model the upper surface as a shallow tray with a thin floor and raised perimeter lip; reduce the solid upper block accordingly."
+    },
+    {
+      "object": "carabiner",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The connector appears as a narrow elongated loop in the render. The real connector has a wider, offset S-shaped outline with two distinct lobes.",
+      "fix": "Rebuild the connector as an S-shaped double-lobed clip, preserving its attachment points to the shelf hook and key ring."
+    },
+    {
+      "object": "pen_green",
+      "kind": "size",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered grip and barrel are too thick and uniformly rounded, approximately 20–30% wider than the real pen.",
+      "fix": "Reduce the barrel and grip diameters by approximately 20%, retain the current length, and make the taper toward the tip more gradual."
+    },
+    {
+      "object": "pen_gray",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered pen has a thick capsule-like barrel and a conspicuous pointed cone. The real pen is slimmer, with a narrower transition into its writing tip.",
+      "fix": "Reduce the barrel diameter approximately 15–20% and shorten and narrow the conical tip."
+    },
+    {
+      "object": "mouse_pad",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered wrist cushion is an angular raised mound with a pointed front contour. The real cushion is a broad, smoothly rounded bean shape integrated into the pad.",
+      "fix": "Round and widen the cushion footprint, soften its height transition into the pad, and remove the pointed front corner."
+    },
+    {
+      "object": "power_bank",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_left_1.jpg", "region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The attached loop is a stiff, angular narrow outline. The real loop forms a broader, softly curved doubled strap resting on the desk.",
+      "fix": "Replace the angular loop with two closely spaced curved strap runs and a rounded return, positioned against the tabletop."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "orientation",
+      "severity": 2,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered case hangs almost upright, while the photographed case is tilted approximately 15–20 degrees.",
+      "fix": "Rotate the case approximately 15 degrees about its front-face normal to match the photographed hanging tilt, keeping the top attachment connected."
+    },
+    {
+      "object": "wrist_rest",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_centre_1.jpg", "region_centre_2.jpg", "region_front_2.jpg"],
+      "problem": "The rendered rest is pale peach-yellow; the real rest has a darker, less saturated tan base colour.",
+      "fix": "Shift the base colour toward muted bamboo tan and slightly reduce its brightness; no grain texture is necessary."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered case body is metallic gray, whereas the real case is predominantly warm white.",
+      "fix": "Use an off-white, nonmetallic body material, reserving gray for the connector hardware."
+    }
+  ]
+}

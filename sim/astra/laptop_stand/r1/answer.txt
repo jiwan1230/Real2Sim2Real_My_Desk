@@ -1,0 +1,105 @@
+{
+  "identity": "Silver aluminium folding laptop stand; brand and model unknown.",
+  "notes": "Replaced the thick sunken base with a thin rounded plate resting on z = 0, and the capsule post with a flat support arm and transverse hinges. The footprint remains centred within 3 mm of the original; the concealed upper arm and deck contact height are approximate.",
+  "parts": [
+    {
+      "name": "base_centre",
+      "type": "box",
+      "size": [0.079, 0.08, 0.002],
+      "pos": [0, -0.003, 0.002],
+      "euler_deg": [0, 0, 20.59],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "base_cross",
+      "type": "box",
+      "size": [0.09, 0.069, 0.002],
+      "pos": [0, -0.003, 0.002],
+      "euler_deg": [0, 0, 20.59],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "base_corner_rear_right",
+      "type": "cylinder",
+      "size": [0.011, 0.002],
+      "pos": [0.04968, 0.08938, 0.002],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "base_corner_front_right",
+      "type": "cylinder",
+      "size": [0.011, 0.002],
+      "pos": [0.09822, -0.03981, 0.002],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "base_corner_rear_left",
+      "type": "cylinder",
+      "size": [0.011, 0.002],
+      "pos": [-0.09822, 0.03381, 0.002],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "base_corner_front_left",
+      "type": "cylinder",
+      "size": [0.011, 0.002],
+      "pos": [-0.04968, -0.09538, 0.002],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.65, 0.68, 0.69, 1]
+    },
+    {
+      "name": "lower_hinge",
+      "type": "cylinder",
+      "size": [0.012],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.02672, 0.00908, 0.017, 0.01445, 0.02455, 0.017],
+      "rgba": [0.58, 0.61, 0.62, 1]
+    },
+    {
+      "name": "folding_support_arm",
+      "type": "box",
+      "size": [0.016, 0.0045, 0.084],
+      "pos": [-0.00203, 0.00587, 0.1002],
+      "euler_deg": [8, 0, 20.59],
+      "fromto": [],
+      "rgba": [0.64, 0.67, 0.68, 1]
+    },
+    {
+      "name": "lower_hinge_left_bracket",
+      "type": "box",
+      "size": [0.002, 0.013, 0.012],
+      "pos": [-0.02391, 0.01014, 0.016],
+      "euler_deg": [0, 0, 20.59],
+      "fromto": [],
+      "rgba": [0.69, 0.71, 0.72, 1]
+    },
+    {
+      "name": "lower_hinge_right_bracket",
+      "type": "box",
+      "size": [0.002, 0.013, 0.012],
+      "pos": [0.01164, 0.02349, 0.016],
+      "euler_deg": [0, 0, 20.59],
+      "fromto": [],
+      "rgba": [0.69, 0.71, 0.72, 1]
+    },
+    {
+      "name": "upper_hinge",
+      "type": "cylinder",
+      "size": [0.006],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.01665, -0.01212, 0.1812, 0.0208, 0.00195, 0.1812],
+      "rgba": [0.61, 0.64, 0.65, 1]
+    }
+  ]
+}

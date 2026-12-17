@@ -1,0 +1,78 @@
+{
+  "identity": "Dell monitor in portrait orientation on a metallic grey pedestal stand",
+  "notes": "Kept the portrait panel exactly unchanged. Replaced the thick foot with a thin, gently sloped base with rounded corners and a slimmer grey neck; the stand dimensions remain approximate where shiny surfaces lack reconstruction points.",
+  "parts": [
+    {
+      "name": "panel",
+      "type": "box",
+      "size": [0.165, 0.02, 0.265],
+      "pos": [-0.02054, -0.04887, 0.423],
+      "euler_deg": [0, 0, -34],
+      "fromto": [],
+      "rgba": [0.15, 0.16, 0.19, 1]
+    },
+    {
+      "name": "base_centre",
+      "type": "box",
+      "size": [0.112, 0.095, 0.0036],
+      "pos": [0.02979, 0.02574, 0.00857],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "base_cross",
+      "type": "box",
+      "size": [0.12, 0.087, 0.0036],
+      "pos": [0.02979, 0.02574, 0.00857],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "base_rear_right_corner",
+      "type": "cylinder",
+      "size": [0.008, 0.0036],
+      "pos": [0.17123, 0.03514, 0.01312],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "base_front_right_corner",
+      "type": "cylinder",
+      "size": [0.008, 0.0036],
+      "pos": [0.07407, -0.10892, 0.00402],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "base_rear_left_corner",
+      "type": "cylinder",
+      "size": [0.008, 0.0036],
+      "pos": [-0.01449, 0.1604, 0.01312],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "base_front_left_corner",
+      "type": "cylinder",
+      "size": [0.008, 0.0036],
+      "pos": [-0.11165, 0.01634, 0.00402],
+      "euler_deg": [3, 0, -34],
+      "fromto": [],
+      "rgba": [0.43, 0.44, 0.45, 1]
+    },
+    {
+      "name": "neck",
+      "type": "box",
+      "size": [0.032, 0.012, 0.137],
+      "pos": [0.02979, 0.02574, 0.149],
+      "euler_deg": [0, 0, -34],
+      "fromto": [],
+      "rgba": [0.37, 0.38, 0.39, 1]
+    }
+  ]
+}

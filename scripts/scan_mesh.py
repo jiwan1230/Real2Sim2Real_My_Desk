@@ -1,9 +1,11 @@
 """Turn a patch of a dense desk-frame cloud into a closed mesh for the scene: a height map
 of the object's top surface (robust height per cell, smoothed), cut to the object's blob,
 closed with side walls and a flat bottom at its resting height. For black-on-black objects
-(the mouse on its pad) the depth separates what the colour cannot.
+(the mouse on its pad) the depth separates what the colour cannot; for a thin cloth lying flat
+on the desk (--blue) the colour separates what the depth cannot.
 
     python scan_mesh.py CLOUD.ply OUT.json --box x0 x1 y0 y1 --base 0.004 --above 0.006 --seed 0.33 0.21 [--cut ...]
+    python scan_mesh.py CLOUD.ply OUT.json --box 0.12 0.36 -0.22 0 --base 0 --blue 6 --seed 0.21 -0.07 --zmax 0.08 --sigma 1 --smooth-edge 6
 
 OUT.json: {"origin": [x, y, z], "vertices": [...], "faces": [...], "height_mm": ..., ...}, vertices
 relative to origin (the footprint centre at the base height). The mesh's faces give the shape
@@ -47,8 +49,10 @@ def fill_smooth(hm, sigma_px):
     return out
 
 
-def closed_mesh(hm, mask, box, res, base):
-    """Top surface over the masked cells, walls on the boundary, bottom at z = base."""
+def closed_mesh(hm, mask, box, res, base, smooth_edge=0):
+    """Top surface over the masked cells, walls on the boundary, bottom at z = base. smooth_edge
+    rounds the cell staircase of the outline (that many passes of moving each boundary vertex
+    halfway to the mean of its boundary neighbours)."""
     x0, _, y0, _ = box
     H, W = mask.shape
     vid = -np.ones((H, W), int)
@@ -72,10 +76,18 @@ def closed_mesh(hm, mask, box, res, base):
                 for i in range(3):
                     key = (tri[i], tri[(i + 1) % 3])
                     edge_count[key] = edge_count.get(key, 0) + 1
+    nb = {}
     for (i, j) in list(edge_count):
         if (j, i) not in edge_count:  # boundary edge of the top surface: wall down to the bottom
             faces += [(j, i, i + n), (j, i + n, j + n)]
-    return np.array(verts), np.array(faces)
+            nb.setdefault(i, set()).add(j)
+            nb.setdefault(j, set()).add(i)
+    V = np.array(verts)
+    for _ in range(smooth_edge):
+        new = {i: 0.5 * V[i, :2] + 0.5 * V[list(js), :2].mean(0) for i, js in nb.items()}
+        for i, xy in new.items():
+            V[i, :2] = V[i + n, :2] = xy
+    return V, np.array(faces)
 
 
 def main():
@@ -90,14 +102,21 @@ def main():
     ap.add_argument("--res", type=float, default=0.002)
     ap.add_argument("--sigma", type=float, default=1.2, help="smoothing in cells")
     ap.add_argument("--zmax", type=float, default=0.12)
+    ap.add_argument("--smooth-edge", type=int, default=0, help="passes rounding the outline's cell staircase")
+    ap.add_argument("--blue", type=float, help="footprint from colour instead of height: cells whose median blue minus "
+                                                  "red (0-255) is above this (the pale blue lens cloth on the white desk)")
     args = ap.parse_args()
-    xyz, _ = read_ply(args.cloud)
+    xyz, rgb = read_ply(args.cloud)
     x0, x1, y0, y1 = args.box
     m = (xyz[:, 0] > x0) & (xyz[:, 0] < x1) & (xyz[:, 1] > y0) & (xyz[:, 1] < y1) & (xyz[:, 2] < args.zmax)
     for cx0, cx1, cy0, cy1 in args.cut:
         m &= ~((xyz[:, 0] > cx0) & (xyz[:, 0] < cx1) & (xyz[:, 1] > cy0) & (xyz[:, 1] < cy1))
     hm = fill_smooth(height_map(xyz[m], args.box, args.res), args.sigma)
-    high = (np.nan_to_num(hm, nan=-1) > args.base + args.above).astype(np.uint8)
+    if args.blue is not None:
+        tint = height_map(np.c_[xyz[m, :2], rgb[m, 2].astype(float) - rgb[m, 0]], args.box, args.res, pct=50)
+        high = (np.nan_to_num(tint, nan=-999) > args.blue).astype(np.uint8)
+    else:
+        high = (np.nan_to_num(hm, nan=-1) > args.base + args.above).astype(np.uint8)
     high = cv2.morphologyEx(high, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8))
     n, lab = cv2.connectedComponents(high, connectivity=4)
     sr, sc = int((args.seed[1] - y0) / args.res), int((args.seed[0] - x0) / args.res)
@@ -105,7 +124,7 @@ def main():
     assert lab[sr, sc] > 0, "seed is not on a raised cell"
     mask = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8)).astype(bool)
     mask &= np.isfinite(hm)
-    V, F = closed_mesh(hm, mask, args.box, args.res, args.base)
+    V, F = closed_mesh(hm, mask, args.box, args.res, args.base, args.smooth_edge)
     rows, cols = np.nonzero(mask)
     xs, ys = x0 + (cols + 0.5) * args.res, y0 + (rows + 0.5) * args.res
     origin = np.array([(xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2, args.base])

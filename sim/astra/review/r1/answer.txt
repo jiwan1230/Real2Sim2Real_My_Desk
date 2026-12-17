@@ -1,0 +1,144 @@
+{
+  "summary": "The scene captures the desk layout and most object locations reasonably well. The largest contact-relevant discrepancies are the lens cloth, headphones, AirPods case and brush geometry, followed by several support shapes and sheet poses.",
+  "missing": [
+    "Loose cables behind the laptop and centre monitor."
+  ],
+  "issues": [
+    {
+      "object": "lens_cloth",
+      "kind": "shape",
+      "severity": 5,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The real cloth is a broad, thin, irregular folded sheet; the render represents it as three thick oval lumps with a much smaller footprint.",
+      "fix": "Replace the ellipsoids with a thin folded-sheet mesh, approximately 140 × 100 mm overall, with irregular edges and local folds around 5–15 mm high."
+    },
+    {
+      "object": "headphones",
+      "kind": "shape",
+      "severity": 5,
+      "images": ["region_right_2.jpg", "region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The photo shows flattened earcups inside a broad protective cover with a rectangular upper flap. The rendered stacked ellipsoids produce a substantially different grasp surface and silhouette; the headband is also visibly scalloped.",
+      "fix": "Model the visible cover as two flattened rounded lobes with a broad upper flap, fit the earcups inside it, and replace the segmented headband silhouette with a continuous curved band."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "shape",
+      "severity": 4,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The hanging case is a sharp rectangular block in the render. The real case has strongly rounded corners and edges, a rounded lower end and a protective outer shell.",
+      "fix": "Use a rounded rectangular body approximately 60 × 50 × 25 mm, with 8–12 mm corner radii, and add the visible protective-shell lip and attachment lug."
+    },
+    {
+      "object": "keyboard_brush",
+      "kind": "shape",
+      "severity": 4,
+      "images": ["region_front_1.jpg", "region_front_2.jpg"],
+      "problem": "The rendered brush head is a deep rectangular block with a few wide divisions. The real head has rounded shoulders and many narrow, separated bristle bundles.",
+      "fix": "Round the head backing and replace the broad blocks with narrow bristle bundles approximately 2–3 mm across and 15–20 mm long, preserving the photographed head footprint."
+    },
+    {
+      "object": "pen_green",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered pen is a uniformly thick capsule with a blunt end. The real pen has a narrower barrel, a distinct grip and a tapered writing tip.",
+      "fix": "Reduce the main barrel to approximately 8–10 mm diameter, taper the final 15–20 mm toward the tip, and retain the cap and clip as separate low-profile features."
+    },
+    {
+      "object": "pen_gray",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The render has a thick, rounded capsule silhouette instead of the real pen's slim barrel and pointed tip.",
+      "fix": "Use an approximately 8–9 mm barrel diameter with a tapered tip and a narrower rear section; remove the bulbous end geometry."
+    },
+    {
+      "object": "pen_blue",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered blue pen is noticeably chunky and blunt compared with the slim capped pen in the photo.",
+      "fix": "Reduce the barrel to approximately 8–10 mm diameter, make the cap only slightly wider, and taper the exposed end rather than terminating it in a large hemisphere."
+    },
+    {
+      "object": "centre_monitor",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_centre_1.jpg", "region_centre_2.jpg"],
+      "problem": "The monitor base is a plain solid rectangular slab in the render. The real base has a raised rear section, sloping transitions and a recessed front area.",
+      "fix": "Replace the base box with a shaped mesh reproducing the raised rear support, sloped sides and front recess while retaining its current overall footprint."
+    },
+    {
+      "object": "dell_monitor",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The rendered stand base has sharp rectangular corners and a thick slab profile. The real base is thin, softly rounded and gently sloped.",
+      "fix": "Use a low-profile rounded base with approximately 10–15 mm corner radii and a tapered perimeter, matching the photographed outline."
+    },
+    {
+      "object": "monitor_riser",
+      "kind": "missing_part",
+      "severity": 3,
+      "images": ["region_centre_1.jpg", "region_centre_2.jpg"],
+      "problem": "The real riser has white end rails and shaped side supports with visible internal openings. The rendered three-box structure loses these openings and changes the accessible space beneath the shelf.",
+      "fix": "Add the white end rails and model the side supports with their open triangular profile instead of solid rectangular panels."
+    },
+    {
+      "object": "laptop_stand",
+      "kind": "shape",
+      "severity": 3,
+      "images": ["region_left_1.jpg", "region_front_1.jpg"],
+      "problem": "The stand's rendered foot is angular and its support is a plain post. The real foot is a broad, thin rounded rectangle with a visible hinged support connection.",
+      "fix": "Round and thin the foot to match the photo, then add the hinge and short supporting bracket beneath the laptop."
+    },
+    {
+      "object": "note_dell",
+      "kind": "resting",
+      "severity": 3,
+      "images": ["region_right_1.jpg", "region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered note appears as a detached flat square below or beside the monitor. The real note attaches along the monitor's right edge and curls outward at its lower edge.",
+      "fix": "Anchor the upper portion directly to the monitor edge and use a curved sheet whose lower edge projects outward by approximately 10–20 mm."
+    },
+    {
+      "object": "note_riser_left",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_left_1.jpg", "region_centre_1.jpg", "region_centre_2.jpg"],
+      "problem": "The real note bows outward and has a curled lower edge; the rendered note is a flat rectangular panel.",
+      "fix": "Replace the box with a thin curved sheet, retaining its top attachment and adding approximately 10–20 mm outward bow near the bottom."
+    },
+    {
+      "object": "note_riser_right",
+      "kind": "shape",
+      "severity": 2,
+      "images": ["region_centre_2.jpg", "region_right_1.jpg"],
+      "problem": "The rendered note is flat and square-edged, whereas the real note curves outward from the riser support.",
+      "fix": "Use a thin bowed sheet with a curled lower edge and align its attachment to the end of the riser."
+    },
+    {
+      "object": "airpods_case",
+      "kind": "orientation",
+      "severity": 2,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered case hangs vertically with level edges; the real case hangs with a visible roughly 15–20° tilt.",
+      "fix": "Rotate the case approximately 15–20° in its hanging plane and adjust the attachment point so the ring remains connected."
+    },
+    {
+      "object": "dell_monitor",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_right_1.jpg", "region_right_2.jpg"],
+      "problem": "The stand base is nearly black in the render but medium metallic grey in the photo.",
+      "fix": "Assign the stand base a medium neutral-grey material, keeping the display housing dark."
+    },
+    {
+      "object": "right_partition",
+      "kind": "colour",
+      "severity": 2,
+      "images": ["region_partition_1.jpg", "region_partition_2.jpg"],
+      "problem": "The rendered partition is substantially darker than the light bluish-grey real partition.",
+      "fix": "Lighten the material to a muted bluish grey, checking the match under the existing scene lighting."
+    }
+  ]
+}

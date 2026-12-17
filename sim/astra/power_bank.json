@@ -1,0 +1,427 @@
+{
+ "object": "power_bank",
+ "model": "gpt-6-astra",
+ "effort": "medium",
+ "round": 3,
+ "frame": {
+  "origin": [
+   -0.298,
+   -0.021,
+   0.0
+  ],
+  "yaw_deg": 20.0
+ },
+ "identity": "White compact power bank with a black indicator window, fold-out plug tab, and integrated cable loop; brand unknown.",
+ "notes": "Kept the housing, black window, and plug unchanged. Reshaped the cable into a continuous rounded loop close to the desk, concentrating the seven available capsule segments around its curved tip and embedding both ends in the housing.",
+ "parts": [
+  {
+   "name": "housing_core",
+   "type": "box",
+   "size": [
+    0.041,
+    0.009,
+    0.016
+   ],
+   "pos": [
+    -0.006,
+    -0.007,
+    0.016
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.89,
+    0.89,
+    0.92,
+    1
+   ]
+  },
+  {
+   "name": "housing_front_round",
+   "type": "cylinder",
+   "size": [
+    0.016
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.047,
+    -0.016,
+    0.016,
+    0.035,
+    -0.016,
+    0.016
+   ],
+   "rgba": [
+    0.89,
+    0.89,
+    0.92,
+    1
+   ]
+  },
+  {
+   "name": "housing_back_round",
+   "type": "cylinder",
+   "size": [
+    0.016
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    -0.047,
+    0.002,
+    0.016,
+    0.035,
+    0.002,
+    0.016
+   ],
+   "rgba": [
+    0.89,
+    0.89,
+    0.92,
+    1
+   ]
+  },
+  {
+   "name": "housing_left_end",
+   "type": "ellipsoid",
+   "size": [
+    0.003,
+    0.025,
+    0.016
+   ],
+   "pos": [
+    -0.047,
+    -0.007,
+    0.016
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.87,
+    0.87,
+    0.9,
+    1
+   ]
+  },
+  {
+   "name": "housing_cable_end",
+   "type": "ellipsoid",
+   "size": [
+    0.003,
+    0.025,
+    0.016
+   ],
+   "pos": [
+    0.035,
+    -0.007,
+    0.016
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.87,
+    0.87,
+    0.9,
+    1
+   ]
+  },
+  {
+   "name": "black_display",
+   "type": "ellipsoid",
+   "size": [
+    0.0085,
+    0.0045,
+    0.0008
+   ],
+   "pos": [
+    -0.009,
+    0.01,
+    0.0301
+   ],
+   "euler_deg": [
+    -30,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.008,
+    0.012,
+    0.02,
+    1
+   ]
+  },
+  {
+   "name": "fold_out_plug_tab",
+   "type": "ellipsoid",
+   "size": [
+    0.007,
+    0.01,
+    0.0055
+   ],
+   "pos": [
+    -0.009,
+    0.021,
+    0.021
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [],
+   "rgba": [
+    0.92,
+    0.93,
+    0.92,
+    1
+   ]
+  },
+  {
+   "name": "cable_1",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.036,
+    0.012,
+    0.0015,
+    0.057,
+    0.025,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_2",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.057,
+    0.025,
+    0.0015,
+    0.075,
+    0.032,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_3",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.075,
+    0.032,
+    0.0015,
+    0.086,
+    0.032,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_4",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.086,
+    0.032,
+    0.0015,
+    0.092,
+    0.026,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_5",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.092,
+    0.026,
+    0.0015,
+    0.086,
+    0.0185,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_6",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.086,
+    0.0185,
+    0.0015,
+    0.065,
+    0.011,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  },
+  {
+   "name": "cable_7",
+   "type": "capsule",
+   "size": [
+    0.0015
+   ],
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "euler_deg": [
+    0,
+    0,
+    0
+   ],
+   "fromto": [
+    0.065,
+    0.011,
+    0.0015,
+    0.036,
+    0.005,
+    0.0015
+   ],
+   "rgba": [
+    0.82,
+    0.82,
+    0.83,
+    1
+   ]
+  }
+ ]
+}

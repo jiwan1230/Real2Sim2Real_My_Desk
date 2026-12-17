@@ -11,7 +11,7 @@ Packet (sim/astra/<object>/r<round>/):
     prompt.md    frame, measured size, current parts, view geometry, the task
     result.json  Astra's answer (also copied to sim/astra/<object>.json)
 
-    python astra_shape.py mouse [--round 1] [--views 4] [--model gpt-6-astra] [--dry]
+    python astra_shape.py mouse [--round 1] [--views 4] [--model gpt-6.3-astra] [--dry]
 
 Views come from sparse_desk_v3 minus the mis-registered B stretches. Visibility
 is a MuJoCo segmentation render of the scene without the robot, so other
@@ -75,6 +75,7 @@ def scene_model(sc):
            # no multisampling: blended edge pixels of thin parts decode to segment ids that do not exist
            f'  <visual><global offwidth="{BIG_SIZE[1]}" offheight="{BIG_SIZE[0]}"/><quality offsamples="0"/></visual>', "  <asset>"]
     xml += [f'    <mesh name="{n}" vertex="{bm.fmt(np.ravel(p["vertices"]))}"/>' for o in sc["objects"] for n, p in bm.mesh_parts(o)]
+    xml += [f'    <material name="{mat["name"]}"/>' for mat in sc.get("materials", [])]  # untextured: only ids matter here
     xml += ["  </asset>", "  <worldbody>",
            '    <light pos="0 0 2.5" dir="0 0 -1" diffuse="0.7 0.7 0.7"/>',
            '    <camera name="probe" pos="0 0 1" fovy="45"/>']
@@ -393,7 +394,7 @@ def run_astra(files, prompt, out, model, effort):
     schema = out / "schema.json"
     schema.write_text(json.dumps(SCHEMA))
     cmd = [str(CODEX), "exec", "-m", model, "-s", "read-only", "--skip-git-repo-check", "-C", str(out),
-           "-c", f"model_reasoning_effort={effort}", "--output-schema", str(schema), "-o", str(out / "answer.txt")]
+           "-c", f"model_reasoning_effort={effort}", "-c", "approval_policy=never", "--output-schema", str(schema), "-o", str(out / "answer.txt")]
     for f in files:
         cmd += ["-i", str(f)]
     cmd += ["--", prompt]
@@ -412,7 +413,7 @@ def main():
     ap.add_argument("--round", type=int, default=1)
     ap.add_argument("--views", type=int, default=4)
     ap.add_argument("--origin", type=float, nargs=3, help="frame origin for objects placed in world coordinates")
-    ap.add_argument("--model", default="gpt-6-astra")
+    ap.add_argument("--model", default="gpt-6.3-astra")
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--dry", action="store_true", help="build the packet only")
     ap.add_argument("--frames", nargs="+", help="use these views instead of choosing (for before/after checks)")

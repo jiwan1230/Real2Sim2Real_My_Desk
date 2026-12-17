@@ -1,0 +1,132 @@
+{
+  "identity": "Small handheld keyboard cleaning brush with a pale lavender plastic handle and ivory bristles; brand unknown.",
+  "notes": "Rounded the head backing and replaced the seven solid bristle blocks with two separated rows of five rounded bundles, keeping the handle and overall footprint. Bundles approximate the fine bristles; their precise spacing and depth are uncertain.",
+  "parts": [
+    {
+      "name": "rounded_head_backing",
+      "type": "ellipsoid",
+      "size": [0.0398, 0.0045, 0.012],
+      "pos": [0, 0.0065, 0.017],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "handle_mount",
+      "type": "ellipsoid",
+      "size": [0.0115, 0.0048, 0.0105],
+      "pos": [0, 0.0125, 0.014],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.84, 0.84, 0.88, 1]
+    },
+    {
+      "name": "handle_collar",
+      "type": "cylinder",
+      "size": [0.0068],
+      "pos": [0, 0.01825, 0.01],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0, 0.016, 0.01, 0, 0.0205, 0.01],
+      "rgba": [0.82, 0.82, 0.86, 1]
+    },
+    {
+      "name": "handle",
+      "type": "capsule",
+      "size": [0.0058],
+      "pos": [0, 0.06425, 0.009],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0, 0.02, 0.009, 0, 0.1085, 0.009],
+      "rgba": [0.84, 0.84, 0.88, 1]
+    },
+    {
+      "name": "lower_bristle_bundle_1",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.0165, 0.0048],
+      "pos": [-0.0305, -0.0115, 0.0048],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.87, 0.87, 0.83, 1]
+    },
+    {
+      "name": "lower_bristle_bundle_2",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [-0.01525, -0.012, 0.0048],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.9, 0.9, 0.86, 1]
+    },
+    {
+      "name": "lower_bristle_bundle_3",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [0, -0.012, 0.0048],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.88, 0.88, 0.84, 1]
+    },
+    {
+      "name": "lower_bristle_bundle_4",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [0.01525, -0.012, 0.0048],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.9, 0.9, 0.86, 1]
+    },
+    {
+      "name": "lower_bristle_bundle_5",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.0165, 0.0048],
+      "pos": [0.0305, -0.0115, 0.0048],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.87, 0.87, 0.83, 1]
+    },
+    {
+      "name": "upper_bristle_bundle_1",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.0165, 0.0048],
+      "pos": [-0.0305, -0.0115, 0.0152],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.9, 0.9, 0.86, 1]
+    },
+    {
+      "name": "upper_bristle_bundle_2",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [-0.01525, -0.012, 0.0152],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.92, 0.92, 0.88, 1]
+    },
+    {
+      "name": "upper_bristle_bundle_3",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [0, -0.012, 0.0152],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.9, 0.9, 0.86, 1]
+    },
+    {
+      "name": "upper_bristle_bundle_4",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.017, 0.0048],
+      "pos": [0.01525, -0.012, 0.0152],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.92, 0.92, 0.88, 1]
+    },
+    {
+      "name": "upper_bristle_bundle_5",
+      "type": "ellipsoid",
+      "size": [0.0078, 0.0165, 0.0048],
+      "pos": [0.0305, -0.0115, 0.0152],
+      "euler_deg": [0, 0, 0],
+      "fromto": [],
+      "rgba": [0.9, 0.9, 0.86, 1]
+    }
+  ]
+}

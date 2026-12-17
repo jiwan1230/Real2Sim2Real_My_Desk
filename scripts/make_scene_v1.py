@@ -24,8 +24,27 @@ WHITE, BLACK, DARK = [0.93, 0.93, 0.91, 1], [0.06, 0.06, 0.07, 1], [0.15, 0.16, 
 # thin wires pass through each other under MuJoCo's default soft contact (solref 0.02):
 # stiffer contacts for the hooks and the hanging chain (timeconst >= 2 x timestep)
 WIRE_SOLREF, WIRE_SOLIMP = [0.004, 1], [0.95, 0.99, 0.0005]
-FABRIC, METAL = [0.56, 0.59, 0.65, 1], [0.72, 0.73, 0.75, 1]
+FABRIC, METAL = [0.68, 0.71, 0.78, 1], [0.72, 0.73, 0.75, 1]  # light bluish-grey partition fabric (Astra review)
 PAD_TOP = 0.008  # mouse pad surface: stitched edge 6.3 mm, inside 8-9 mm (dense depth)
+# Static things lying on the desk (sheets, pad, stand plates) reach this far down into it for
+# contact. A thin box only pushes out through its nearer face: an object driven more than half
+# its thickness in (a hard throw) gets pushed down instead of up and stays stuck.
+SINK = 0.02
+
+
+def rounded_slab(t, w, h, rc, re, n=6, layers=1):
+    """Vertices of a convex slab t thick (x), w wide (y), h tall (z), centred: face corners rounded
+    with radius rc and the face edges with re, as `layers` steps of a quarter circle (1 = a chamfer)."""
+    def outline(hw, hh, r):
+        pts = []
+        for cy, cz, a0 in ((hw - r, hh - r, 0), (-hw + r, hh - r, 90), (-hw + r, -hh + r, 180), (hw - r, -hh + r, 270)):
+            pts += [(cy + r * np.cos(a), cz + r * np.sin(a)) for a in np.radians(a0 + np.linspace(0, 90, n))]
+        return pts
+    out = []
+    for phi in np.radians(np.linspace(0, 90, layers + 1)):
+        x, inset = t / 2 - re + re * np.sin(phi), re * (1 - np.cos(phi))
+        out += [[s * x, y, z] for s in (-1, 1) for y, z in outline(w / 2 - inset, h / 2 - inset, rc - inset)]
+    return np.round(out, 6).tolist()
 
 
 def box(size, pos=(0, 0, 0), **kw):
@@ -137,17 +156,30 @@ def keyboard():
     return parts
 
 
-def pen(body_rgba, grip_rgba, length, r, roll=140.0):
-    """Pen lying along local x, tip at +x: barrel and grip capsules, a cone-ish tip and a clip
-    near the back that stands off the barrel. It rests on the barrel and the clip's edge, the clip
-    rolled `roll` degrees from the top (cos = r / clip radius), so a pushed pen rolls and stops."""
-    a, b = -length / 2 + r, length / 2 - r
+def pen(body_rgba, grip_rgba, length, r, roll=140.0, tip="cone", tip_rgba=(0.75, 0.75, 0.77, 1), knob=False):
+    """Pen lying along local x, tip at +x: barrel capsule, grip cylinder, then a conical writing
+    tip (a convex mesh, 16 mm taper) or, for a capped pen, a rounded cap; an optional click knob at
+    the back and a clip near the back that stands off the barrel. It rests on the barrel, the grip
+    and the clip's edge, the clip rolled `roll` degrees from the top (cos = r / clip radius), so a
+    pushed pen rolls and stops (close-ups B/01494, B/01693, B/01933)."""
+    taper = 0.016 if tip == "cone" else 0.012
+    back = -length / 2 + (0.007 if knob else 0)
+    a, b = back + r, length / 2 - taper
     R, th = r + 0.0006, np.radians(roll)
-    return [rod((a, 0, r), (b - 0.045, 0, r), r, name="barrel", rgba=body_rgba),
-            rod((b - 0.045, 0, r), (b - 0.004, 0, r), r * 1.08, name="grip", rgba=grip_rgba),
-            rod((b - 0.004, 0, r), (length / 2 - 0.0015, 0, r), r * 0.45, name="tip", rgba=[0.75, 0.75, 0.77, 1]),
-            box([0.045, 0.004, 0.0016], (a + 0.028, -R * np.sin(th), r + R * np.cos(th)), euler_deg=[roll, 0, 0], name="clip",
-                rgba=[0.78, 0.78, 0.8, 1])]
+    parts = [rod((a, 0, r), (b - 0.045, 0, r), r, name="barrel", rgba=body_rgba),
+             {"type": "cylinder", "size": [r * 1.08, 0.0225], "pos": [b - 0.0225, 0, r], "euler_deg": [0, 90, 0], "name": "grip",
+              "rgba": grip_rgba},
+             box([0.045, 0.004, 0.0016], (a + 0.028, -R * np.sin(th), r + R * np.cos(th)), euler_deg=[roll, 0, 0], name="clip",
+                 rgba=[0.78, 0.78, 0.8, 1])]
+    if tip == "cone":
+        ring = lambda x, rr: [[x, rr * np.cos(t), r + rr * np.sin(t)] for t in np.linspace(0, 2 * np.pi, 16, endpoint=False)]
+        parts.append({"type": "mesh", "vertices": np.round(ring(b, r) + ring(length / 2, 0.0009), 6).tolist(), "name": "tip",
+                      "rgba": list(tip_rgba)})
+    else:  # cap end, rounded
+        parts.append(rod((b, 0, r), (length / 2 - r, 0, r), r * 1.02, name="cap", rgba=body_rgba))
+    if knob:
+        parts.append(rod((-length / 2 + 0.0025, 0, r), (back + 0.002, 0, r), r * 0.55, name="knob", rgba=body_rgba))
+    return parts
 
 
 def notebook(w, d, h):
@@ -203,7 +235,9 @@ def desk_top():
     s_left, s_right, depth = -0.99 / e[0], 0.69 / e[0], 0.86  # window sill inner face to right partition, edge to back partition
     c = p0 + e * (s_left + s_right) / 2 + n * depth / 2
     return {"name": "desk_top", "class": "static", "pos": [c[0], c[1], 0], "yaw_deg": DESK_YAW, "rgba": [0.9, 0.9, 0.88, 1],
-            "parts": [box([s_right - s_left, depth, 0.03], (0, 0, -0.015))],
+            "parts": [box([s_right - s_left, depth, 0.03], (0, 0, -0.015), name="slab", collide=False),
+                      # contact volume 10 cm deep (hidden), so a thrown object can never pass its middle
+                      box([s_right - s_left, depth, 0.10], (0, 0, -0.05), name="collider", group=3)],
             "later": "same; real top is 3 cm thick laminate on a white sled frame"}
 
 
@@ -225,7 +259,7 @@ def laptop():
     foot = np.array([base_c[0], base_c[1], 0]) + 0.02 * np.array([u[0], u[1], 0])
     arm_top = base_c - 0.012 * n
     stand = {"name": "laptop_stand", "class": "static", "pos": [0, 0, 0], "rgba": METAL,
-             "parts": [box([0.16, 0.14, 0.006], (foot[0], foot[1], 0.003), euler_deg=[0, 0, np.degrees(np.arctan2(h[1], h[0]))]),
+             "parts": [box([0.16, 0.14, 0.006 + SINK], (foot[0], foot[1], (0.006 - SINK) / 2), euler_deg=[0, 0, np.degrees(np.arctan2(h[1], h[0]))]),
                        rod((foot[0], foot[1], 0.006), arm_top, 0.018)],
              "later": "same (approx shape, folding stand)"}
     lid = {"name": "laptop_lid", "class": "hinge", "pos": [0, 0, 0], "mass": 0.6, "rgba": [0.62, 0.64, 0.67, 1],
@@ -267,7 +301,7 @@ def monitors():
     stand = pc + 0.09 * back
     dell = {"name": "dell_monitor", "class": "static", "pos": [0, 0, 0], "rgba": BLACK,
             "parts": [box([0.33, 0.04, 0.53], (pc[0], pc[1], 0.158 + 0.265), euler_deg=[0, 0, dyaw], name="panel", rgba=DARK),
-                      box([0.22, 0.17, 0.012], (stand[0], stand[1], 0.006), euler_deg=[0, 0, dyaw], name="foot"),
+                      box([0.22, 0.17, 0.012 + SINK], (stand[0], stand[1], (0.012 - SINK) / 2), euler_deg=[0, 0, dyaw], name="foot"),
                       box([0.07, 0.03, 0.36], (stand[0], stand[1], 0.19), euler_deg=[0, 0, dyaw], name="neck")],
             "later": "same; top half placed from the 24 inch portrait size (black screen gave no points)"}
     riser = {"name": "monitor_riser", "class": "static", "pos": [0.0205, 0.4325, 0], "yaw_deg": yaw, "rgba": [0.62, 0.82, 0.77, 0.75],
@@ -293,7 +327,8 @@ def partitions():
         {"name": "window_wall", "class": "visual", "pos": [0, 0, 0], "rgba": [0.95, 0.95, 0.95, 1],
          "parts": [box([0.05, 0.84, 1.2], (-1.155, 0.27, 0.65))], "later": "background (window view not modelled)"},
         {"name": "floor", "class": "static", "pos": [0, 0, FLOOR_Z], "rgba": [0.45, 0.45, 0.47, 1],
-         "parts": [box([3.0, 3.0, 0.02], (0, 0, -0.01))], "later": "same; height assumed (73 cm desk)"},
+         # a plane: things thrown off the desk could roll off the edge of a 3 m floor box
+         "parts": [{"type": "plane", "size": [1.5, 1.5, 0.05]}], "later": "same; height assumed (73 cm desk)"},
     ]
 
 
@@ -320,11 +355,19 @@ def desk_items():
     prof = json.loads((ROOT / "sim/astra/tumbler/r2/result.json").read_text())
     add("tumbler", hollow_tumbler(prof), 0.35, [0.065, 0.07, 0.08, 1], "same (hollow, open top)", pos=(0.369, -0.018, 0))
     # photos B/01450, B/01665: green 4-colour multi-pen, gray gel pen, blue highlighter (all with clips)
-    for nm, c, yaw, spec in (("pen_green", (0.139, 0.057), -66, ([0.55, 0.72, 0.68, 0.9], [0.4, 0.55, 0.52, 1], 0.145, 0.0060)),
-                             ("pen_gray", (0.165, 0.057), -70, ([0.68, 0.68, 0.7, 1], [0.6, 0.6, 0.62, 1], 0.145, 0.0055)),
-                             ("pen_blue", (0.210, 0.052), -86, ([0.25, 0.65, 0.9, 0.95], [0.75, 0.77, 0.8, 1], 0.148, 0.0062))):
+    # axis line and yaw fitted to the raised dense points (sim/pens_fit.json); the position along the axis is
+    # kept from the photos because the back ends blend into the wrist rest's edge in the dense cloud
+    # (the grey pen sits 6 mm further forward so its knob clears the wrist rest)
+    for nm, c, yaw, spec, kw in (
+            ("pen_green", (0.1464, 0.0603), -65.9, ([0.55, 0.72, 0.68, 0.9], [0.4, 0.55, 0.52, 1], 0.145, 0.0060),
+             dict(tip_rgba=(0.7, 0.85, 0.82, 0.8))),  # multi-colour pen: clear green barrel, rubber grip, clear cone
+            ("pen_gray", (0.1861, 0.0539), -82.2, ([0.68, 0.68, 0.7, 1], [0.6, 0.6, 0.62, 1], 0.145, 0.0055),
+             dict(knob=True)),  # Monami FX 153: click knob, lighter grip, silver point
+            ("pen_blue", (0.2197, 0.0517), -91.8, ([0.25, 0.65, 0.9, 0.95], [0.7, 0.8, 0.88, 0.9], 0.148, 0.0062),
+             dict(tip="cap"))):  # capped pen: clear front section with the refill, blue rounded cap
         roll = {"pen_green": 125, "pen_gray": 123, "pen_blue": 126}[nm]  # clip angle where each pen comes to rest (settle test)
-        add(nm, pen(*spec, roll=roll), 0.012 if nm != "pen_green" else 0.018, spec[0], "same (clip stops it rolling)", pos=(*c, 0), yaw=yaw)
+        add(nm, pen(*spec, roll=roll, **kw), 0.012 if nm != "pen_green" else 0.018, spec[0], "same (clip stops it rolling)",
+            pos=(*c, 0), yaw=yaw)
     add("car_key", [box([0.075, 0.032, 0.018], (0, 0, 0.009)),
                     {"type": "cylinder", "size": [0.012, 0.002], "pos": [-0.048, 0, 0.002], "name": "ring", "rgba": METAL}],
         0.03, BLACK, "ring could become a free ring body", pos=(0.285, -0.014, 0), yaw=-46)
@@ -360,28 +403,38 @@ def soft_and_hanging():
     outline = np.r_[np.c_[0.339 + 0.0983 * np.cos(t), 0.207 + 0.0983 * np.sin(t)],
                     [(0.265, 0.12), (0.272, 0.096), (0.29, 0.085), (0.33, 0.082), (0.37, 0.088), (0.40, 0.102)]]
     outline[:, 0] = np.maximum(outline[:, 0], 0.2475)  # its left edge meets the wrist rest's end (x 0.2465)
-    pad = np.vstack([np.c_[outline, np.zeros(len(outline))], np.c_[outline, np.full(len(outline), PAD_TOP)]])
+    pad = np.vstack([np.c_[outline, np.full(len(outline), -SINK)], np.c_[outline, np.full(len(outline), PAD_TOP)]])
     cushion = [[0.330 + 0.055 * np.cos(a) * k, 0.122 + 0.032 * np.sin(a) * k, z] for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)
-               for k, z in ((1.0, PAD_TOP), (0.85, 0.014), (0.6, 0.018), (0.3, 0.019))]
+               for k, z in ((1.0, -SINK), (1.0, PAD_TOP), (0.85, 0.014), (0.6, 0.018), (0.3, 0.019))]
     out.append({"name": "mouse_pad", "class": "static", "pos": [0, 0, 0], "rgba": BLACK,
                 "parts": [{"type": "mesh", "vertices": np.round(pad, 5).tolist(), "name": "pad"},
                           {"type": "mesh", "vertices": np.round(cushion, 5).tolist(), "name": "cushion", "rgba": [0.08, 0.08, 0.09, 1]}],
                 "later": "foam; stays static (the gel cushion could be a soft body)"})
     out.append({"name": "charuco_paper", "class": "deformable", "pos": [0, 0, 0], "rgba": [0.85, 0.85, 0.85, 1],
-                "parts": [box([0.297, 0.210, 0.0004], (0, 0, 0.0002), name="sheet"),
+                "parts": [box([0.297, 0.210, 0.0004 + SINK], (0, 0, (0.0004 - SINK) / 2), name="sheet"),
                           # 7 x 5 squares of 35 mm with the board's ArUco markers as a texture
                           box([0.245, 0.175, 0.0002], (0, 0, 0.0005), name="board", material="charuco", rgba=[1, 1, 1, 1], collide=False)],
                 "later": "cloth/shell sheet"})
-    out.append({"name": "lens_cloth", "class": "deformable", "pos": [0.234, -0.106, 0], "rgba": [0.88, 0.9, 0.93, 1],
-                # square microfibre cloth lying flat with one tented fold in its right half (photos B/02299, B/02324)
-                "parts": [box([0.14, 0.13, 0.0015], (0, 0, 0.00075), name="sheet"),
-                          {"type": "ellipsoid", "size": [0.012, 0.026, 0.026], "pos": [0.02, 0.03, 0], "euler_deg": [0, 0, 15], "name": "fold_top"},
-                          {"type": "ellipsoid", "size": [0.011, 0.022, 0.018], "pos": [0.03, -0.002, 0], "euler_deg": [0, 0, 25], "name": "fold_mid"},
-                          {"type": "ellipsoid", "size": [0.009, 0.018, 0.010], "pos": [0.045, -0.027, 0], "euler_deg": [0, 0, 40], "name": "fold_end"}],
-                "later": "cloth (crumpled microfibre, up to 2.5 cm high)"})
+    # square microfibre cloth lying flat (2 mm with its wrinkles) with one tented fold. What is drawn is the
+    # dense height map over the cloth's colour footprint (sim/lens_cloth_scan.json from scan_mesh.py --blue);
+    # contact is a sheet over the footprint plus half-buried ellipsoids fitted to the same height map (Huber
+    # loss, 2 mm cells, rms 3.0 mm), hidden, since MuJoCo would collide with the scan's convex hull
+    cloth_pos = np.array([0.234, -0.106, 0])
+    scan = json.loads((ROOT / "sim/lens_cloth_scan.json").read_text())
+    V = np.array(scan["vertices"]) + np.array(scan["origin"]) - cloth_pos
+    lo, hi = V.min(0), V.max(0)
+    hidden = {"group": 3}
+    out.append({"name": "lens_cloth", "class": "deformable", "pos": cloth_pos.tolist(), "rgba": [0.88, 0.9, 0.93, 1],
+                "parts": [{"type": "mesh", "vertices": V.round(5).tolist(), "faces": scan["faces"], "name": "surface", "collide": False},
+                          box([*(hi - lo)[:2], 0.002 + SINK], (*(lo + hi)[:2] / 2, (0.002 - SINK) / 2), name="sheet", **hidden),
+                          {"type": "ellipsoid", "size": [0.0327, 0.0452, 0.0281], "pos": [0.0143, -0.0127, 0], "name": "fold_main", **hidden},
+                          {"type": "ellipsoid", "size": [0.0606, 0.0436, 0.0137], "pos": [0.0116, -0.0140, 0], "name": "fold_skirt", **hidden},
+                          {"type": "ellipsoid", "size": [0.0128, 0.0081, 0.0123], "pos": [0.0341, 0.0298, 0], "name": "fold_small", **hidden}],
+                "later": "cloth (crumpled microfibre, fold up to 31 mm high)"})
     for nm, c, yaw in (("note_riser_left", (-0.21, 0.383, 0.058), DESK_YAW), ("note_riser_right", (0.291, 0.357, 0.066), DESK_YAW),
                        ("note_dell", (0.554, 0.255, 0.132), -34.0)):
-        out.append({"name": nm, "class": "deformable", "pos": list(c), "yaw_deg": yaw, "rgba": [0.6, 0.9, 0.8, 1],
+        # pale mint: hue from the dense cloud (r/g 0.74, b/g 0.93), brighter than its vertical faces read
+        out.append({"name": nm, "class": "deformable", "pos": list(c), "yaw_deg": yaw, "rgba": [0.68, 0.92, 0.86, 1],
                     "parts": [box([0.076, 0.001, 0.076])], "later": "cloth (sticky note, one edge glued)"})
     # AirPods Max in the smart case, standing on its cups with the case's back
     # leaning 8 deg onto the right partition (face x = 0.668) and the headband
@@ -428,18 +481,26 @@ def airpods_chain(y, x=0.6485):
     bot = top - 2 * hl
     zr = bot + rw + rr - R                   # ring centre: its top wire rests on the biner's bottom wire
     ze = zr - R + rr + re - Re               # eyelet centre
-    case_top = ze - Re - re + 0.0007
     metal = METAL
     stiff = {"solref": WIRE_SOLREF, "solimp": WIRE_SOLIMP}
+    # the shell's eyelet is at its top corner on the +y side (photo A/02492), so the case hangs about 18 deg
+    # off vertical with its centre under the eyelet (three Astra reviews flagged an upright case)
+    ey, ez = 0.011, 0.030 + Re + re - 0.0007
+    th = np.arctan2(ey, ez)
+    roll = lambda v: np.round([v[0], v[1] * np.cos(th) - v[2] * np.sin(th), v[1] * np.sin(th) + v[2] * np.cos(th)], 6).tolist()
     return [
         {"name": "carabiner", "class": "free", "pos": [x, y, zb], "mass": 0.008, "rgba": metal, **stiff,
          "parts": loop((0, 0, hl / 2), (a, hl / 2), rw, name="top") + loop((0, 0, -hl / 2), (a, hl / 2), rw, name="bottom"),
          "later": "same (rigid S-biner, gates closed)"},
         {"name": "key_ring", "class": "free", "pos": [x, y, zr], "mass": 0.003, "rgba": metal, **stiff,
          "parts": loop((0, 0, 0), (R, R), rr, plane="xz", n=14, name="ring"), "later": "same"},
-        {"name": "airpods_case", "class": "free", "pos": [x, y, case_top - 0.030], "mass": 0.06, "rgba": [0.95, 0.95, 0.95, 1], **stiff,
-         "parts": [box([0.024, 0.046, 0.060], name="case")]
-                  + loop((0, 0, 0.030 + Re + re - 0.0007), (Re, Re), re, n=10, name="eyelet", rgba=[0.85, 0.87, 0.9, 1]),
+        {"name": "airpods_case", "class": "free", "pos": [x, y, ze - np.hypot(ey, ez)], "mass": 0.06, "rgba": [0.97, 0.96, 0.93, 1], **stiff,
+         # AirPods Pro case in a clear shell: 48 x 60 x 24 mm, pebble-like: 13 mm face corners and 8 mm
+         # edge rounds (two whole-scene Astra reviews flagged the flat chamfers); a convex mesh, so contact
+         # matches the look. Built already tilted to where it comes to rest
+         "parts": [{"type": "mesh", "vertices": [roll(v) for v in rounded_slab(0.024, 0.048, 0.060, 0.013, 0.008, layers=4)], "name": "case"}]
+                  + [{**q, "fromto": roll(q["fromto"][:3]) + roll(q["fromto"][3:])}
+                     for q in loop((0, ey, ez), (Re, Re), re, n=10, name="eyelet", rgba=[0.85, 0.87, 0.9, 1])],
          "later": "same"},
     ]
 
@@ -518,12 +579,100 @@ def apply_astra(objects):
                  shape_source=f"astra {a['model']} round {a['round']}")
 
 
+def fit_stand_base(objects):
+    """The laptop stand's foot is hidden under the laptop in every view, so Astra's plate size is a guess;
+    the notebook beside it is measured. Shrink the plate 0.88x about its centre so it clears the spiral."""
+    o = next(o for o in objects if o["name"] == "laptop_stand")
+    if "astra" not in o.get("shape_source", ""):
+        return
+    c = np.array(next(p for p in o["parts"] if p["name"] == "base_centre")["pos"][:2])
+    for p in o["parts"]:
+        if p["name"].startswith("base_"):
+            p["pos"] = [*(c + 0.88 * (np.array(p["pos"][:2]) - c)).round(5).tolist(), p["pos"][2]]
+            p["size"] = [round(v * 0.88, 5) for v in p["size"][:2]] + p["size"][2:] if p["type"] == "box" else [round(p["size"][0] * 0.88, 5), p["size"][1]]
+
+
+def level_dell_base(objects):
+    """Astra tilted the Dell stand's base 3 deg, which lifts its back 9 mm off the desk; the base lies flat.
+    Keep Astra's outline, lay it flat and 12 mm thick (the neck starts at 12 mm)."""
+    o = next(o for o in objects if o["name"] == "dell_monitor")
+    for p in o["parts"]:
+        if p["name"].startswith("base_") and "euler_deg" in p:
+            p["euler_deg"] = [0, 0, p["euler_deg"][2]]
+            p["size"] = p["size"][:2] + [0.006] if p["type"] == "box" else [p["size"][0], 0.006]
+            p["pos"] = [p["pos"][0], p["pos"][1], 0.006]
+
+
+def smooth_headband(objects, per=3):
+    """Astra's headband is a chain of straight capsules with corners at the joints (whole-scene review r3);
+    the real band is one continuous arch. Resample the same joints as a Catmull-Rom curve, `per` pieces
+    per original segment, each keeping its segment's radius and colour."""
+    o = next(o for o in objects if o["name"] == "headphones")
+    band = [p for p in o["parts"] if p["name"].startswith("band_") and "fromto" in p]
+    if len(band) < 3 or not all(np.allclose(a["fromto"][3:], b["fromto"][:3]) for a, b in zip(band, band[1:])):
+        return
+    pts = [np.array(band[0]["fromto"][:3])] + [np.array(p["fromto"][3:]) for p in band]
+    P = [2 * pts[0] - pts[1]] + pts + [2 * pts[-1] - pts[-2]]
+    pieces = []
+    for i, seg in enumerate(band):
+        p0, p1, p2, p3 = P[i:i + 4]
+        t = np.linspace(0, 1, per + 1)[:, None]
+        c = 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t ** 2 + (3 * p1 - p0 - 3 * p2 + p3) * t ** 3)
+        pieces += [rod(c[k].round(5), c[k + 1].round(5), seg["size"][0], name=f"band_{i}_{k}", rgba=seg["rgba"]) for k in range(per)]
+    o["parts"] = [p for p in o["parts"] if p not in band] + pieces
+
+
+def brush_envelope(objects, cols=16, rows=2):
+    """Astra draws the brush's bristles as rows of rounded tufts, whose gaps and domed ends a gripper would
+    catch on and which look like eggs; the real bristles are a flat bank of fine fibres along y. Contact
+    is the tufts' bounding box (hidden); what is drawn is a grid of thin bundles filling the same box."""
+    o = next(o for o in objects if o["name"] == "keyboard_brush")
+    tufts = [p for p in o["parts"] if "bristle" in p["name"] and p["type"] == "ellipsoid" and "euler_deg" not in p]
+    if not tufts:
+        return
+    lo = np.min([np.subtract(p["pos"], p["size"]) for p in tufts], 0)
+    hi = np.max([np.add(p["pos"], p["size"]) for p in tufts], 0)
+    rgba = tufts[0]["rgba"]
+    o["parts"] = [p for p in o["parts"] if p not in tufts]
+    pitch = (hi - lo) / [cols, 1, rows]
+    for i in range(cols):
+        for k in range(rows):
+            c = lo + pitch * [i + 0.5, 0.5, k + 0.5]
+            o["parts"].append(box([pitch[0] * 0.8, hi[1] - lo[1], pitch[2] * 0.85], c.round(5).tolist(),
+                                  name=f"bristles_{i}_{k}", rgba=rgba, collide=False))
+    o["parts"].append(box((hi - lo).round(5).tolist(), ((lo + hi) / 2).round(5).tolist(), name="bristle_block", group=3))
+
+
+def sink_bases(objects):
+    """Thin static parts lying on the desk reach SINK down into it for contact (see SINK). Runs after
+    Astra, whose parts start at z = 0: boxes and upright cylinders with their bottom on the desk."""
+    for o in objects:
+        if o["class"] not in ("static", "deformable") or abs(o.get("pos", [0, 0, 0])[2]) > 1e-6:
+            continue
+        for p in o["parts"]:
+            if (p["type"] not in ("box", "cylinder") or "fromto" in p or p.get("collide") is False
+                    or any(abs(a) > 1e-6 for a in p.get("euler_deg", [0, 0, 0])[:2])):
+                continue
+            hz = p["size"][2] if p["type"] == "box" else p["size"][1]
+            if abs(p["pos"][2] - hz) < 0.0015 and hz < 0.01:  # bottom on the desk and thinner than 2 cm
+                if p["type"] == "box":
+                    p["size"] = [p["size"][0], p["size"][1], hz + SINK / 2]
+                else:
+                    p["size"] = [p["size"][0], hz + SINK / 2]
+                p["pos"] = [p["pos"][0], p["pos"][1], p["pos"][2] - SINK / 2]
+
+
 def main():
     out = Path(sys.argv[1] if len(sys.argv) > 1 else "sim/scene_v1.json")
     front_y = -0.1643
     objects = ([desk_top()] + partitions() + monitors() + laptop() + electronics() + soft_and_hanging() + desk_items()
                + [robot_pedestal(front_y)])
     apply_astra(objects)
+    fit_stand_base(objects)
+    level_dell_base(objects)
+    smooth_headband(objects)
+    brush_envelope(objects)
+    sink_bases(objects)
     contact_settings(objects)
     scene = {
         "frame": "desk frame: origin ChArUco board centre, X right, Y towards the monitors, Z up, metres",
@@ -536,6 +685,10 @@ def main():
         "objects": objects,
         # the printed board itself (charuco/boards.json, drawn by OpenCV 4.13 like the print), path relative to sim/
         "materials": [{"name": "charuco", "texture": {"file": "textures/charuco_A4_7x5.png"}, "texrepeat": [1, 1]}],
+        # MuJoCo contacts are soft: at the default solref 0.02 an object thrown at 4 m/s sinks ~3 cm
+        # before it stops. 1 ms steps allow a 2 ms time constant (it must be >= 2 steps): ~5 mm.
+        # solmix 1000 keeps these values when a scene geom touches the PiPER, which has its own defaults.
+        "physics": {"timestep": 0.001, "geom_default": {"solref": [0.002, 1], "solimp": [0.95, 0.99, 0.001, 0.5, 2], "solmix": 1000}},
     }
     out.write_text(json.dumps(scene, indent=1, default=lambda x: float(x)))
     counts = {}

@@ -1,0 +1,132 @@
+{
+  "identity": "Apple AirPods Max in a dark Smart Case",
+  "notes": "Flattened the two case lobes and narrowed the broad upper flap; replaced the scalloped headband with overlapping long capsules and thin canopy inserts. Preserved the leaning arrangement and footprint centre; primitive geometry only approximates the curved fabric and flap edges.",
+  "parts": [
+    {
+      "name": "cup_l_shell",
+      "type": "ellipsoid",
+      "size": [0.017, 0.041, 0.046],
+      "pos": [0.003, -0.044, 0.047],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.23, 0.27, 0.31, 1]
+    },
+    {
+      "name": "cup_r_shell",
+      "type": "ellipsoid",
+      "size": [0.017, 0.041, 0.046],
+      "pos": [0.003, 0.044, 0.047],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.23, 0.27, 0.31, 1]
+    },
+    {
+      "name": "case_l_cover",
+      "type": "ellipsoid",
+      "size": [0.007, 0.041, 0.044],
+      "pos": [-0.012, -0.044, 0.0436],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.105, 0.125, 0.15, 1]
+    },
+    {
+      "name": "case_r_cover",
+      "type": "ellipsoid",
+      "size": [0.007, 0.041, 0.044],
+      "pos": [-0.012, 0.044, 0.0436],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.105, 0.125, 0.15, 1]
+    },
+    {
+      "name": "case_upper_flap",
+      "type": "ellipsoid",
+      "size": [0.007, 0.067, 0.029],
+      "pos": [-0.012, 0, 0.077],
+      "euler_deg": [0, 8, 0],
+      "fromto": [],
+      "rgba": [0.115, 0.135, 0.165, 1]
+    },
+    {
+      "name": "slider_l",
+      "type": "capsule",
+      "size": [0.0028],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.007, -0.073, 0.087, 0.01, -0.075, 0.103],
+      "rgba": [0.57, 0.6, 0.62, 1]
+    },
+    {
+      "name": "slider_r",
+      "type": "capsule",
+      "size": [0.0028],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.007, 0.073, 0.087, 0.01, 0.075, 0.103],
+      "rgba": [0.57, 0.6, 0.62, 1]
+    },
+    {
+      "name": "band_l_side",
+      "type": "capsule",
+      "size": [0.006],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.01, -0.075, 0.101, 0.003, -0.065, 0.15],
+      "rgba": [0.04, 0.052, 0.065, 1]
+    },
+    {
+      "name": "band_l_shoulder",
+      "type": "capsule",
+      "size": [0.007],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.003, -0.065, 0.15, -0.004, -0.028, 0.1795],
+      "rgba": [0.04, 0.05, 0.062, 1]
+    },
+    {
+      "name": "band_crown",
+      "type": "capsule",
+      "size": [0.0075],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.004, -0.028, 0.1795, -0.004, 0.028, 0.1795],
+      "rgba": [0.04, 0.05, 0.062, 1]
+    },
+    {
+      "name": "band_r_shoulder",
+      "type": "capsule",
+      "size": [0.007],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [-0.004, 0.028, 0.1795, 0.003, 0.065, 0.15],
+      "rgba": [0.04, 0.05, 0.062, 1]
+    },
+    {
+      "name": "band_r_side",
+      "type": "capsule",
+      "size": [0.006],
+      "pos": [0, 0, 0],
+      "euler_deg": [0, 0, 0],
+      "fromto": [0.003, 0.065, 0.15, 0.01, 0.075, 0.101],
+      "rgba": [0.04, 0.052, 0.065, 1]
+    },
+    {
+      "name": "canopy_l",
+      "type": "ellipsoid",
+      "size": [0.016, 0.038, 0.0035],
+      "pos": [0.01, -0.03, 0.168],
+      "euler_deg": [25, 0, 0],
+      "fromto": [],
+      "rgba": [0.075, 0.085, 0.1, 1]
+    },
+    {
+      "name": "canopy_r",
+      "type": "ellipsoid",
+      "size": [0.016, 0.038, 0.0035],
+      "pos": [0.01, 0.03, 0.168],
+      "euler_deg": [-25, 0, 0],
+      "fromto": [],
+      "rgba": [0.075, 0.085, 0.1, 1]
+    }
+  ]
+}
