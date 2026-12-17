@@ -10,9 +10,14 @@ Classes:
     hanging     fixed for now (headphones, AirPods case); later a joint or contact on the hook
     deformable  fixed for now (cloth, paper, sticky notes); later cloth or rods in Newton
     visual      fixed, no collision (cables, background)
-    hinge       body on a hinge joint, e.g. the laptop lid: needs "hinge": {"pos", "axis", "range_deg"}
+    hinge       body on a hinge joint, e.g. the laptop lid: needs "hinge": {"pos", "axis", "range_deg"},
+                optional "damping", "frictionloss", "armature", "solimpfriction"
 Part "size" follows MuJoCo: box half extents, cylinder/capsule [radius, half length].
-A part with "collide": false is drawn but takes no contacts.
+A "mesh" part gives "vertices" in the object frame instead of a size; MuJoCo uses their
+convex hull for contact and inertia, and draws the hull too unless "faces" are given
+(scanned shapes such as the mouse keep their concave look that way).
+A part with "collide": false is drawn but takes no contacts. "friction", "condim",
+"solref" and "solimp" can be set per object or per part (a part's value wins).
 Cameras named after a COLMAP image get that image's pose and field of view, for
 render-vs-photo checks.
 
@@ -36,7 +41,31 @@ def fmt(v):
     return " ".join(f"{x:.6g}" for x in v)
 
 
+_MESH_VOL = {}
+
+
+def mesh_volume(verts):
+    """Volume of the convex hull MuJoCo builds from the vertices (compile with density 1)."""
+    key = tuple(map(tuple, np.round(verts, 7)))
+    if key not in _MESH_VOL:
+        import mujoco
+        xml = (f'<mujoco><asset><mesh name="m" vertex="{fmt(np.ravel(verts))}"/></asset><worldbody><body>'
+               '<freejoint/><geom type="mesh" mesh="m" density="1"/></body></worldbody></mujoco>')
+        _MESH_VOL[key] = float(mujoco.MjModel.from_xml_string(xml).body_mass[1])
+    return _MESH_VOL[key]
+
+
+def mesh_parts(obj):
+    """(asset name, part) for every mesh part of an object and its children."""
+    out = [(f"{obj['name']}/{p.get('name', i)}", p) for i, p in enumerate(obj["parts"]) if p["type"] == "mesh"]
+    for child in obj.get("children", []):
+        out += mesh_parts(child)
+    return out
+
+
 def part_volume(p):
+    if p["type"] == "mesh":
+        return mesh_volume(p["vertices"])
     s = list(p["size"])
     if "fromto" in p:  # capsule/cylinder between two points: size is [radius]
         a, b = np.array(p["fromto"][:3]), np.array(p["fromto"][3:])
@@ -58,14 +87,19 @@ def geom_xml(obj, i, p, mass):
     con, aff, group = CLASS_STYLE[obj["class"]]
     if p.get("collide") is False:  # appearance only, e.g. the steel liner inside the tumbler
         con, aff = 0, 0
-    attrs = {
-        "name": f"{obj['name']}/{p.get('name', i)}", "type": p["type"], "size": fmt(p["size"]),
-        "rgba": fmt(p.get("rgba", obj.get("rgba", [0.7, 0.7, 0.7, 1]))),
-        "contype": con, "conaffinity": aff, "group": group,
-    }
+    name = f"{obj['name']}/{p.get('name', i)}"
+    attrs = {"name": name, "type": p["type"]}
+    if p["type"] == "mesh":
+        attrs["mesh"] = name  # vertices are in the object frame: MuJoCo sets the geom pose itself
+    else:
+        attrs["size"] = fmt(p["size"])
+    attrs.update({"rgba": fmt(p.get("rgba", obj.get("rgba", [0.7, 0.7, 0.7, 1]))),
+                  "contype": con, "conaffinity": aff, "group": group})
+    if "material" in p:  # textured parts (scene "materials"); rgba then tints the texture
+        attrs["material"] = p["material"]
     if "fromto" in p:
         attrs["fromto"] = fmt(p["fromto"])
-    else:
+    elif p["type"] != "mesh":
         attrs["pos"] = fmt(p.get("pos", [0, 0, 0]))
     if "euler_deg" in p:
         attrs["euler"] = fmt(np.radians(p["euler_deg"]))
@@ -73,11 +107,12 @@ def geom_xml(obj, i, p, mass):
         attrs["xyaxes"] = fmt(p["xyaxes"])
     if mass is not None:
         attrs["mass"] = f"{mass:.6g}"
-    if "friction" in obj:
-        attrs["friction"] = fmt(obj["friction"])
-    for key in ("solref", "solimp"):  # stiffer contacts for thin wire parts (hooks, rings)
-        if key in obj:
-            attrs[key] = fmt(obj[key])
+    # MuJoCo takes the larger friction of the two geoms, so static surfaces carry a low
+    # value and each object brings its own (rubber feet, PTFE mouse feet, paper, metal)
+    for key in ("friction", "condim", "solref", "solimp"):  # solref/solimp: stiffer contacts for thin wires
+        val = p.get(key, obj.get(key))
+        if val is not None:
+            attrs[key] = fmt(val) if isinstance(val, (list, tuple)) else str(val)
     return "<geom " + " ".join(f"{k}={quoteattr(str(v))}" for k, v in attrs.items()) + "/>"
 
 
@@ -92,7 +127,10 @@ def body_xml(obj, ind="    "):
         h = obj["hinge"]
         rng = np.radians(h["range_deg"])
         lines.append(f'{ind}  <joint name="{obj["name"]}/hinge" type="hinge" pos="{fmt(h["pos"])}" axis="{fmt(h["axis"])}" '
-                     f'range="{fmt(rng)}" damping="{h.get("damping", 0.5)}" frictionloss="{h.get("frictionloss", 0.2)}"/>')
+                     f'range="{fmt(rng)}" damping="{h.get("damping", 0.5)}" frictionloss="{h.get("frictionloss", 0.2)}"'
+                     # MuJoCo's joint friction is a soft constraint that creeps under a steady load (a lid
+                     # sinks ~0.4 deg/s by default); a harder solimpfriction and some armature hold it
+                     f' armature="{h.get("armature", 0)}" solimpfriction="{fmt(h.get("solimpfriction", [0.9, 0.95, 0.001, 0.5, 2]))}"/>')
     for i, (p, m) in enumerate(zip(obj["parts"], masses)):
         lines.append(ind + "  " + geom_xml(obj, i, p, m))
     for child in obj.get("children", []):
@@ -144,6 +182,15 @@ def main():
     robot = sc.get("robot")
     if robot:
         out.append(f'    <model name="piper" file="{PIPER}"/>')
+    for mat in sc.get("materials", []):  # e.g. {"name", "texture": {texture attributes}, "texrepeat": [u, v]}
+        tex = " ".join(f'{k}="{fmt(v) if isinstance(v, list) else v}"' for k, v in mat["texture"].items())
+        out.append(f'    <texture name="{mat["name"]}" type="2d" {tex}/>')
+        out.append(f'    <material name="{mat["name"]}" texture="{mat["name"]}" texrepeat="{fmt(mat.get("texrepeat", [1, 1]))}"/>')
+    for obj in sc["objects"]:
+        for name, p in mesh_parts(obj):
+            # with "faces" the drawn shape may be concave (scanned mouse); contact and inertia use the hull
+            faces = f' face="{" ".join(map(str, np.ravel(p["faces"])))}" inertia="convex"' if "faces" in p else ""
+            out.append(f'    <mesh name="{name}" vertex="{fmt(np.ravel(p["vertices"]))}"{faces}/>')
     out += ['    <texture name="sky" type="skybox" builtin="flat" rgb1="0.9 0.9 0.92" width="32" height="32"/>',
             "  </asset>",
             "  <worldbody>",

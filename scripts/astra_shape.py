@@ -73,7 +73,9 @@ def scene_model(sc):
     """MuJoCo model of the scene objects only (no robot), with one movable probe camera."""
     xml = ['<mujoco model="packet">', '  <compiler angle="radian"/>',
            # no multisampling: blended edge pixels of thin parts decode to segment ids that do not exist
-           f'  <visual><global offwidth="{BIG_SIZE[1]}" offheight="{BIG_SIZE[0]}"/><quality offsamples="0"/></visual>', "  <worldbody>",
+           f'  <visual><global offwidth="{BIG_SIZE[1]}" offheight="{BIG_SIZE[0]}"/><quality offsamples="0"/></visual>', "  <asset>"]
+    xml += [f'    <mesh name="{n}" vertex="{bm.fmt(np.ravel(p["vertices"]))}"/>' for o in sc["objects"] for n, p in bm.mesh_parts(o)]
+    xml += ["  </asset>", "  <worldbody>",
            '    <light pos="0 0 2.5" dir="0 0 -1" diffuse="0.7 0.7 0.7"/>',
            '    <camera name="probe" pos="0 0 1" fovy="45"/>']
     for o in sc["objects"]:
@@ -121,6 +123,12 @@ def geom_samples(m, d, g, n=48):
     elif t == T.mjGEOM_CAPSULE:
         z = np.clip(p[:, 2], -s[1], s[1])
         p = p[(p[:, 0] ** 2 + p[:, 1] ** 2 + (p[:, 2] - z) ** 2) <= s[0] ** 2]
+    elif t == T.mjGEOM_MESH:  # convex hull: inside every face plane (faces wind outwards)
+        k = m.geom_dataid[g]
+        V = m.mesh_vert[m.mesh_vertadr[k]:m.mesh_vertadr[k] + m.mesh_vertnum[k]]
+        F = V[m.mesh_face[m.mesh_faceadr[k]:m.mesh_faceadr[k] + m.mesh_facenum[k]]]
+        nrm = np.cross(F[:, 1] - F[:, 0], F[:, 2] - F[:, 0])
+        p = p[(p @ nrm.T - (nrm * F[:, 0]).sum(1) <= 1e-9).all(1)]
     return p @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g]
 
 

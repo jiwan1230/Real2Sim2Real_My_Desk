@@ -25,6 +25,7 @@ WHITE, BLACK, DARK = [0.93, 0.93, 0.91, 1], [0.06, 0.06, 0.07, 1], [0.15, 0.16, 
 # stiffer contacts for the hooks and the hanging chain (timeconst >= 2 x timestep)
 WIRE_SOLREF, WIRE_SOLIMP = [0.004, 1], [0.95, 0.99, 0.0005]
 FABRIC, METAL = [0.56, 0.59, 0.65, 1], [0.72, 0.73, 0.75, 1]
+PAD_TOP = 0.008  # mouse pad surface: stitched edge 6.3 mm, inside 8-9 mm (dense depth)
 
 
 def box(size, pos=(0, 0, 0), **kw):
@@ -75,6 +76,126 @@ def hollow_tumbler(prof, n=24, wall=0.0035, floor=0.010, rim=0.008):
     return parts
 
 
+def rounded_prism(length, profile, r, n=4):
+    """Convex mesh vertices: a cross-section profile [(y, z), ...] in the object's yz plane,
+    extruded along x over `length`, with plan corners rounded by r (the section narrows
+    towards each end like a rounded rectangle)."""
+    prof = np.asarray(profile, float)
+    yc, half = prof[:, 0].mean(), np.ptp(prof[:, 0]) / 2
+    verts = []
+    for side in (-1, 1):
+        for th in np.linspace(0, np.pi / 2, n):
+            x = side * (length / 2 - r + r * np.sin(th))
+            k = 1 - r * (1 - np.cos(th)) / half
+            verts += [[x, yc + (y - yc) * k, z] for y, z in prof]
+    return np.round(verts, 5).tolist()
+
+
+def keycap(xc, yc, w, d, z_base, z_top, inset=(0.0055, 0.0045)):
+    """Keycap as a frustum: base w x d, top inset; z_base(y) and z_top(y) give the sloped planes."""
+    v = []
+    for (hw, hd), zf in (((w / 2, d / 2), z_base), ((w / 2 - inset[0] / 2, d / 2 - inset[1] / 2), z_top)):
+        v += [[xc + sx * hw, yc + sy * hd, zf(yc + sy * hd)] for sx in (-1, 1) for sy in (-1, 1)]
+    return np.round(v, 5).tolist()
+
+
+def keyboard():
+    """AULA F87-style TKL (ANSI 87 keys, photo B/02853), local frame on the desk at the case
+    centre. Dense profile: case front rim ~20 mm, keycap tops 30 mm (bottom row) rising to
+    44 mm (F row); case 358 x 138 mm. Keycaps take contacts (gaps between keys are real)."""
+    U, L, D = 0.01905, 0.358, 0.138
+    rim = lambda y: 0.020 + (y + D / 2) * 0.072            # case top, 4.1 deg tilt
+    top = lambda y: 0.0365 + 0.13 * y                      # keycap tops (tilt + row sculpt)
+    case = rounded_prism(L, [(-D / 2, 0.002), (-D / 2, 0.017), (-D / 2 + 0.003, rim(-D / 2)),
+                             (D / 2 - 0.003, rim(D / 2)), (D / 2, rim(D / 2) - 0.003), (D / 2, 0.002)], 0.007)
+    parts = [{"type": "mesh", "vertices": case, "name": "case", "rgba": [0.05, 0.05, 0.06, 1]}]
+    parts += [box([0.022, 0.012, 0.002], (sx * 0.150, sy * 0.054, 0.001), name=f"foot_{i}", rgba=[0.1, 0.1, 0.1, 1],
+                  friction=[0.9, 0.01, 0.0001]) for i, (sx, sy) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1)))]
+    W, B, G = [0.93, 0.93, 0.92, 1], [0.43, 0.53, 0.67, 1], [0.21, 0.23, 0.27, 1]
+    # rows from the back: (units from the left edge, width, colour); 0.25 u gap under the F row
+    rows = [
+        [(0, 1, B)] + [(2 + i, 1, W) for i in range(4)] + [(6.5 + i, 1, G) for i in range(4)]
+        + [(11 + i, 1, W) for i in range(4)] + [(15.25 + i, 1, G) for i in range(3)],
+        [(i, 1, W) for i in range(13)] + [(13, 2, G)] + [(15.25 + i, 1, G) for i in range(3)],
+        [(0, 1.5, G)] + [(1.5 + i, 1, W) for i in range(12)] + [(13.5, 1.5, W)] + [(15.25 + i, 1, G) for i in range(3)],
+        [(0, 1.75, G)] + [(1.75 + i, 1, W) for i in range(11)] + [(12.75, 2.25, B)],
+        [(0, 2.25, G)] + [(2.25 + i, 1, W) for i in range(10)] + [(12.25, 2.75, G), (16.25, 1, B)],
+        [(0, 1.25, G), (1.25, 1.25, G), (2.5, 1.25, G), (3.75, 6.25, B), (10, 1.25, G), (11.25, 1.25, G), (12.5, 1.25, G),
+         (13.75, 1.25, G)] + [(15.25 + i, 1, B) for i in range(3)],
+    ]
+    x_left, y_back = -18.25 * U / 2, D / 2 - 0.009
+    for r, row in enumerate(rows):
+        yc = y_back - U / 2 - (r * U + (0.25 * U if r else 0))
+        for k, (u0, w, rgba) in enumerate(row):
+            xc = x_left + (u0 + w / 2) * U
+            parts.append({"type": "mesh", "name": f"key{r}_{k}", "rgba": rgba,
+                          "vertices": keycap(xc, yc, w * U - 0.001, U - 0.001, lambda y: rim(y) - 0.002, top)})
+    # AULA logo light bar above the arrow keys (appearance only)
+    ybar = y_back - U / 2 - (3 * U + 0.25 * U)
+    parts.append(box([0.045, 0.0025, 0.0006], (x_left + 16.75 * U, ybar, rim(ybar) + 0.0003), name="light_bar",
+                     rgba=[0.55, 0.3, 0.95, 1], collide=False))
+    return parts
+
+
+def pen(body_rgba, grip_rgba, length, r, roll=140.0):
+    """Pen lying along local x, tip at +x: barrel and grip capsules, a cone-ish tip and a clip
+    near the back that stands off the barrel. It rests on the barrel and the clip's edge, the clip
+    rolled `roll` degrees from the top (cos = r / clip radius), so a pushed pen rolls and stops."""
+    a, b = -length / 2 + r, length / 2 - r
+    R, th = r + 0.0006, np.radians(roll)
+    return [rod((a, 0, r), (b - 0.045, 0, r), r, name="barrel", rgba=body_rgba),
+            rod((b - 0.045, 0, r), (b - 0.004, 0, r), r * 1.08, name="grip", rgba=grip_rgba),
+            rod((b - 0.004, 0, r), (length / 2 - 0.0015, 0, r), r * 0.45, name="tip", rgba=[0.75, 0.75, 0.77, 1]),
+            box([0.045, 0.004, 0.0016], (a + 0.028, -R * np.sin(th), r + R * np.cos(th)), euler_deg=[roll, 0, 0], name="clip",
+                rgba=[0.78, 0.78, 0.8, 1])]
+
+
+def notebook(w, d, h):
+    """Spiral notebook (photos B/01143, B/01219): page block between two covers, wire spiral on
+    the left long edge, gold label and index tabs (label, tabs and coils are appearance only)."""
+    cover, black, paper = 0.0012, [0.06, 0.06, 0.07, 1], [0.95, 0.94, 0.9, 1]
+    parts = [box([w, d, cover], (0, 0, cover / 2), name="back_cover", rgba=black),
+             box([w - 0.006, d - 0.004, h - 2 * cover - 0.002], (0.002, 0, h / 2), name="pages", rgba=paper),
+             box([w, d, cover], (0, 0, h - cover / 2), name="front_cover", rgba=black),
+             {"type": "cylinder", "size": [h / 2, d / 2 - 0.006], "pos": [-w / 2 - 0.002, 0, h / 2],
+              "euler_deg": [90, 0, 0], "name": "spiral", "rgba": [0.1, 0.1, 0.12, 0.0]},
+             box([0.045, 0.011, 0.0003], (0.004, 0.015, h + 0.00015), name="label", rgba=[0.76, 0.62, 0.32, 1], collide=False)]
+    parts += [{"type": "cylinder", "size": [h / 2, 0.0006], "pos": [-w / 2 - 0.002, y, h / 2], "euler_deg": [90, 0, 0],
+               "name": f"coil{i}", "rgba": [0.1, 0.1, 0.12, 1], "collide": False}
+              for i, y in enumerate(np.arange(-d / 2 + 0.008, d / 2 - 0.007, 0.0064))]
+    parts += [box([0.008, 0.012, 0.0004], (w / 2 + 0.003, 0.045 - 0.016 * k, h * 0.6), name=f"tab{k}", rgba=rgba, collide=False)
+              for k, rgba in enumerate(([0.98, 0.85, 0.1, 1], [0.9, 0.2, 0.2, 1], [0.2, 0.75, 0.3, 1], [0.2, 0.5, 0.9, 1]))]
+    return parts
+
+
+def mx_master(H, s=1.0, step=0.004):
+    """Logitech MX Master 3S-style mouse (thumb wing and thumb wheel in photos B/02527, B/02609),
+    local frame u right, v forward, origin at the footprint centre on the pad. Body: dome peaking
+    left of centre and behind the middle (convex); thumb wing low on the left; the scroll and thumb
+    wheels are drawn only. Spec 124.9 x 84.3 x 51 mm; H (dome height) and s (scale) from the depth fit."""
+    up, vp = -0.008 * s, -0.012 * s
+
+    def dome(u, v):
+        a = np.where(u < up, 0.021 * s, 0.050 * s)
+        b = np.where(v < vp, 0.0505 * s, 0.0745 * s)
+        return H * np.clip(1 - (np.abs((u - up) / a) ** 2.5 + np.abs((v - vp) / b) ** 2.5), 0, None) ** (1 / 2.5)
+
+    uu, vv = np.meshgrid(np.arange(-0.032, 0.0461, step) * s, np.arange(-0.066, 0.0661, step) * s)
+    z = dome(uu, vv)
+    top = np.c_[uu[z > 0.0005], vv[z > 0.0005], z[z > 0.0005]]
+    body = np.vstack([top, np.c_[top[:, :2], np.zeros(len(top))]])
+    rim = np.array([(-0.022, 0.030), (-0.034, 0.026), (-0.042, 0.012), (-0.042, -0.010), (-0.035, -0.024), (-0.022, -0.030)]) * s
+    wing = np.vstack([np.c_[rim, np.zeros(len(rim))], np.c_[(rim - [-0.022 * s, 0]) * [0.8, 0.8] + [-0.022 * s, 0], np.full(len(rim), 0.012 * s)]])
+    graphite = [0.13, 0.13, 0.14, 1]
+    wheel_z = float(dome(np.array(0.004 * s), np.array(0.032 * s)))
+    return [{"type": "mesh", "vertices": np.round(body, 5).tolist(), "name": "body", "rgba": graphite},
+            {"type": "mesh", "vertices": np.round(wing, 5).tolist(), "name": "thumb_wing", "rgba": graphite},
+            {"type": "cylinder", "size": [0.0115 * s, 0.0035], "pos": [0.004 * s, 0.032 * s, wheel_z - 0.006], "euler_deg": [0, 90, 0],
+             "name": "scroll_wheel", "rgba": [0.55, 0.56, 0.58, 1], "collide": False},
+            {"type": "cylinder", "size": [0.0065, 0.0025], "pos": [-0.0235 * s, 0.008 * s, 0.021 * s], "euler_deg": [90, 0, 0],
+             "name": "thumb_wheel", "rgba": [0.35, 0.35, 0.37, 1], "collide": False}]
+
+
 def desk_top():
     th = np.radians(DESK_YAW)
     e, n = np.array([np.cos(th), np.sin(th)]), np.array([-np.sin(th), np.cos(th)])
@@ -108,15 +229,22 @@ def laptop():
                        rod((foot[0], foot[1], 0.006), arm_top, 0.018)],
              "later": "same (approx shape, folding stand)"}
     lid = {"name": "laptop_lid", "class": "hinge", "pos": [0, 0, 0], "mass": 0.6, "rgba": [0.62, 0.64, 0.67, 1],
-           "hinge": {"pos": hinge.round(4).tolist(), "axis": h.round(4).tolist(), "range_deg": [-60, 40], "frictionloss": 3.0,
-                     "damping": 2.0},
+           "hinge": {"pos": hinge.round(4).tolist(), "axis": h.round(4).tolist(), "range_deg": [-60, 40],
+                     # ~1 N m hinge holds the lid at any angle (gravity on it is at most 0.7 N m); the
+                     # hard solimpfriction stops MuJoCo's soft friction from letting it sink
+                     "frictionloss": 1.0, "damping": 0.5, "armature": 0.02, "solimpfriction": [0.999, 0.9999, 0.001, 0.5, 2]},
            "parts": [{"type": "box", "size": [width / 2, 0.235 / 2, 0.0035], "pos": lid_c.round(4).tolist(),
                       "xyaxes": h.round(4).tolist() + up.round(4).tolist()},
                      {"type": "box", "size": [width / 2 - 0.01, 0.235 / 2 - 0.01, 0.0005], "name": "screen",
                       "pos": (lid_c + 0.0036 * lid_n).round(4).tolist(), "xyaxes": h.round(4).tolist() + up.round(4).tolist(), "rgba": BLACK}]}
     base = {"name": "laptop", "class": "static", "pos": [0, 0, 0], "rgba": [0.62, 0.64, 0.67, 1],
             "parts": [{"type": "box", "size": [width / 2, depth / 2, th / 2], "pos": base_c.round(4).tolist(),
-                       "xyaxes": h.round(4).tolist() + u.round(4).tolist()}],
+                       "xyaxes": h.round(4).tolist() + u.round(4).tolist()},
+                      # key field and trackpad on the deck (appearance only, photo A/00754)
+                      {"type": "box", "size": [0.163, 0.064, 0.0003], "pos": (c_top + 0.022 * u + 0.0003 * n).round(4).tolist(),
+                       "xyaxes": h.round(4).tolist() + u.round(4).tolist(), "name": "keys", "rgba": [0.5, 0.52, 0.55, 1], "collide": False},
+                      {"type": "box", "size": [0.060, 0.036, 0.0003], "pos": (c_top - 0.03 * h - 0.08 * u + 0.0003 * n).round(4).tolist(),
+                       "xyaxes": h.round(4).tolist() + u.round(4).tolist(), "name": "trackpad", "rgba": [0.7, 0.72, 0.74, 1], "collide": False}],
             "children": [lid],
             "later": "deck fixed on the stand, lid on a hinge with friction (already a hinge here)"}
     return [stand, base]
@@ -175,17 +303,28 @@ def desk_items():
     def add(name, parts, mass, rgba, later="same", pos=(0, 0, 0), yaw=0.0, cls="free"):
         free.append({"name": name, "class": cls, "pos": list(pos), "yaw_deg": yaw, "mass": mass, "rgba": rgba, "parts": parts, "later": later})
 
-    add("keyboard", [box([0.365, 0.138, 0.038], (0, 0, 0.019))], 0.85, [0.22, 0.25, 0.3, 1], pos=(0.034, 0.303, 0), yaw=-0.9)
-    add("wrist_rest", [box([0.445, 0.085, 0.019], (0, 0, 0.0095))], 0.25, [0.8, 0.64, 0.41, 1], pos=(0.024, 0.170, 0))
-    add("mouse", [{"type": "ellipsoid", "size": [0.042, 0.062, 0.0235], "pos": [0, 0, 0.0235]}], 0.141, BLACK, pos=(0.333, 0.205, 0.003))
-    add("notebook", [box([0.128, 0.140, 0.018], (0, 0, 0.009))], 0.25, [0.1, 0.1, 0.1, 1], pos=(-0.266, 0.280, 0))
+    add("keyboard", keyboard(), 1.0, [0.05, 0.05, 0.06, 1], "same (keys could become sliders with springs)",
+        pos=(0.034, 0.303, 0), yaw=-0.9)
+    # bamboo wedge (dense profile): 13 mm at the user's side rising to 19.5 mm, rounded back edge
+    rest = rounded_prism(0.445, [(-0.0425, 0), (-0.0425, 0.009), (-0.039, 0.0128), (0.033, 0.0195), (0.038, 0.019),
+                                 (0.0425, 0.014), (0.0425, 0)], 0.012)
+    add("wrist_rest", [{"type": "mesh", "vertices": rest, "name": "bamboo"}], 0.40, [0.8, 0.64, 0.41, 1], pos=(0.024, 0.170, 0))
+    # black on a black pad: pose and size from a depth fit (recon/dense_mouse close-up + main dense), sim/mouse_fit.json
+    fit = json.loads((ROOT / "sim/mouse_fit.json").read_text())
+    add("mouse", mx_master(fit["H"], fit["scale"]), 0.141, BLACK, "same (MX Master 3S, 141 g)", pos=(fit["x"], fit["y"], PAD_TOP),
+        yaw=fit["yaw_deg"])
+    # cover edges from the dense point density: x -0.336..-0.205 plus the spiral to -0.346, y 0.204..0.357
+    add("notebook", notebook(0.130, 0.152, 0.018), 0.25, [0.06, 0.06, 0.07, 1], "covers could hinge on the spiral",
+        pos=(-0.2705, 0.2805, 0))
     # tapered profile from Astra (sim/astra/tumbler/r2), built hollow with an open top
     prof = json.loads((ROOT / "sim/astra/tumbler/r2/result.json").read_text())
     add("tumbler", hollow_tumbler(prof), 0.35, [0.065, 0.07, 0.08, 1], "same (hollow, open top)", pos=(0.369, -0.018, 0))
-    for nm, c, yaw, rgba in (("pen_green", (0.137, 0.062), -66, [0.5, 0.65, 0.6, 1]), ("pen_gray", (0.163, 0.062), -70, [0.6, 0.6, 0.6, 1]),
-                             ("pen_blue", (0.210, 0.057), -86, [0.2, 0.55, 0.85, 1])):
-        # square section so pens do not roll (real ones have clips and hex grips)
-        add(nm, [box([0.135, 0.011, 0.011], (0, 0, 0.0055))], 0.012, rgba, "capsule or mesh with a clip", pos=(*c, 0), yaw=yaw)
+    # photos B/01450, B/01665: green 4-colour multi-pen, gray gel pen, blue highlighter (all with clips)
+    for nm, c, yaw, spec in (("pen_green", (0.139, 0.057), -66, ([0.55, 0.72, 0.68, 0.9], [0.4, 0.55, 0.52, 1], 0.145, 0.0060)),
+                             ("pen_gray", (0.165, 0.057), -70, ([0.68, 0.68, 0.7, 1], [0.6, 0.6, 0.62, 1], 0.145, 0.0055)),
+                             ("pen_blue", (0.210, 0.052), -86, ([0.25, 0.65, 0.9, 0.95], [0.75, 0.77, 0.8, 1], 0.148, 0.0062))):
+        roll = {"pen_green": 125, "pen_gray": 123, "pen_blue": 126}[nm]  # clip angle where each pen comes to rest (settle test)
+        add(nm, pen(*spec, roll=roll), 0.012 if nm != "pen_green" else 0.018, spec[0], "same (clip stops it rolling)", pos=(*c, 0), yaw=yaw)
     add("car_key", [box([0.075, 0.032, 0.018], (0, 0, 0.009)),
                     {"type": "cylinder", "size": [0.012, 0.002], "pos": [-0.048, 0, 0.002], "name": "ring", "rgba": METAL}],
         0.03, BLACK, "ring could become a free ring body", pos=(0.285, -0.014, 0), yaw=-46)
@@ -194,10 +333,20 @@ def desk_items():
     add("keyboard_brush", [box([0.085, 0.03, 0.022], (0, 0, 0.011), name="head"),
                            {"type": "capsule", "size": [0.007, 0.045], "pos": [0, 0.065, 0.009], "euler_deg": [90, 0, 0], "name": "handle"}],
         0.03, WHITE, pos=(-0.198, -0.075, 0))
-    add("blue_stick", [{"type": "cylinder", "size": [0.0115, 0.034], "pos": [0, 0, 0.034]}], 0.03, [0.15, 0.3, 0.8, 1], pos=(-0.285, 0.106, 0))
+    # Vaseline lip balm standing on its white base (photos B/00763, B/00960): blue cap with a domed top
+    add("blue_stick", [{"type": "cylinder", "size": [0.0112, 0.007], "pos": [0, 0, 0.007], "name": "base", "rgba": [0.95, 0.95, 0.95, 1]},
+                       {"type": "cylinder", "size": [0.0117, 0.024], "pos": [0, 0, 0.038], "name": "cap"},
+                       {"type": "ellipsoid", "size": [0.0117, 0.0117, 0.0065], "pos": [0, 0, 0.062], "name": "dome"}],
+        0.012, [0.1, 0.25, 0.75, 1], pos=(-0.285, 0.106, 0))
     for nm, c, yaw, rgba in (("candy_yellow", (-0.256, 0.153), 51, [0.95, 0.8, 0.15, 1]), ("candy_red", (-0.220, 0.127), 90, [0.85, 0.15, 0.15, 1]),
                              ("candy_pink", (-0.250, 0.088), 0, [0.9, 0.25, 0.5, 1])):
-        add(nm, [box([0.036, 0.018, 0.011], (0, 0, 0.0055))], 0.006, rgba, "wrapper ends could be cloth", pos=(*c, 0), yaw=yaw)
+        # wrapped hard candy: oval body with the twisted wrapper ends lying flat (43-50 mm tip to tip)
+        # pillow pack (photos B/00873, B/00900): 26 mm body, crimped flaps lifted a little at each end
+        add(nm, [{"type": "ellipsoid", "size": [0.013, 0.0095, 0.0055], "pos": [0, 0, 0.0055], "name": "body"},
+                 box([0.016, 0.017, 0.006], (0, 0, 0.003), name="core"),
+                 box([0.009, 0.018, 0.0012], (-0.0195, 0, 0.0018), euler_deg=[0, 8, 0], name="end_l"),
+                 box([0.009, 0.018, 0.0012], (0.0195, 0, 0.0018), euler_deg=[0, -8, 0], name="end_r")],
+            0.006, rgba, "wrapper ends could be cloth", pos=(*c, 0), yaw=yaw)
     add("white_case", [{"type": "ellipsoid", "size": [0.08, 0.032, 0.0175], "pos": [0, 0, 0.0175]}], 0.06, WHITE,
         "identity unclear (glasses case?)", pos=(-0.812, 0.051, 0), yaw=-56)
     return free
@@ -205,14 +354,31 @@ def desk_items():
 
 def soft_and_hanging():
     out = []
-    out.append({"name": "mouse_pad", "class": "static", "pos": [0.344, 0.19, 0], "rgba": BLACK,
-                "parts": [{"type": "cylinder", "size": [0.097, 0.0015], "pos": [0.004, 0.015, 0.0015], "name": "pad"},
-                          box([0.15, 0.05, 0.022], (0, -0.075, 0.011), name="cushion")],
-                "later": "foam; stays static"})
+    # depth: stitched edge circle centre (0.339, 0.207), r 98.3 mm, 6-8 mm high; the gel wrist cushion is
+    # a lobe at the front left, about 19 mm high (photo B/02527)
+    t = np.linspace(0, 2 * np.pi, 40, endpoint=False)
+    outline = np.r_[np.c_[0.339 + 0.0983 * np.cos(t), 0.207 + 0.0983 * np.sin(t)],
+                    [(0.265, 0.12), (0.272, 0.096), (0.29, 0.085), (0.33, 0.082), (0.37, 0.088), (0.40, 0.102)]]
+    outline[:, 0] = np.maximum(outline[:, 0], 0.2475)  # its left edge meets the wrist rest's end (x 0.2465)
+    pad = np.vstack([np.c_[outline, np.zeros(len(outline))], np.c_[outline, np.full(len(outline), PAD_TOP)]])
+    cushion = [[0.330 + 0.055 * np.cos(a) * k, 0.122 + 0.032 * np.sin(a) * k, z] for a in np.linspace(0, 2 * np.pi, 24, endpoint=False)
+               for k, z in ((1.0, PAD_TOP), (0.85, 0.014), (0.6, 0.018), (0.3, 0.019))]
+    out.append({"name": "mouse_pad", "class": "static", "pos": [0, 0, 0], "rgba": BLACK,
+                "parts": [{"type": "mesh", "vertices": np.round(pad, 5).tolist(), "name": "pad"},
+                          {"type": "mesh", "vertices": np.round(cushion, 5).tolist(), "name": "cushion", "rgba": [0.08, 0.08, 0.09, 1]}],
+                "later": "foam; stays static (the gel cushion could be a soft body)"})
     out.append({"name": "charuco_paper", "class": "deformable", "pos": [0, 0, 0], "rgba": [0.85, 0.85, 0.85, 1],
-                "parts": [box([0.297, 0.210, 0.0004], (0, 0, 0.0002))], "later": "cloth/shell sheet"})
+                "parts": [box([0.297, 0.210, 0.0004], (0, 0, 0.0002), name="sheet"),
+                          # 7 x 5 squares of 35 mm with the board's ArUco markers as a texture
+                          box([0.245, 0.175, 0.0002], (0, 0, 0.0005), name="board", material="charuco", rgba=[1, 1, 1, 1], collide=False)],
+                "later": "cloth/shell sheet"})
     out.append({"name": "lens_cloth", "class": "deformable", "pos": [0.234, -0.106, 0], "rgba": [0.88, 0.9, 0.93, 1],
-                "parts": [box([0.13, 0.10, 0.006], (0, 0, 0.003))], "later": "cloth (crumpled microfibre, up to 2.5 cm high)"})
+                # square microfibre cloth lying flat with one tented fold in its right half (photos B/02299, B/02324)
+                "parts": [box([0.14, 0.13, 0.0015], (0, 0, 0.00075), name="sheet"),
+                          {"type": "ellipsoid", "size": [0.012, 0.026, 0.026], "pos": [0.02, 0.03, 0], "euler_deg": [0, 0, 15], "name": "fold_top"},
+                          {"type": "ellipsoid", "size": [0.011, 0.022, 0.018], "pos": [0.03, -0.002, 0], "euler_deg": [0, 0, 25], "name": "fold_mid"},
+                          {"type": "ellipsoid", "size": [0.009, 0.018, 0.010], "pos": [0.045, -0.027, 0], "euler_deg": [0, 0, 40], "name": "fold_end"}],
+                "later": "cloth (crumpled microfibre, up to 2.5 cm high)"})
     for nm, c, yaw in (("note_riser_left", (-0.21, 0.383, 0.058), DESK_YAW), ("note_riser_right", (0.291, 0.357, 0.066), DESK_YAW),
                        ("note_dell", (0.554, 0.255, 0.132), -34.0)):
         out.append({"name": nm, "class": "deformable", "pos": list(c), "yaw_deg": yaw, "rgba": [0.6, 0.9, 0.8, 1],
@@ -307,6 +473,24 @@ def robot_pedestal(front_y, width=0.16, depth=0.14):
 
 
 SIZE_LEN = {"box": 3, "ellipsoid": 3, "sphere": 1, "cylinder": 2, "capsule": 2}
+# Sliding friction against the desk. MuJoCo uses the larger value of the two geoms, so the
+# environment gets a low 0.3 and each object brings its own; objects touching each other
+# take the larger of the two. Torsional 2 mm (condim 4) keeps grasped items from spinning.
+ENV_FRICTION = [0.3, 0.002, 0.0001]
+FRICTION = {"keyboard": 0.5, "wrist_rest": 0.6, "mouse": 0.25, "notebook": 0.4, "tumbler": 0.5, "pen_green": 0.35,
+            "pen_gray": 0.35, "pen_blue": 0.35, "car_key": 0.4, "power_bank": 0.4, "keyboard_brush": 0.4, "blue_stick": 0.4,
+            "candy_yellow": 0.45, "candy_red": 0.45, "candy_pink": 0.45, "white_case": 0.4, "carabiner": 0.3, "key_ring": 0.3,
+            "airpods_case": 0.35}
+ROUND = {"pen_green", "pen_gray", "pen_blue"}  # rolling friction too (condim 6)
+
+
+def contact_settings(objects):
+    for o in objects:
+        if o["class"] == "free":
+            o.setdefault("friction", [FRICTION[o["name"]], 0.002, 0.0001])
+            o.setdefault("condim", 6 if o["name"] in ROUND else 4)
+        elif o["class"] != "visual":
+            o.setdefault("friction", ENV_FRICTION)
 
 
 def apply_astra(objects):
@@ -340,6 +524,7 @@ def main():
     objects = ([desk_top()] + partitions() + monitors() + laptop() + electronics() + soft_and_hanging() + desk_items()
                + [robot_pedestal(front_y)])
     apply_astra(objects)
+    contact_settings(objects)
     scene = {
         "frame": "desk frame: origin ChArUco board centre, X right, Y towards the monitors, Z up, metres",
         "robot": {"model": "agilex_piper (mujoco_menagerie c78175e)", "pos": [0.0, front_y - 0.04, 0.0], "yaw_deg": 90 + DESK_YAW,
@@ -349,6 +534,8 @@ def main():
         "cameras": [{"name": n.replace("/", "_").replace(".jpg", ""), "image": n} for n in
                     ("A/00001.jpg", "A/02160.jpg", "A/00647.jpg", "A/01089.jpg", "B/03239.jpg", "B/03659.jpg")],
         "objects": objects,
+        # the printed board itself (charuco/boards.json, drawn by OpenCV 4.13 like the print), path relative to sim/
+        "materials": [{"name": "charuco", "texture": {"file": "textures/charuco_A4_7x5.png"}, "texrepeat": [1, 1]}],
     }
     out.write_text(json.dumps(scene, indent=1, default=lambda x: float(x)))
     counts = {}
