@@ -1,0 +1,93 @@
+{
+  "opencv": "4.13.0",
+  "dictionary": "DICT_5X5_100",
+  "legacy_pattern": false,
+  "boards": [
+    {
+      "name": "charuco_A4_7x5_35mm",
+      "page": "A4",
+      "squares": [
+        7,
+        5
+      ],
+      "square_mm": 35.0,
+      "marker_mm": 26.0,
+      "first_id": 0,
+      "ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "pdf": "charuco_A4_7x5_35mm.pdf",
+      "measured_square_mm": 35.0,
+      "measured_note": "2026-12-17: 7 squares = 245 mm on the Canon G5000 print"
+    },
+    {
+      "name": "charuco_A3_11x7_35mm",
+      "page": "A3",
+      "squares": [
+        11,
+        7
+      ],
+      "square_mm": 35.0,
+      "marker_mm": 26.0,
+      "first_id": 20,
+      "ids": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "pdf": "charuco_A3_11x7_35mm.pdf",
+      "measured_square_mm": null
+    }
+  ]
+}
