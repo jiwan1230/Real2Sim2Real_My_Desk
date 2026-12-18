@@ -11,7 +11,10 @@ Classes:
     deformable  fixed for now (cloth, paper, sticky notes); later cloth or rods in Newton
     visual      fixed, no collision (cables, background)
     hinge       body on a hinge joint, e.g. the laptop lid: needs "hinge": {"pos", "axis", "range_deg"},
-                optional "damping", "frictionloss", "armature", "solimpfriction"
+                optional "damping", "frictionloss", "armature", "solimpfriction", "init_deg"
+    ball        body on a ball joint, e.g. a tag on a key ring: "ball": {"pos"}, optional "damping", "armature"
+Objects may carry "children" (bodies in the parent's frame, usually hinge or ball): MuJoCo skips
+contacts between a body and its parent, so a ring threaded through a key's slot is a child.
 Part "size" follows MuJoCo: box half extents, cylinder/capsule [radius, half length].
 A "mesh" part gives "vertices" in the object frame instead of a size; MuJoCo uses their
 convex hull for contact and inertia, and draws the hull too unless "faces" are given
@@ -35,7 +38,7 @@ import numpy as np
 PIPER = "third_party/mujoco_menagerie/agilex_piper/piper.xml"
 CLASS_STYLE = {  # contype/conaffinity, group (MuJoCo viewer toggles)
     "free": (1, 1, 1), "static": (1, 1, 0), "hanging": (1, 1, 0), "deformable": (1, 1, 0),
-    "visual": (0, 0, 2), "hinge": (1, 1, 1),
+    "visual": (0, 0, 2), "hinge": (1, 1, 1), "ball": (1, 1, 1),
 }
 
 
@@ -121,7 +124,7 @@ def geom_xml(obj, i, p, mass):
 
 
 def body_xml(obj, ind="    "):
-    moving = obj["class"] in ("free", "hinge")
+    moving = obj["class"] in ("free", "hinge", "ball")
     vols = [part_volume(p) for p in obj["parts"]]
     masses = [obj["mass"] * v / sum(vols) for v in vols] if moving else [None] * len(vols)
     lines = [f'{ind}<body name="{obj["name"]}" pos="{fmt(obj.get("pos", [0, 0, 0]))}" euler="0 0 {np.radians(obj.get("yaw_deg", 0)):.6g}">']
@@ -135,6 +138,10 @@ def body_xml(obj, ind="    "):
                      # MuJoCo's joint friction is a soft constraint that creeps under a steady load (a lid
                      # sinks ~0.4 deg/s by default); a harder solimpfriction and some armature hold it
                      f' armature="{h.get("armature", 0)}" solimpfriction="{fmt(h.get("solimpfriction", [0.9, 0.95, 0.001, 0.5, 2]))}"/>')
+    if obj["class"] == "ball":
+        b = obj["ball"]
+        lines.append(f'{ind}  <joint name="{obj["name"]}/ball" type="ball" pos="{fmt(b["pos"])}" damping="{b.get("damping", 0)}" '
+                     f'armature="{b.get("armature", 0)}"/>')
     for i, (p, m) in enumerate(zip(obj["parts"], masses)):
         lines.append(ind + "  " + geom_xml(obj, i, p, m))
     for child in obj.get("children", []):
@@ -151,6 +158,8 @@ def object_qpos(objs):
             q += list(o["pos"]) + [np.cos(half), 0, 0, np.sin(half)]
         elif o["class"] == "hinge":
             q.append(np.radians(o["hinge"].get("init_deg", 0)))
+        elif o["class"] == "ball":
+            q += [1, 0, 0, 0]
         q += object_qpos(o.get("children", []))
     return q
 

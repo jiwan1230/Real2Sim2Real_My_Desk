@@ -64,6 +64,22 @@ def loop(centre, semi, wire, plane="yz", n=12, name="loop", **kw):
     return [rod(pts[i], pts[i + 1], wire, name=f"{name}{i}", **kw) for i in range(n)]
 
 
+HOOK_X, HOOK_TOP = 0.665, 0.342  # back plate face; top of the hooks' level base
+
+
+def hook(y, name, t=0.003, h=0.0062, base=0.021, tip=0.0191, bend=50.0):
+    """Flat hook bar of thickness t (along y) and height h: a level base from the plate out to the bend,
+    then a tip bent up by `bend` degrees with a rounded end. Profile measured in photo B/04152."""
+    a = np.radians(bend)
+    d = np.array([-np.cos(a), np.sin(a)])                    # tip direction in (x, z)
+    c0 = np.array([HOOK_X - base + 0.0019, HOOK_TOP - 0.0046])  # tip centreline start, overlapping the bend
+    end = c0 + tip * d
+    mid = (c0 + end) / 2
+    return [box([base, t, h], (HOOK_X - base / 2, y, HOOK_TOP - h / 2), name=f"{name}_base"),
+            box([h, t, tip], (mid[0], y, mid[1]), euler_deg=[0, -(90 - bend), 0], name=f"{name}_tip"),
+            {"type": "cylinder", "size": [h / 2, t / 2], "pos": [end[0], y, end[1]], "euler_deg": [90, 0, 0], "name": f"{name}_end"}]
+
+
 def hollow_tumbler(prof, n=24, wall=0.0035, floor=0.010, rim=0.008):
     """Open tumbler: a floor disc and n flat wall facets on the tapered profile, plus a
     steel liner inside that is drawn but takes no contacts. prof = Astra's stacked cylinders."""
@@ -431,9 +447,10 @@ def soft_and_hanging():
                           {"type": "ellipsoid", "size": [0.0606, 0.0436, 0.0137], "pos": [0.0116, -0.0140, 0], "name": "fold_skirt", **hidden},
                           {"type": "ellipsoid", "size": [0.0128, 0.0081, 0.0123], "pos": [0.0341, 0.0298, 0], "name": "fold_small", **hidden}],
                 "later": "cloth (crumpled microfibre, fold up to 31 mm high)"})
+    # pale mint: hue from the dense cloud (r/g 0.74, b/g 0.93), brighter than its vertical faces read. The two
+    # riser notes hang from the glass's front edge; place_riser_notes shapes them once the riser is fitted
     for nm, c, yaw in (("note_riser_left", (-0.21, 0.383, 0.058), DESK_YAW), ("note_riser_right", (0.291, 0.357, 0.066), DESK_YAW),
                        ("note_dell", (0.554, 0.255, 0.132), -34.0)):
-        # pale mint: hue from the dense cloud (r/g 0.74, b/g 0.93), brighter than its vertical faces read
         out.append({"name": nm, "class": "deformable", "pos": list(c), "yaw_deg": yaw, "rgba": [0.68, 0.92, 0.86, 1],
                     "parts": [box([0.076, 0.001, 0.076])], "later": "cloth (sticky note, one edge glued)"})
     # AirPods Max in the smart case, standing on its cups with the case's back
@@ -455,28 +472,30 @@ def soft_and_hanging():
                          + [box([0.044, 0.17, 0.05], (flap_x, yc, flap_z), euler_deg=[0, tilt, 0], name="case_flap")]
                          + stems + band,
                 "later": "free rigid body (cups + band) leaning on the partition; headband slider and cup swivel as joints"})
-    # dense cloud: tray x 0.633-0.665, y -0.240..-0.011, z 0.362-0.395; hook pegs every 4.3 cm
-    # J hooks: the arm rises away from the plate and the tip turns up (photos B/03602, B/04035)
+    # dense cloud: tray x 0.633-0.665, y -0.240..-0.011, z 0.362-0.395; hooks every 4.3 cm out of a thin back
+    # plate on the partition. Each hook is a flat bar on edge (side photos B/04152, B/04189), 6 mm tall and
+    # 3 mm thick: level for 19 mm, then bent up 50 deg for 16 mm, so a ring sits in the V and the raised
+    # tip keeps it from sliding off. Measured on hook 5 in B/04152 with the 43 mm pitch as scale (1 mm residual)
     hook_y = -0.016 - 0.043 * np.arange(6)
-    hooks = sum(([rod((0.663, y, 0.337), (0.642, y, 0.345), 0.0025, name=f"hook{i + 1}_arm"),
-                  rod((0.642, y, 0.345), (0.636, y, 0.355), 0.0025, name=f"hook{i + 1}_tip")] for i, y in enumerate(hook_y)), [])
     out.append({"name": "hook_shelf", "class": "static", "pos": [0, 0, 0], "rgba": WHITE, "solref": WIRE_SOLREF, "solimp": WIRE_SOLIMP,
                 "parts": [box([0.032, 0.232, 0.033], (0.649, -0.1255, 0.3785), name="tray"),
-                          box([0.012, 0.225, 0.03], (0.659, -0.1255, 0.350), name="bar")] + hooks,
+                          box([0.003, 0.225, 0.035], (HOOK_X + 0.0015, -0.1255, 0.3475), name="plate")]
+                         + sum((hook(y, f"hook{i + 1}") for i, y in enumerate(hook_y)), []),
                 "later": "same; open tray with thin walls if objects are put in it"})
     out += airpods_chain(hook_y[2])
     return out
 
 
-def airpods_chain(y, x=0.6485):
+def airpods_chain(y, x=HOOK_X - 0.0115):
     """AirPods case hanging from hook 3 as linked free bodies: S-biner on the hook arm, split
     ring through the biner's lower loop and through the eyelet on the case's top. Loops
     alternate between the yz and xz planes so each passes through the next. Heights are
     set so each link rests on the one above (dense cloud: case z 0.205-0.265)."""
     rw, rr, re = 0.002, 0.0013, 0.0015       # wire radii: biner, ring, eyelet
     hl, a, R, Re = 0.031, 0.0075, 0.008, 0.004
-    arm_z = 0.337 + (0.663 - x) / 0.021 * 0.008
-    top = arm_z + 0.0025 + rw                # biner's top wire rests on the hook arm
+    # biner's top wire rests on the hook's level base near the plate; its loop is pointed at the top, so the
+    # wire either side of the 3 mm bar sits 1 mm lower than the vertex
+    top = HOOK_TOP + rw + 0.001
     zb = top - hl                            # biner centre (two loops of wire height hl)
     bot = top - 2 * hl
     zr = bot + rw + rr - R                   # ring centre: its top wire rests on the biner's bottom wire
@@ -541,13 +560,14 @@ ENV_FRICTION = [0.3, 0.002, 0.0001]
 FRICTION = {"keyboard": 0.5, "wrist_rest": 0.6, "mouse": 0.25, "notebook": 0.4, "tumbler": 0.5, "pen_green": 0.35,
             "pen_gray": 0.35, "pen_blue": 0.35, "car_key": 0.4, "power_bank": 0.4, "keyboard_brush": 0.4, "blue_stick": 0.4,
             "candy_yellow": 0.45, "candy_red": 0.45, "candy_pink": 0.45, "white_case": 0.4, "carabiner": 0.3, "key_ring": 0.3,
-            "airpods_case": 0.35}
+            "airpods_case": 0.35, "car_key_ring": 0.3, "car_key_tag": 0.35}
 ROUND = {"pen_green", "pen_gray", "pen_blue"}  # rolling friction too (condim 6)
 
 
 def contact_settings(objects):
     for o in objects:
-        if o["class"] == "free":
+        contact_settings(o.get("children", []))
+        if o["class"] in ("free", "hinge", "ball") and o["name"] in FRICTION:
             o.setdefault("friction", [FRICTION[o["name"]], 0.002, 0.0001])
             o.setdefault("condim", 6 if o["name"] in ROUND else 4)
         elif o["class"] != "visual":
@@ -592,15 +612,19 @@ def fit_stand_base(objects):
             p["size"] = [round(v * 0.88, 5) for v in p["size"][:2]] + p["size"][2:] if p["type"] == "box" else [round(p["size"][0] * 0.88, 5), p["size"][1]]
 
 
-def level_dell_base(objects):
+def level_dell_base(objects, top=0.603):
     """Astra tilted the Dell stand's base 3 deg, which lifts its back 9 mm off the desk; the base lies flat.
-    Keep Astra's outline, lay it flat and 12 mm thick (the neck starts at 12 mm)."""
+    Keep Astra's outline, lay it flat and 12 mm thick (the neck starts at 12 mm).
+    The panel stood 8.5 cm too high (whole-scene review r4): the dense cloud puts its top at z 0.60 (95th
+    percentile 0.597, max 0.609) and its bottom bezel at 0.06-0.07, so the panel's top goes to `top`."""
     o = next(o for o in objects if o["name"] == "dell_monitor")
     for p in o["parts"]:
         if p["name"].startswith("base_") and "euler_deg" in p:
             p["euler_deg"] = [0, 0, p["euler_deg"][2]]
             p["size"] = p["size"][:2] + [0.006] if p["type"] == "box" else [p["size"][0], 0.006]
             p["pos"] = [p["pos"][0], p["pos"][1], 0.006]
+        if p["name"] == "panel":
+            p["pos"] = [*p["pos"][:2], round(top - p["size"][2], 5)]
 
 
 def smooth_headband(objects, per=3):
@@ -643,6 +667,164 @@ def brush_envelope(objects, cols=16, rows=2):
     o["parts"].append(box((hi - lo).round(5).tolist(), ((lo + hi) / 2).round(5).tolist(), name="bristle_block", group=3))
 
 
+def ring_loop(c, u, n, R, r, k=12, name="ring", **kw):
+    """Closed wire loop of k capsules around centre c in the plane spanned by unit vectors u and n."""
+    t = np.linspace(0, 2 * np.pi, k + 1)
+    pts = [c + R * (np.cos(a) * u + np.sin(a) * n) for a in t]
+    return [rod(pts[i].round(6), pts[i + 1].round(6), r, name=f"{name}_{i}", **kw) for i in range(k)]
+
+
+def key_assembly(objects):
+    """The car key as three jointed bodies (photos B/01693, B/01830, B/01868), so it can be hung on a hook:
+    - the fob (Astra's housing, without its fixed ring);
+    - the split ring, threaded through the slot in the fob's metal end: a hinge at the slot about the ring's
+      axis, so the ring swings in its own plane, which the slot keeps upright (photos: it stands, turned
+      22 deg off the fob's axis in the top view B/01693);
+    - a keychain tag on the ring: a clasp and a 32 mm textured disc, on a ball joint where the clasp hangs
+      from the ring. The disc lies half under the fob (top-down B/01693: circle fit r 16.1 mm, 0.2 mm
+      residual), so the fob starts lifted by the disc and clasp and settles onto them.
+    MuJoCo skips contacts between a body and its parent, which is what lets the ring pass through the slot
+    and the clasp hang on the ring; the disc still touches the fob (its grandparent) and the desk."""
+    o = next(o for o in objects if o["name"] == "car_key")
+    if o.get("children"):
+        return
+    disc_t, clasp_r = 0.0012, 0.0006
+    lift = disc_t + 2 * clasp_r + 0.0003
+    o["parts"] = [p for p in o["parts"] if not p["name"].startswith("ring")]
+    o["parts"].append(box([0.004, 0.017, 0.005], (-0.0255, 0, 0.0095), name="slot_insert", rgba=METAL))
+    o["pos"] = [o["pos"][0], o["pos"][1], lift]
+    S = np.array([-0.027, 0.0, 0.0105])                   # slot (fob frame)
+    R, r = 0.0115, 0.0009                                 # ring: 25 mm across (B/01830, fob length as scale), 1.8 mm wire
+    psi, phi0 = np.radians(-22), np.radians(5)            # ring plane off the fob axis; ring centre level with the slot
+    u = np.array([-np.cos(psi), -np.sin(psi), 0.0])       # outward along the ring plane
+    z = np.array([0.0, 0.0, 1.0])
+    axis = np.cross(u, z)
+    c = S + R * (np.cos(phi0) * u + np.sin(phi0) * z)
+    P = c + R * (np.cos(np.radians(250)) * u + np.sin(np.radians(250)) * z)  # where the clasp hangs, low on the fob side
+    D = np.array([-0.0075, 0.009, -lift + disc_t / 2])    # disc centre (fob frame), resting on the desk
+    toward = (P - D)[:2] / np.linalg.norm((P - D)[:2])
+    H = np.array([*(D[:2] + 0.0125 * toward), -lift + disc_t + clasp_r])  # clasp's lower end on the disc, near its rim
+    Q = np.array([-0.031, H[1], -lift + clasp_r])         # the clasp drops to the desk just off the fob's end
+    side = np.array([-toward[1], toward[0], 0]) * 0.0012
+    tag = [rod(a + k * side - P, b + k * side - P, clasp_r, name=f"clasp_{n}{j}", rgba=METAL)
+           for j, (a, b) in enumerate(((P, Q), (Q, H))) for n, k in (("a", 1), ("b", -1))] + [
+           {"type": "cylinder", "size": [0.0161, disc_t / 2], "pos": (D - P).round(6).tolist(), "name": "disc",
+            "rgba": [0.72, 0.72, 0.74, 1]}]
+    ring = {"name": "car_key_ring", "class": "hinge", "pos": S.round(6).tolist(), "mass": 0.003, "rgba": METAL,
+            # a split ring held in a tight slot: friction holds it where it stands, while a hanging fob (30 g at
+            # 3 cm, about 9e-3 N m) swings freely. Harder solimpfriction and a little armature stop the creep
+            "hinge": {"pos": [0, 0, 0], "axis": axis.round(6).tolist(), "range_deg": [-360, 360], "damping": 2e-6,
+                      "frictionloss": 4e-4, "armature": 2e-6, "solimpfriction": [0.999, 0.9999, 0.001, 0.5, 2]},
+            "parts": ring_loop(c - S, u, z, R, r),
+            "children": [{"name": "car_key_tag", "class": "ball", "pos": (P - S).round(6).tolist(), "mass": 0.010,
+                          "rgba": METAL, "ball": {"pos": [0, 0, 0], "damping": 2e-6, "armature": 2e-6}, "parts": tag}],
+            "later": "split ring as a cable loop; slot as a contact"}
+    o["children"] = [ring]
+    o["later"] = "same (fob, ring and tag on joints)"
+
+
+def fit_riser_front(objects):
+    """The dense cloud puts the glass's front edge at y' = -0.0547 + 0.0215 x' in the riser frame (bright points
+    at glass height, rms 2.9 mm over 33 bins), 2.4 cm behind Astra's glass and turned 1.2 deg, which buried
+    the sticky notes hanging from that edge. Move the riser frame so Astra's glass front lies on it."""
+    o = next(o for o in objects if o["name"] == "monitor_riser")
+    g = next(p for p in o["parts"] if p["name"] == "glass")
+    front = g["pos"][1] - g["size"][1]
+    th = np.arctan(0.0215)
+    origin = np.array([0.0, -0.0547]) - front * np.array([-np.sin(th), np.cos(th)])  # in the old frame
+    yaw = np.radians(o["yaw_deg"])
+    Rz = np.array([[np.cos(yaw), -np.sin(yaw)], [np.sin(yaw), np.cos(yaw)]])
+    o["pos"] = [*(np.array(o["pos"][:2]) + Rz @ origin).round(5).tolist(), o["pos"][2]]
+    o["yaw_deg"] = round(o["yaw_deg"] + np.degrees(th), 3)
+
+
+def deepen_riser(objects, depth=0.23):
+    """Astra's glass is 16.5 cm deep; bright points at glass height run back to y 0.60-0.62 and the right end
+    rail to 0.58 (whole-scene review r4 said 5-7 cm missing). Keep the front edge and push the back out to
+    `depth`: parts running front to back get longer, parts behind the middle move back."""
+    o = next(o for o in objects if o["name"] == "monitor_riser")
+    g = next(p for p in o["parts"] if p["name"] == "glass")
+    dy = depth - 2 * g["size"][1]
+    for p in o["parts"]:
+        if p["type"] == "box" and p["size"][1] > 0.05:
+            p["size"] = [p["size"][0], round(p["size"][1] + dy / 2, 5), p["size"][2]]
+            p["pos"] = [p["pos"][0], round(p["pos"][1] + dy / 2, 5), p["pos"][2]]
+        elif p["pos"][1] > 0:
+            p["pos"] = [p["pos"][0], round(p["pos"][1] + dy, 5), p["pos"][2]]
+
+
+def fit_centre_foot(objects, yaw=-4.0, line=(0.4289, -0.0698)):
+    """The dense cloud puts the centre monitor foot's front edge at y = 0.4289 - 0.0698 x (dark points just above
+    the glass, rms 0.6 mm over 18 bins): 3 cm behind Astra's foot and turned -4.0 deg, not the panel's -8.1
+    (whole-scene review r4 saw the strip of glass in front of it). Turn and slide the foot onto that line;
+    the panel and neck, placed from the bezel, stay."""
+    o = next(o for o in objects if o["name"] == "centre_monitor")
+    foot = [p for p in o["parts"] if p["name"] not in ("panel", "neck")]
+    lip = next(p for p in foot if p["name"] == "front_lip")
+    d = np.radians(yaw - lip["euler_deg"][2])
+    R = np.array([[np.cos(d), -np.sin(d)], [np.sin(d), np.cos(d)]])
+    c = np.array(next(p for p in foot if p["name"] == "base_bottom")["pos"][:2])
+    a = np.radians(yaw)
+    f = np.array(o["pos"][:2]) + c + R @ (np.array(lip["pos"][:2]) - c) + lip["size"][1] * np.array([np.sin(a), -np.cos(a)])
+    shift = line[0] + line[1] * f[0] - f[1]
+    for p in foot:
+        p["pos"] = [*(c + R @ (np.array(p["pos"][:2]) - c) + [0, shift]).round(5).tolist(), p["pos"][2]]
+        p["euler_deg"] = [*p.get("euler_deg", [0, 0, 0])[:2], yaw]
+
+
+def sheet_mesh(xc, w, ys, zs, t=0.0006):
+    """Closed thin sheet across x (centre xc, width w) along a smooth (y, z) profile, thickness t,
+    every face wound to point outward."""
+    P = np.c_[ys, zs]
+    tang = np.gradient(P, axis=0)
+    tang /= np.linalg.norm(tang, axis=1)[:, None]
+    nrm = np.c_[tang[:, 1], -tang[:, 0]]  # in the (y, z) plane
+    n = len(ys)
+    V = [[x, *(P[i] + side * t / 2 * nrm[i])] for side in (1, -1) for x in (xc - w / 2, xc + w / 2) for i in range(n)]
+    idx = lambda side, col, i: (2 * side + col) * n + i
+    out3 = lambda v2: np.array([0.0, *v2])
+    quads = []  # (four vertex ids, outward direction)
+    for i in range(n - 1):
+        quads.append(((idx(0, 0, i), idx(0, 1, i), idx(0, 1, i + 1), idx(0, 0, i + 1)), out3(nrm[i])))
+        quads.append(((idx(1, 0, i), idx(1, 1, i), idx(1, 1, i + 1), idx(1, 0, i + 1)), -out3(nrm[i])))
+        for col, sx in ((0, -1.0), (1, 1.0)):
+            quads.append(((idx(0, col, i), idx(1, col, i), idx(1, col, i + 1), idx(0, col, i + 1)), np.array([sx, 0, 0])))
+    for i, d in ((0, -out3(tang[0])), (n - 1, out3(tang[-1]))):
+        quads.append(((idx(0, 0, i), idx(0, 1, i), idx(1, 1, i), idx(1, 0, i)), d))
+    Va, F = np.array(V), []
+    for (a, b, c, e), d in quads:
+        for tri in ((a, b, c), (a, c, e)):
+            nn = np.cross(Va[tri[1]] - Va[tri[0]], Va[tri[2]] - Va[tri[0]])
+            F.append(list(tri) if nn @ d > 0 else [tri[0], tri[2], tri[1]])
+    return np.round(V, 6).tolist(), F
+
+
+def place_riser_notes(objects, w=0.070):
+    """Each riser note hangs from the glass's front edge, 70 x 100 mm (dense extents of all three notes), and
+    leans out 5-6 mm with its lower part curling forward (dense planes and photos B/01268, B/03039, B/03187).
+    Drawn as one smooth sheet along the profile (height, distance in front of the edge); contact is a chain
+    of thin strips through the same points, hidden."""
+    r = next(o for o in objects if o["name"] == "monitor_riser")
+    g = next(p for p in r["parts"] if p["name"] == "glass")
+    front = g["pos"][1] - g["size"][1]
+    # x centres: dense extents (old riser frame) moved by the 1.2 deg turn, which shifts them < 1 mm
+    for nm, xc, prof in (("note_riser_left", -0.2246, [(0.101, 0.0006), (0.090, 0.003), (0.055, 0.006), (0.025, 0.008), (0.004, 0.013)]),
+                         ("note_riser_right", 0.2768, [(0.112, 0.0006), (0.100, 0.003), (0.065, 0.005), (0.035, 0.008), (0.015, 0.014)])):
+        o = next(o for o in objects if o["name"] == nm)
+        parts = []
+        for k, ((z0, d0), (z1, d1)) in enumerate(zip(prof, prof[1:])):
+            y0, y1 = front - d0, front - d1
+            L = np.hypot(z1 - z0, y1 - y0)
+            ang = np.degrees(np.arctan2(-(y1 - y0), z1 - z0))  # about x: local z onto the strip
+            parts.append(box([w, 0.0006, L + 0.0004], (xc, (y0 + y1) / 2, (z0 + z1) / 2), euler_deg=[round(ang, 3), 0, 0],
+                             name=f"strip{k}", group=3))
+        z, dd = np.array(prof).T
+        zs = np.linspace(z[0], z[-1], 30)
+        V, F = sheet_mesh(xc, w, front - np.polyval(np.polyfit(z, dd, 3), zs), zs)
+        parts.append({"type": "mesh", "vertices": V, "faces": F, "name": "sheet", "collide": False})
+        o.update(pos=list(r["pos"]), yaw_deg=r["yaw_deg"], parts=parts)
+
+
 def sink_bases(objects):
     """Thin static parts lying on the desk reach SINK down into it for contact (see SINK). Runs after
     Astra, whose parts start at z = 0: boxes and upright cylinders with their bottom on the desk."""
@@ -672,6 +854,11 @@ def main():
     level_dell_base(objects)
     smooth_headband(objects)
     brush_envelope(objects)
+    key_assembly(objects)
+    fit_riser_front(objects)
+    deepen_riser(objects)
+    fit_centre_foot(objects)
+    place_riser_notes(objects)
     sink_bases(objects)
     contact_settings(objects)
     scene = {
