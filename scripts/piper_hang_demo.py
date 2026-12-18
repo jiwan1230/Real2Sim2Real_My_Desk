@@ -41,7 +41,7 @@ ARM_GAIN = 8.0                                # 0.3 mm TCP error 0.2 s after a m
 ASIDE, LIFT, CLEAR = -0.12, 0.08, 0.01        # carry: slide-aside y, midpoint lift, arm clearance (m)
 
 
-def build(xml):
+def make_spec(xml):
     spec = mujoco.MjSpec.from_file(str(xml))
     next(b for b in spec.bodies if b.name == "piper/link6").add_site(name="tcp", pos=[0, 0, TCP])
     g = next(a for a in spec.actuators if a.name == "piper/gripper")
@@ -56,7 +56,11 @@ def build(xml):
             a.gainprm[0] *= ARM_GAIN
             a.biasprm[1] *= ARM_GAIN
             a.biasprm[2] *= np.sqrt(ARM_GAIN)
-    m = spec.compile()
+    return spec
+
+
+def build(xml):
+    m = make_spec(xml).compile()
     return m, mujoco.MjData(m)
 
 
