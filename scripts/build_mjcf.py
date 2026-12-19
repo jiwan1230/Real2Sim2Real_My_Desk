@@ -140,8 +140,13 @@ def body_xml(obj, ind="    "):
                      f' armature="{h.get("armature", 0)}" solimpfriction="{fmt(h.get("solimpfriction", [0.9, 0.95, 0.001, 0.5, 2]))}"/>')
     if obj["class"] == "ball":
         b = obj["ball"]
+        extra = ""
+        if "frictionloss" in b:   # e.g. a split ring held in its slot by friction
+            extra += f' frictionloss="{b["frictionloss"]}" solimpfriction="{fmt(b.get("solimpfriction", [0.9, 0.95, 0.001, 0.5, 2]))}"'
+        if "range_deg" in b:      # ball range: the largest rotation angle from the reference
+            extra += f' range="0 {np.radians(b["range_deg"]):.6g}"'
         lines.append(f'{ind}  <joint name="{obj["name"]}/ball" type="ball" pos="{fmt(b["pos"])}" damping="{b.get("damping", 0)}" '
-                     f'armature="{b.get("armature", 0)}"/>')
+                     f'armature="{b.get("armature", 0)}"{extra}/>')
     for i, (p, m) in enumerate(zip(obj["parts"], masses)):
         lines.append(ind + "  " + geom_xml(obj, i, p, m))
     for child in obj.get("children", []):
@@ -222,6 +227,12 @@ def main():
     for obj in sc["objects"]:
         out += body_xml(obj)
     out.append("  </worldbody>")
+    pairs = [pr for o in sc["objects"] for pr in o.get("pairs", [])]
+    if pairs:  # contacts MuJoCo would skip (parent and child), e.g. a key ring lying across its fob
+        out.append("  <contact>")
+        out += [f'    <pair geom1="{a}" geom2="{b}" condim="3" friction="0.4 0.4 0.005 0.0001 0.0001" '
+                f'solref="0.004 1" solimp="0.95 0.99 0.0005 0.5 2"/>' for a, b in pairs]
+        out.append("  </contact>")
     if robot:
         home = robot.get("home", [0, 1.57, -1.3485, 0, 0, 0, 0])  # 6 arm joints + gripper ctrl
         # qpos order: robot first (attached before the objects), then objects depth-first in file order

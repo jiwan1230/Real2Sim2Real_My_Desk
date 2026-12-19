@@ -386,7 +386,8 @@ def desk_items():
             pos=(*c, 0), yaw=yaw)
     add("car_key", [box([0.075, 0.032, 0.018], (0, 0, 0.009)),
                     {"type": "cylinder", "size": [0.012, 0.002], "pos": [-0.048, 0, 0.002], "name": "ring", "rgba": METAL}],
-        0.03, BLACK, "ring could become a free ring body", pos=(0.285, -0.014, 0), yaw=-46)
+        0.045, BLACK, "ring could become a free ring body", pos=(0.285, -0.014, 0), yaw=-46)
+    # Chevrolet 4-button flip key: retail listings give 45-48 g with the blade (2026-12-19); not weighed yet
     add("power_bank", [box([0.088, 0.042, 0.032], (0, 0, 0.016))], 0.13, WHITE, "its USB cable loop becomes a VBD rod",
         pos=(-0.298, -0.021, 0), yaw=20)
     add("keyboard_brush", [box([0.085, 0.03, 0.022], (0, 0, 0.011), name="head"),
@@ -710,17 +711,22 @@ def key_assembly(objects):
            for j, (a, b) in enumerate(((P, Q), (Q, H))) for n, k in (("a", 1), ("b", -1))] + [
            {"type": "cylinder", "size": [0.0161, disc_t / 2], "pos": (D - P).round(6).tolist(), "name": "disc",
             "rgba": [0.72, 0.72, 0.74, 1]}]
-    ring = {"name": "car_key_ring", "class": "hinge", "pos": S.round(6).tolist(), "mass": 0.003, "rgba": METAL,
-            # a split ring held in a tight slot: friction holds it where it stands, while a hanging fob (30 g at
-            # 3 cm, about 9e-3 N m) swings freely. Harder solimpfriction and a little armature stop the creep
-            "hinge": {"pos": [0, 0, 0], "axis": axis.round(6).tolist(), "range_deg": [-360, 360], "damping": 2e-6,
-                      "frictionloss": 4e-4, "armature": 2e-6, "solimpfriction": [0.999, 0.9999, 0.001, 0.5, 2]},
+    ring = {"name": "car_key_ring", "class": "ball", "pos": S.round(6).tolist(), "mass": 0.003, "rgba": METAL,
+            # a split ring held in the slot with play: it swings in its own plane, turns about the wire and
+            # tips over to lie inclined (on the desk, or across the fob top: explicit pairs below, since MuJoCo
+            # skips parent-child contacts). Friction holds it where it stands, while a hanging fob (45 g at 3 cm,
+            # about 1.3e-2 N m) swings freely; key_skill randomises it. Harder solimpfriction and a little
+            # armature stop the creep
+            "ball": {"pos": [0, 0, 0], "damping": 2e-6, "frictionloss": 4e-4, "armature": 2e-6,
+                     "solimpfriction": [0.999, 0.9999, 0.001, 0.5, 2]},
             "parts": ring_loop(c - S, u, z, R, r),
             "children": [{"name": "car_key_tag", "class": "ball", "pos": (P - S).round(6).tolist(), "mass": 0.010,
                           "rgba": METAL, "ball": {"pos": [0, 0, 0], "damping": 2e-6, "armature": 2e-6}, "parts": tag}],
             "later": "split ring as a cable loop; slot as a contact"}
     o["children"] = [ring]
     o["later"] = "same (fob, ring and tag on joints)"
+    o["pairs"] = [[f"car_key_ring/ring_{i}", f"car_key/{h}"] for i in range(12)
+                  for h in ("housing_core", "raised_face", "rubber_button_bank", "housing_pivot_end")]
 
 
 def fit_riser_front(objects):
