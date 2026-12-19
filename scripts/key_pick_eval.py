@@ -27,9 +27,11 @@ import mujoco
 import numpy as np
 
 import key_skill as ks
+import loop_fit as lf
+import loop_objects
 import perception as pc
 import piper_hang_demo as hang
-from hang_test import RING_WIRE, ring_frame
+from hang_test import RING_WIRE, loop_points, ring_frame, wire_dist
 
 BASELINE = 0.09
 SEED0 = 200_000                                # held out: train seeds 0-999, val 100000-100199
@@ -49,6 +51,12 @@ TURN = (0, 1 / 3, 2 / 3, 1)                    # fractions of the turn about the
 TILT = (15, -15, 30, -30)                      # top point only: the in-plane approach tilted about the axis (deg)
 FOB_CLEAR = 0.002                              # finger plates to the key's points (top-camera depth, less the ring)
 RING_SKIP = 0.004                              # key points this close to the fitted ring are the ring itself
+LOOP_TEXT, LOOP_TH = "loop", 0.1               # --loop: SAM3 prompt for the wire in the wrist looks (sam_loop_test.py,
+                                               # 9 loop objects: half the wire or more in 0.83 of the views)
+LOOP_RELOOK_PX, LOOP_ABSTAIN_PX = 3.0, 6.0     # --loop: curve fit RMS (mask px to curve) for two more views / giving up
+LOOP_RIM_DEG = float(os.environ.get("LOOP_RIM_DEG", 35.0))   # --loop: pinch points whose outward normal is this close
+LOOP_RIM_STEP = 0.004                          # to the preferred side, this far apart (m), at most LOOP_RIM_N of them
+LOOP_RIM_N = int(os.environ.get("LOOP_RIM_N", 7))   # (env: wider sets for tilted loops, whose top often lies over the body)
 W = None
 
 
@@ -114,12 +122,13 @@ class Arm(hang.Arm):
             self.logger.step(self, q_ref, grip)
 
 
-def init(model_path, log_dir, place, ring="stand", physics=False, sam=None, scorer=None, aperture=None):
-    global W
+def init(model_path, log_dir, place, ring="stand", physics=False, sam=None, scorer=None, aperture=None, loop=False):
+    global W, KEY_TEXT
     import torch
     import key_kp_net
     torch.set_num_threads(2)
     views = ks.load()
+    KEY_TEXT = (loop_objects.variant()[1] or {}).get("text", KEY_TEXT)   # LOOP_VARIANT: what that object is called
     m = views.m
     d = mujoco.MjData(m)
     mujoco.mj_resetDataKeyframe(m, d, 0)
@@ -130,7 +139,7 @@ def init(model_path, log_dir, place, ring="stand", physics=False, sam=None, scor
     seeds = [arm.reach(p, R, d.qpos[:6].copy()) for p, R in ks.look_poses(c, base, BASELINE)]
     W = dict(views=views, m=m, d=d, arm=arm, base=base, seeds=seeds, net=key_kp_net.load(model_path), log_dir=log_dir,
              place=place, ring=ring, physics=physics, sam=pc.Sam3Client(*sam) if sam else None,
-             scorer=pickle.load(open(scorer, "rb")) if scorer else None, aperture=aperture or hang.OPEN)
+             scorer=pickle.load(open(scorer, "rb")) if scorer else None, aperture=aperture or hang.OPEN, loop=loop)
 
 
 def predict(cam, rgb, c0):
@@ -169,15 +178,37 @@ def key_points(cam, depth, mask, desk_z, voxel=0.002, step=0.003):
     return np.vstack([P] + cols)
 
 
-def fob_points(c, n):
-    """The key's points (locate(): top camera) less those within RING_SKIP of the ring (c, n): the fob, its tag,
-    anything of the key the finger plates must not land on. None without the top camera's key (no SAM3)."""
+def fob_points(c, n, curve=None):
+    """The key's points (locate(): top camera) less those within RING_SKIP of the ring (c, n), or of the loop
+    curve (--loop): the fob, its tag, anything of the key the finger plates must not land on. None without the top
+    camera's key (no SAM3)."""
     P = W.get("key_pts")
     if P is None:
         return None
+    if curve is not None:
+        return P[lf.polyline_dist(P, curve) > RING_SKIP]
     v = P - c
     h = v @ n
     return P[np.hypot(np.linalg.norm(v - np.outer(h, n), axis=1) - ks.RING_R, h) > RING_SKIP]
+
+
+def rim_points(P, n, away):
+    """Pinch points along a loop curve (P: closed curve samples, n: its axis): (deg, point, outward in-plane normal)
+    for the samples whose outward normal is within LOOP_RIM_DEG of `away` (in the plane), LOOP_RIM_STEP apart,
+    nearest first; any direction if away is None. The curve's counterpart of RIM about the ring's top."""
+    c = P.mean(0)
+    T = np.roll(P, -1, 0) - np.roll(P, 1, 0)
+    R = np.cross(T, n)
+    R *= np.sign(((P - c) * R).sum(1))[:, None]
+    R /= np.linalg.norm(R, axis=1)[:, None]
+    ang = np.degrees(np.arctan2(np.cross(away, R) @ n, R @ away)) if away is not None else np.zeros(len(P))
+    picked = []
+    for i in np.argsort(np.abs(ang), kind="stable"):
+        if abs(ang[i]) > LOOP_RIM_DEG or len(picked) == LOOP_RIM_N:
+            break
+        if all(np.linalg.norm(P[i] - P[j]) >= LOOP_RIM_STEP for j in picked):
+            picked.append(i)
+    return [(float(ang[i]), P[i], R[i]) for i in picked]
 
 
 def fob_points_true(m, d, step=0.002):
@@ -223,6 +254,30 @@ def fingers_clear(rel, a, Rg, P, obst):
 
 FEATURES = ("rim", "turn", "tilt", "approach", "elev", "height", "fob_in", "fob_in_tip", "fob_3mm_tip", "first_hit",
             "first_hit_tip", "under_tips", "ring_clear", "fob_clear_tip")
+LOOP_FEATURES = ("loop_size", "perimeter", "curv_radius", "to_attach", "lever", "body_size")
+
+
+def loop_features(curve, i, fob):
+    """--loop: what a pinch at curve sample i means for this object, from perception (each about 0-1): the loop's
+    size (largest distance from its centroid) and perimeter, the curve's local radius of curvature there, the arc
+    length from the attachment (the sample nearest the body's centroid) as a share of half the perimeter, the
+    lever from the pinch to the body's centroid, and the body's extent."""
+    seg = np.linalg.norm(np.diff(np.r_[curve, curve[:1]], axis=0), axis=1)
+    per = seg.sum()
+    a, b, c = curve[i - 1], curve[i], curve[(i + 1) % len(curve)]
+    k = 2 * np.linalg.norm(np.cross(b - a, c - b)) / max(np.linalg.norm(b - a) * np.linalg.norm(c - b) * np.linalg.norm(c - a), 1e-12)
+    F = fob if fob is not None and len(fob) else None
+    if F is not None:
+        j = int(np.argmin(np.linalg.norm(curve - F.mean(0), axis=1)))
+        cum = np.r_[0, np.cumsum(seg)]
+        arc = abs(cum[i] - cum[j])
+        to_attach = min(arc, per - arc) / per
+        lever = np.linalg.norm(curve[i] - F.mean(0))
+        body = np.linalg.norm(F.max(0) - F.min(0))
+    else:
+        to_attach, lever, body = 0.5, 0.0, 0.0
+    return np.array([np.linalg.norm(curve - curve.mean(0), axis=1).max() / 0.03, per / 0.15, min(1 / max(k, 1e-6), 0.03) / 0.03,
+                     to_attach * 2, min(lever, 0.1) / 0.1, min(body, 0.15) / 0.15])
 
 
 def grasp_features(rel, a, Rg, top, fob, ring, n, desk_z, rim, turn, tilt):
@@ -251,7 +306,7 @@ def grasp_features(rel, a, Rg, top, fob, ring, n, desk_z, rim, turn, tilt):
                      min(d_tip.min() if len(F) else 0.02, 0.02) / 0.02])
 
 
-def candidates(arm, c, n, q, desk_z, fob="seen"):
+def candidates(arm, c, n, q, desk_z, fob="seen", curve=None):
     """Every pinch candidate for a ring at (c, n). Rim points from the top outwards (RIM); at each, the in-plane
     approach towards the centre with the fingers closing along the axis (the plates parallel to the ring, which
     they clamp flat), then the same turned about the wire's tangent towards the vertical (TURN: the closing axis
@@ -264,13 +319,28 @@ def candidates(arm, c, n, q, desk_z, fob="seen"):
     an array, e.g. fob_points_true()) are not a filter but features (grasp_features): the plates are as wide as the
     ring, a ring leaning on its fob puts the fob right under them (pinch_diag.py, 2026-12-19: 50 of 52 empty closes
     on tilted rings had a finger on the fob), yet a 45 g fob pushed aside is often harmless.
+    curve (--loop): the loop's curve samples instead of the ring of radius RING_R at (c, n); the rim points are
+    then rim_points() about the side away from the body (up, or for a loop within FLAT_ELEV of level, from the key's
+    points to the loop's centre).
     Returns dicts: q_up, down (joint path to the pinch point), rim (deg), turn, tilt (deg), sgn, feat."""
     up = ks.Z - (ks.Z @ n) * n
-    up /= np.linalg.norm(up)
-    lat = np.cross(n, up)
     if isinstance(fob, str):
-        fob = fob_points(c, n)
-    ring = ring_points(c, n)
+        fob = fob_points(c, n, curve)
+    if curve is None:
+        up /= np.linalg.norm(up)
+        lat = np.cross(n, up)
+        ring = ring_points(c, n)
+        rims = [(round(float(np.degrees(th))), c + ks.RING_R * (np.cos(th) * up + np.sin(th) * lat), np.cos(th) * up + np.sin(th) * lat)
+                for th in RIM]
+    else:
+        ring = curve
+        away = up / np.linalg.norm(up) if np.degrees(np.arcsin(min(1.0, abs(n[2])))) < FLAT_ELEV else None
+        if away is None and fob is not None and len(fob):
+            away = curve.mean(0) - fob.mean(0)
+            away -= (away @ n) * n
+            away = away / np.linalg.norm(away) if np.linalg.norm(away) > 1e-6 else None
+        rims = [(round(a), p.copy(), r) for a, p, r in rim_points(curve, n, away)]
+        idx = [int(np.argmin(np.linalg.norm(curve - p, axis=1))) for _, p, _ in rims]
     p0, R0 = arm.tcp()
     rel = [(R0.T @ (bc - p0), R0.T @ Rb, h) for bc, Rb, h in arm.boxes(None, arm.finger_geoms)]
     shut = (arm.d.qpos[6] - arm.d.qpos[7]) / 2 - W["aperture"]   # the plates as they come down (W["aperture"])
@@ -278,10 +348,8 @@ def candidates(arm, c, n, q, desk_z, fob="seen"):
     rng = np.random.default_rng(0)
     seeds = [q, arm.home] + [rng.uniform(arm.lo, arm.hi) for _ in range(10)]
     out = []
-    for th in RIM:
-        r = np.cos(th) * up + np.sin(th) * lat
-        top = c + ks.RING_R * r
-        if th == 0:
+    for k, (rim, top, r) in enumerate(rims):
+        if k == 0:
             top[2] = max(top[2], desk_z + FINGER_CLEAR)
         t = np.cross(n, r)                                       # the wire's tangent there
         a0 = -r
@@ -289,7 +357,7 @@ def candidates(arm, c, n, q, desk_z, fob="seen"):
         a1 /= np.linalg.norm(a1)
         beta = float(np.arctan2(np.cross(a0, a1) @ t, a0 @ a1))
         ways = [(f, 0, _turn(a0, t, f * beta), _turn(n, t, f * beta)) for f in (TURN if abs(beta) > np.radians(10) else (0,))]
-        ways += [(0, tl, _turn(a0, n, np.radians(tl)), n) for tl in (TILT if th == 0 else ())]
+        ways += [(0, tl, _turn(a0, n, np.radians(tl)), n) for tl in (TILT if k == 0 else ())]
         for f, tl, a, close in ways:
             above = top - 0.06 * a
             for sgn in (1, -1):
@@ -308,18 +376,22 @@ def candidates(arm, c, n, q, desk_z, fob="seen"):
                     continue
                 if arm.finger_floor(down[-1]) < desk_z + FLOOR:
                     continue
-                rim = round(float(np.degrees(th)))
                 out.append(dict(q_up=q_up, down=down, rim=rim, turn=round(f, 2), tilt=tl, sgn=sgn,
-                                feat=grasp_features(rel, a, Rg, top, fob, ring, n, desk_z, rim, f, tl)))
+                                feat=grasp_features(rel, a, Rg, top, fob, ring, n, desk_z, rim, f, tl),
+                                loop_feat=loop_features(curve, idx[k], fob) if curve is not None else None))
     return out
 
 
-def score_input(x):
-    """The scorer's input for a candidate: its features and how crowded its arm path is (log, scaled)."""
-    return np.r_[x["feat"], np.log1p(x["near"] if isinstance(x["near"], int) else len(x["near"])) / 5]
+def score_input(x, n=None):
+    """The scorer's input for a candidate: its features and how crowded its arm path is (log, scaled), then its
+    loop features when it has them (--loop) and the scorer takes them (n: its input size)."""
+    base = np.r_[x["feat"], np.log1p(x["near"] if isinstance(x["near"], int) else len(x["near"])) / 5]
+    if x.get("loop_feat") is not None and (n is None or n > len(base)):
+        return np.r_[base, x["loop_feat"]]
+    return base
 
 
-def choose(arm, c, n, q, desk_z, fob="seen"):
+def choose(arm, c, n, q, desk_z, fob="seen", curve=None):
     """The candidate to run (candidates()). With the grasp scorer (W["scorer"], grasp_score.py): the one it rates
     most likely to end held with nothing but the key and desk touched, the arm path's crowding (what it passes
     within CLEAR of, from the depth map) among its inputs. Without: the first in candidates() order whose path is
@@ -327,13 +399,13 @@ def choose(arm, c, n, q, desk_z, fob="seen"):
     candidates()), arm.rim_turn (rim deg, turn fraction, tilt deg), arm.score."""
     path = lambda x: np.r_[[q + s * (x["q_up"] - q) for s in np.linspace(0, 1, 21)], x["down"]]
     arm.plan_near, arm.candidate, arm.rim_turn, arm.score = set(), -1, None, None
-    cs = candidates(arm, c, n, q, desk_z, fob)
+    cs = candidates(arm, c, n, q, desk_z, fob, curve)
     if not cs:
         return None
     if W.get("scorer") is not None:
         for x in cs:
             x["near"] = arm.near(path(x))
-        p = W["scorer"].predict_proba(np.array([score_input(x) for x in cs]))[:, 1]
+        p = W["scorer"].predict_proba(np.array([score_input(x, W["scorer"].n_features_in_) for x in cs]))[:, 1]
         i = int(np.argmax(p))
         arm.score = float(p[i])
     else:
@@ -357,9 +429,9 @@ def grasps(arm, c, n, q, desk_z, fob="seen"):
         yield x["q_up"], x["down"]
 
 
-def pick(arm, c, n, q, desk_z, fob="seen"):
+def pick(arm, c, n, q, desk_z, fob="seen", curve=None):
     """choose(), then down, close, lift back up the descent, hold."""
-    plan = choose(arm, c, n, q, desk_z, fob)
+    plan = choose(arm, c, n, q, desk_z, fob, curve)
     if plan is None:
         return False
     execute(arm, q, *plan)
@@ -390,9 +462,7 @@ def held(m, d, arm, z0, top=False):
     p, _ = arm.tcp()
     if top:
         return bool(c[2] > z0 + 0.04 and np.linalg.norm(ks.landmarks(c, n)[0] - p) < 0.008)
-    v = p - c
-    h = v @ n
-    return bool(c[2] > z0 + 0.04 and np.hypot(np.linalg.norm(v - h * n) - ks.RING_R, h) < 0.006)
+    return bool(c[2] > z0 + 0.04 and wire_dist(m, d, p) < 0.006)
 
 
 def perceive(seed, calib, log=False):
@@ -466,6 +536,7 @@ def locate(seed, rng, calib):
         W["cam_err"], W["cam_err_seed"] = (ks.rot(rng, 0.3), rng.normal(0, 0.001, 3), 1 + rng.normal(0, 0.005)), seed
     dR, dt, f = W["cam_err"]
     obs, truth, vis_p, q = [], [], [], d.qpos[:6].copy()
+    W["curve"] = None
 
     def observe(looks, q):
         for q_look in looks:
@@ -477,18 +548,33 @@ def locate(seed, rng, calib):
             truth.append(ks.project(cam, ks.landmarks(*ring_frame(m, d)))[0])
             if calib:
                 K, Rc, t = K * np.r_[f, f, 1, 1], Rc @ dR, t + Rc @ dt
+            if W["loop"]:                                        # the wire's pixels, whatever the loop's shape
+                inst = W["sam"](rgb, LOOP_TEXT, threshold=LOOP_TH)
+                v, u = np.nonzero(inst[0][0]) if inst else (np.zeros(0, int), np.zeros(0, int))
+                obs.append(((K, Rc, t), np.c_[u, v][np.random.default_rng(0).permutation(len(u))[:400]].astype(float)))
+                vis_p.append(float(len(u) > 0))
+                continue
             uv, vis = predict((K, Rc, t), rgb, c0)
             vis_p.append(vis)
             obs.append(((K, Rc, t), uv, np.where(vis > 0.5, 1.0, 0.2)))
         return q
+    def fit():
+        if not W["loop"]:
+            return ks.fit_ring(obs)
+        seen = [o for o in obs if len(o[1]) >= 5]
+        if len(seen) < 2:
+            return c0, np.array([0, 0, 1.0]), np.inf
+        F = lf.fit_loop(seen, c0)
+        W["curve"] = F["P"]
+        return F["c"], F["n"], F["rms_px"]
     q = observe(looks, q)
-    ce, ne, rms = ks.fit_ring(obs)
+    ce, ne, rms = fit()
     relook = None
-    if wide and rms > RELOOK_PX:                                 # unsure: two more views from higher up, fit all four
+    if wide and rms > (LOOP_RELOOK_PX if W["loop"] else RELOOK_PX):   # unsure: two more views from higher up, fit all
         relook, more = plan_looks([o for o in LOOKS if o[0] <= look_elev[0] and o[1] > look_elev[1]])
         if more is not None:
             q = observe(more, q)
-            ce, ne, rms = ks.fit_ring(obs)
+            ce, ne, rms = fit()
     c, n = ring_frame(m, d)
     L = ks.landmarks(c, n)
     r = c[:2] - base[:2]
@@ -496,7 +582,7 @@ def locate(seed, rng, calib):
     vis_mean = float(np.mean(vis_p))
     out = {"seed": seed, "rejected": False, "look_elev": look_elev, "truth_free": W["sam"] is not None, "sam_score": sam_score,
            "ring_state": ks.ring_state(m, d), "elev_true": float(np.degrees(np.arcsin(min(1.0, abs(n[2]))))),
-           "elev_fit": elev_fit, "vis_mean": vis_mean, "restage": bool(elev_fit > FLAT_ELEV or vis_mean < 0.5),
+           "elev_fit": elev_fit, "vis_mean": vis_mean, "restage": bool(not W["loop"] and (elev_fit > FLAT_ELEV or vis_mean < 0.5)),
            "fob_mass_g": float(m.body_mass[m.body("car_key").id] * 1e3), "relook_elev": relook, "key_xy": d.xpos[m.body("car_key").id][:2].tolist(),
            "key_dist": float(np.linalg.norm(r)),                 # ring axis to the line of sight, 0 = face-on, 90 = edge-on
            "axis_to_sight_deg": float(np.degrees(np.arccos(min(1.0, abs(n[:2] @ r) / np.linalg.norm(n[:2]) / np.linalg.norm(r))))),
@@ -505,7 +591,13 @@ def locate(seed, rng, calib):
            "desk_z_mm": desk_z * 1e3, "coarse_to_fob_com_mm": float(np.linalg.norm(c0 - d.xipos[m.body("car_key").id]) * 1e3),
            "px_err": [np.linalg.norm(o[1] - np.r_[tv[:2], tv[[3, 2]] if np.linalg.norm(o[1][2:] - tv[[3, 2]]).sum() <
                                                   np.linalg.norm(o[1][2:] - tv[2:]).sum() else tv[2:]], axis=1).tolist()
-                      for o, tv in zip(obs, truth)]}
+                      for o, tv in zip(obs, truth)] if not W["loop"] else []}
+    if W["curve"] is not None:                                   # the fitted loop against the true one
+        Pt = loop_points(m, d)[0]
+        err, worst = lf.curve_error(W["curve"], Pt)
+        per = lambda P: float(np.linalg.norm(np.diff(np.r_[P, P[:1]], axis=0), axis=1).sum())
+        out.update(curve_err_mm=err * 1e3, curve_worst_mm=worst * 1e3, perimeter_ratio=per(W["curve"]) / per(Pt),
+                   views_seen=int(sum(vis_p)))
     return out, (ce, ne, c0, desk_z, q, arm.logger)
 
 
@@ -518,6 +610,7 @@ def episode(args):
     ce, ne, c0, desk_z, q, logger = est
     c, n = ring_frame(m, d)
     rms = out["rms_px"]
+    curve = W.get("curve")
     state = np.zeros(mujoco.mj_stateSize(m, mujoco.mjtState.mjSTATE_INTEGRATION))
     mujoco.mj_getState(m, d, state, mujoco.mjtState.mjSTATE_INTEGRATION)
     for name, (cc, nn) in (("perceived", (ce, ne)), ("privileged", (c, n))):
@@ -526,10 +619,12 @@ def episode(args):
         arm.reset_counts()
         arm.plan_near, arm.candidate, arm.rim_turn = set(), -1, None
         arm.logger = logger if name == "perceived" else None
-        abstain = name == "perceived" and (rms > ABSTAIN_PX or out["restage"])
-        arm.occ = W["occ"].without(ce, ks.RING_R + 0.008) if name == "perceived" and W["occ"] is not None else None
+        abstain = name == "perceived" and (rms > (LOOP_ABSTAIN_PX if W["loop"] else ABSTAIN_PX) or out["restage"])
+        reach = np.linalg.norm(curve - ce, axis=1).max() if curve is not None else ks.RING_R
+        arm.occ = W["occ"].without(ce, reach + 0.008) if name == "perceived" and W["occ"] is not None else None
+        cv = (curve if name == "perceived" else loop_points(m, d)[0]) if W["loop"] else None
         ok = False if abstain else pick(arm, cc, nn, q, desk_z if name == "perceived" else -1.0,
-                                        "seen" if name == "perceived" else fob_points_true(m, d))
+                                        "seen" if name == "perceived" else fob_points_true(m, d), cv)
         out[name] = {"success": ok and held(m, d, arm, c[2]), "success_top": ok and held(m, d, arm, c[2], top=True), "planned": ok, "abstain": abstain, "finger_desk_steps": arm.finger_desk,
                      "robot_hit": sorted(arm.robot_hit), "key_touched": sorted(arm.touched - arm.robot_hit - {"desk_top"}),
                      "crowded": sorted(arm.plan_near), "candidate": arm.candidate, "rim_turn": arm.rim_turn}
@@ -554,7 +649,14 @@ def main():
     ap.add_argument("--truth-free", action="store_true", help="SAM3 coarse key, depth desk plane and depth clearance")
     ap.add_argument("--scorer", default=None, help="grasp scorer (grasp_score.py): candidates best first")
     ap.add_argument("--aperture", type=float, default=None, help="finger travel each side on the way down (m; default hang.OPEN, 0.010)")
+    ap.add_argument("--variant", default=None, choices=list(loop_objects.VARIANTS), help="another loop object (loop_objects.py)")
+    ap.add_argument("--loop", action="store_true", help="any loop: SAM3 'loop' masks + shape-free curve fit (loop_fit.py) "
+                    "and pinch points along the curve, instead of the ring landmarks and RING_R (needs --truth-free)")
     args = ap.parse_args()
+    if args.loop and not args.truth_free:
+        raise SystemExit("--loop needs --truth-free (SAM3)")
+    if args.variant:
+        os.environ["LOOP_VARIANT"] = args.variant                # read by key_skill.load() in every worker
     log_dir = ks.ROOT / "data/episodes"
     log_dir.mkdir(parents=True, exist_ok=True)
     sam = None
@@ -567,7 +669,7 @@ def main():
             raise SystemExit("SAM3 server did not start")
     with Pool(args.workers, initializer=init, initargs=(str(ks.ROOT / args.model), log_dir, args.place, args.ring,
                                                         args.physics, sam, args.scorer and str(ks.ROOT / args.scorer),
-                                                        args.aperture)) as pool:
+                                                        args.aperture, args.loop)) as pool:
         res = pool.map(episode, [(s, args.calib, s < args.seed0 + args.log) for s in range(args.seed0, args.seed0 + args.scenes)], chunksize=2)
     tag = "calib" if args.calib else "exact"
     out = ks.ROOT / (args.out or f"data/key_kp/pick_eval_{args.place}_{tag}.json")
@@ -584,19 +686,22 @@ def main():
                       f"{sum(r['perceived']['success'] for r in g)}, privileged {sum(r['privileged']['success'] for r in g)}")
     if not ok:
         return
-    for k in ("coarse_to_fob_com_mm", "desk_z_mm", "top_err_mm", "centre_err_mm", "axis_err_deg", "rms_px"):
-        v = np.array([r[k] for r in ok])
+    for k in ("coarse_to_fob_com_mm", "desk_z_mm", "top_err_mm", "centre_err_mm", "axis_err_deg", "rms_px", "curve_err_mm", "perimeter_ratio"):
+        v = np.array([r[k] for r in ok if k in r])
+        if not len(v):
+            continue
         print(f"  {k}: median {np.median(v):.2f}, P95 {np.percentile(v, 95):.2f}, max {v.max():.2f}")
     px = np.array([v for r in ok for v in r["px_err"]])
-    print(f"  landmark px error, all views (top, bottom, lateral pair matched): median {np.median(px, 0).round(2).tolist()}, "
-          f"P95 {np.percentile(px, 95, 0).round(2).tolist()}")
+    if len(px):
+        print(f"  landmark px error, all views (top, bottom, lateral pair matched): median {np.median(px, 0).round(2).tolist()}, "
+              f"P95 {np.percentile(px, 95, 0).round(2).tolist()}")
     if any(r.get("relook_elev") for r in ok):
         print(f"  re-looked {sum(bool(r['relook_elev']) for r in ok)}/{len(ok)}")
     for name in ("privileged", "perceived"):
         s = [r[name] for r in ok]
         print(f"  {name}: success {sum(x['success'] for x in s)}/{len(s)}, abstain {sum(x['abstain'] for x in s)}, "
               f"plan failed {sum(not x['planned'] and not x['abstain'] for x in s)}, finger-desk contact episodes {sum(x['finger_desk_steps'] > 0 for x in s)}, "
-              f"crowded plans {sum(bool(x['crowded']) for x in s)} {sorted({t for x in s for t in x['crowded']})}, "
+              f"crowded plans {sum(bool(x['crowded']) for x in s)}, "
               f"robot hit {sum(bool(x['robot_hit']) for x in s)} episodes {sorted({t for x in s for t in x['robot_hit']})}, "
               f"key touched {sorted({t for x in s for t in x['key_touched']})}")
 
