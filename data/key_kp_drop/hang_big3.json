@@ -1,0 +1,10722 @@
+[
+ {
+  "seed": 300000,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.81640625,
+  "ring_state": "stand",
+  "elev_true": 3.921848817153035,
+  "elev_fit": 4.134037355117502,
+  "vis_mean": 0.957930326461792,
+  "restage": false,
+  "fob_mass_g": 47.202431605125525,
+  "relook_elev": null,
+  "key_xy": [
+   0.2917007027825968,
+   -0.01017181806408751
+  ],
+  "key_dist": 0.35107262458423616,
+  "axis_to_sight_deg": 20.208984992129658,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.0467240839435934,
+  "centre_err_mm": 1.0233132715173288,
+  "axis_err_deg": 1.126931712981325,
+  "rms_px": 0.8955587199811781,
+  "desk_z_mm": 0.6197493739532832,
+  "coarse_to_fob_com_mm": 8.023847210768736,
+  "px_err": [
+   [
+    1.8501943538322116,
+    0.8660787013268256,
+    1.1835964953231126,
+    0.5830331718813935
+   ],
+   [
+    1.439313365117032,
+    1.8248895122931212,
+    0.6106745331072563,
+    1.2706202425695485
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 9.96,
+  "hook_tip_shift_mm": 11.246471725056997,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.646,
+    -0.0248,
+    0.3256
+   ],
+   "fob_z": 0.2863,
+   "tip_err_mm": [
+    -0.01,
+    -0.58,
+    0.19
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5417,
+    -0.029,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -9.41,
+    9.48,
+    22.58
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6447,
+    -0.0262,
+    0.3256
+   ],
+   "fob_z": 0.2864,
+   "tip_err_mm": [
+    -1.08,
+    0.64,
+    0.18
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.74,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5898,
+    -0.0883,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -2.64,
+    10.13,
+    9.92
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.74,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5463,
+    -0.065,
+    0.0088
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -9.42,
+    9.5,
+    22.37
+   ],
+   "o_used_mm": [
+    -0.33,
+    0.1,
+    11.08
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6468,
+    -0.0255,
+    0.3256
+   ],
+   "fob_z": 0.2862,
+   "tip_err_mm": [
+    0.11,
+    -0.7,
+    -0.4
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    10.92
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.6181453093071803
+  }
+ },
+ {
+  "seed": 300001,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.89453125,
+  "ring_state": "stand",
+  "elev_true": 0.8904271936841262,
+  "elev_fit": 2.7055119828801577,
+  "vis_mean": 0.94626784324646,
+  "restage": false,
+  "fob_mass_g": 48.60323118257019,
+  "relook_elev": null,
+  "key_xy": [
+   0.28870262399055596,
+   -0.024312323028945072
+  ],
+  "key_dist": 0.3386342357489696,
+  "axis_to_sight_deg": 17.455260989339536,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.424299130479709,
+  "centre_err_mm": 1.105540548362091,
+  "axis_err_deg": 1.8485306277285483,
+  "rms_px": 0.953506528353249,
+  "desk_z_mm": -0.38984928851346495,
+  "coarse_to_fob_com_mm": 7.471039410969179,
+  "px_err": [
+   [
+    1.294810763062447,
+    1.4310102169852594,
+    0.13256884886910816,
+    1.2136930654974296
+   ],
+   [
+    2.838415105524547,
+    2.611739603479976,
+    1.345952701009545,
+    2.1733832834985463
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 7.88,
+  "hook_tip_shift_mm": 10.657917950504249,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6525,
+    -0.0557,
+    0.3408
+   ],
+   "fob_z": 0.3012,
+   "tip_err_mm": [
+    0.28,
+    -2.97,
+    0.5
+   ],
+   "o_used_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6481,
+    -0.0095,
+    0.0111
+   ],
+   "fob_z": 0.0169,
+   "tip_err_mm": [
+    -6.17,
+    -2.52,
+    -8.77
+   ],
+   "o_used_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6528,
+    -0.057,
+    0.3408
+   ],
+   "fob_z": 0.3012,
+   "tip_err_mm": [
+    -0.96,
+    4.88,
+    1.51
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.39,
+    11.59
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6591,
+    -0.0378,
+    0.0311
+   ],
+   "fob_z": 0.0283,
+   "tip_err_mm": [
+    -6.55,
+    -1.82,
+    -7.91
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.39,
+    11.59
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6597,
+    -0.0445,
+    0.0129
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -6.34,
+    -2.47,
+    -8.78
+   ],
+   "o_used_mm": [
+    0.34,
+    0.14,
+    12.32
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6525,
+    -0.0557,
+    0.3408
+   ],
+   "fob_z": 0.3012,
+   "tip_err_mm": [
+    2.4,
+    -0.83,
+    -2.06
+   ],
+   "o_used_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "o_true_mm": [
+    0.25,
+    0.06,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.8805644271627455
+  }
+ },
+ {
+  "seed": 300002,
+  "rejected": true
+ },
+ {
+  "seed": 300003,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.86328125,
+  "ring_state": "stand",
+  "elev_true": 0.8618343287558319,
+  "elev_fit": 1.7013294263956058,
+  "vis_mean": 0.973697304725647,
+  "restage": false,
+  "fob_mass_g": 49.90362826003928,
+  "relook_elev": null,
+  "key_xy": [
+   0.28620367352533177,
+   -0.0015415838442464549
+  ],
+  "key_dist": 0.34541846257548703,
+  "axis_to_sight_deg": 10.635925667108657,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.721475774165565,
+  "centre_err_mm": 1.7877555127193945,
+  "axis_err_deg": 0.8594096282025754,
+  "rms_px": 0.8149820960483255,
+  "desk_z_mm": -0.828858937394577,
+  "coarse_to_fob_com_mm": 7.173212584243179,
+  "px_err": [
+   [
+    2.063274065840021,
+    1.2628028040868122,
+    0.8408617390840397,
+    0.5588553895465093
+   ],
+   [
+    1.0139989886890042,
+    1.5065208132068653,
+    0.4583367147789923,
+    0.5358690678464164
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 8.2,
+  "hook_tip_shift_mm": 9.502554238887745,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6524,
+    -0.1883,
+    0.3268
+   ],
+   "fob_z": 0.287,
+   "tip_err_mm": [
+    0.61,
+    -1.77,
+    -1.49
+   ],
+   "o_used_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "o_true_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6468,
+    -0.1869,
+    0.3292
+   ],
+   "fob_z": 0.2905,
+   "tip_err_mm": [
+    -9.54,
+    -1.83,
+    9.55
+   ],
+   "o_used_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "o_true_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6484,
+    -0.1906,
+    0.3284
+   ],
+   "fob_z": 0.2897,
+   "tip_err_mm": [
+    0.46,
+    2.55,
+    0.37
+   ],
+   "o_used_mm": [
+    0.01,
+    0.48,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6498,
+    -0.1898,
+    0.3275
+   ],
+   "fob_z": 0.2892,
+   "tip_err_mm": [
+    -6.65,
+    3.58,
+    5.94
+   ],
+   "o_used_mm": [
+    0.01,
+    0.48,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6517,
+    -0.1875,
+    0.3267
+   ],
+   "fob_z": 0.2871,
+   "tip_err_mm": [
+    -9.52,
+    -2.08,
+    9.3
+   ],
+   "o_used_mm": [
+    -1.02,
+    -0.02,
+    12.16
+   ],
+   "o_true_mm": [
+    -1.31,
+    0.06,
+    11.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5548,
+    -0.6917,
+    -0.7157
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -9.05,
+    -1.79,
+    11.28
+   ],
+   "o_used_mm": [
+    -1.16,
+    0.06,
+    12.05
+   ],
+   "o_true_mm": [
+    -1.16,
+    0.06,
+    12.05
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.4422118760619216
+  }
+ },
+ {
+  "seed": 300004,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.77734375,
+  "ring_state": "stand",
+  "elev_true": 1.2011613583305607,
+  "elev_fit": 0.7516294728538448,
+  "vis_mean": 0.9474830031394958,
+  "restage": false,
+  "fob_mass_g": 35.71478796342253,
+  "relook_elev": null,
+  "key_xy": [
+   0.3036769473954545,
+   -0.01898125068553899
+  ],
+  "key_dist": 0.3677567749662663,
+  "axis_to_sight_deg": 36.36369816178424,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.6528183878450546,
+  "centre_err_mm": 1.6365889219154077,
+  "axis_err_deg": 0.5921074566023006,
+  "rms_px": 0.9210947649309643,
+  "desk_z_mm": -2.5990787271241165,
+  "coarse_to_fob_com_mm": 5.3141453218225205,
+  "px_err": [
+   [
+    1.4917404575523896,
+    4.000082474928802,
+    3.299842376186468,
+    1.9566796967968145
+   ],
+   [
+    0.705049161490304,
+    1.3815968811777812,
+    1.245236643970846,
+    1.6620382188659197
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 7.86,
+  "hook_tip_shift_mm": 9.561247672681953,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.810402585268305
+  }
+ },
+ {
+  "seed": 300005,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87890625,
+  "ring_state": "stand",
+  "elev_true": 0.3804470326903763,
+  "elev_fit": 0.3762435067724812,
+  "vis_mean": 0.9553009867668152,
+  "restage": false,
+  "fob_mass_g": 47.24814666211432,
+  "relook_elev": null,
+  "key_xy": [
+   0.27284587335700794,
+   0.00038832650717415595
+  ],
+  "key_dist": 0.3497723621211367,
+  "axis_to_sight_deg": 32.25100090448223,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.2247956975442276,
+  "centre_err_mm": 3.2245263875841834,
+  "axis_err_deg": 0.08989687091277519,
+  "rms_px": 1.0290127609439712,
+  "desk_z_mm": -0.281386987825101,
+  "coarse_to_fob_com_mm": 6.995313972634217,
+  "px_err": [
+   [
+    0.33698427550589705,
+    1.21963482294056,
+    1.1072040552197773,
+    0.38214063229366857
+   ],
+   [
+    2.820078326851485,
+    3.096516277125349,
+    1.1567337368477475,
+    1.6874265941956588
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.63,
+  "hook_tip_shift_mm": 15.017750800089274,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6397,
+    -0.0072,
+    0.3223
+   ],
+   "fob_z": 0.2829,
+   "tip_err_mm": [
+    -0.06,
+    -0.55,
+    0.34
+   ],
+   "o_used_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "o_true_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6109,
+    -0.0323,
+    0.0067
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -10.21,
+    -7.21,
+    31.5
+   ],
+   "o_used_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "o_true_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6419,
+    -0.0082,
+    0.3224
+   ],
+   "fob_z": 0.2832,
+   "tip_err_mm": [
+    -3.13,
+    2.68,
+    0.96
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.17,
+    11.52
+   ],
+   "o_true_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6206,
+    -0.0346,
+    0.0166
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -8.85,
+    -9.39,
+    32.42
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.17,
+    11.52
+   ],
+   "o_true_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6329,
+    -0.0436,
+    0.0081
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -10.2,
+    -7.24,
+    31.38
+   ],
+   "o_used_mm": [
+    -3.23,
+    0.07,
+    10.87
+   ],
+   "o_true_mm": [
+    -3.24,
+    0.05,
+    10.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.64,
+    -0.0074,
+    0.3223
+   ],
+   "fob_z": 0.2828,
+   "tip_err_mm": [
+    -0.82,
+    -3.36,
+    -0.78
+   ],
+   "o_used_mm": [
+    -3.21,
+    0.05,
+    10.71
+   ],
+   "o_true_mm": [
+    -3.21,
+    0.05,
+    10.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.4680945965819885
+  }
+ },
+ {
+  "seed": 300006,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8671875,
+  "ring_state": "stand",
+  "elev_true": 0.8912239887778808,
+  "elev_fit": 0.1682342291796331,
+  "vis_mean": 0.9695636630058289,
+  "restage": false,
+  "fob_mass_g": 47.1024690734629,
+  "relook_elev": null,
+  "key_xy": [
+   0.2855355118664793,
+   0.010878445113220142
+  ],
+  "key_dist": 0.3466299962300992,
+  "axis_to_sight_deg": 1.6441171709137528,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.4784623006431397,
+  "centre_err_mm": 1.3131825489256952,
+  "axis_err_deg": 1.2647430835126638,
+  "rms_px": 0.6707054515832198,
+  "desk_z_mm": 0.10275359057209353,
+  "coarse_to_fob_com_mm": 7.418050844661874,
+  "px_err": [
+   [
+    0.3438233438829819,
+    1.515536279823853,
+    0.8463186581544289,
+    1.145909793432284
+   ],
+   [
+    0.8770737133019781,
+    1.2807019875410564,
+    1.8614226938528025,
+    1.5496892150784067
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.87,
+  "hook_tip_shift_mm": 13.63836243201554,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6473,
+    -0.0528,
+    0.3194
+   ],
+   "fob_z": 0.28,
+   "tip_err_mm": [
+    0.06,
+    -0.3,
+    0.03
+   ],
+   "o_used_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0353,
+    0.2956,
+    0.3724
+   ],
+   "fob_z": 0.3928,
+   "tip_err_mm": [
+    -9.56,
+    -4.67,
+    25.04
+   ],
+   "o_used_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6434,
+    -0.0553,
+    0.3206
+   ],
+   "fob_z": 0.282,
+   "tip_err_mm": [
+    -0.73,
+    2.28,
+    -0.88
+   ],
+   "o_used_mm": [
+    0.01,
+    0.1,
+    11.54
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6421,
+    -0.0733,
+    0.0139
+   ],
+   "fob_z": 0.0016,
+   "tip_err_mm": [
+    -3.79,
+    -4.54,
+    18.23
+   ],
+   "o_used_mm": [
+    0.01,
+    0.1,
+    11.54
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.049,
+    0.2918,
+    0.3686
+   ],
+   "fob_z": 0.3377,
+   "tip_err_mm": [
+    -9.57,
+    -4.87,
+    24.83
+   ],
+   "o_used_mm": [
+    0.24,
+    0.02,
+    11.02
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6456,
+    -0.053,
+    0.3196
+   ],
+   "fob_z": 0.2803,
+   "tip_err_mm": [
+    0.51,
+    -0.71,
+    -1.18
+   ],
+   "o_used_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "o_true_mm": [
+    0.11,
+    0.05,
+    10.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.4066062190127469
+  }
+ },
+ {
+  "seed": 300007,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8359375,
+  "ring_state": "stand",
+  "elev_true": 0.21263618465804857,
+  "elev_fit": 0.8976302883742613,
+  "vis_mean": 0.8989748954772949,
+  "restage": false,
+  "fob_mass_g": 42.593314338165534,
+  "relook_elev": null,
+  "key_xy": [
+   0.2824474666621166,
+   -0.004248553525963797
+  ],
+  "key_dist": 0.3628743683361211,
+  "axis_to_sight_deg": 45.11944855458132,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.7553349581812839,
+  "centre_err_mm": 0.956633687882894,
+  "axis_err_deg": 1.2509642025210088,
+  "rms_px": 0.785623071802853,
+  "desk_z_mm": -0.4232569414245115,
+  "coarse_to_fob_com_mm": 7.213225293977739,
+  "px_err": [
+   [
+    2.3646903958440495,
+    1.618658385314208,
+    2.0507371184768495,
+    0.6865906558378168
+   ],
+   [
+    0.9593632591351551,
+    1.8783315067862887,
+    1.372745640002234,
+    1.037097841135886
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 8.56,
+  "hook_tip_shift_mm": 15.893655894330418,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6407,
+    -0.1326,
+    0.327
+   ],
+   "fob_z": 0.2876,
+   "tip_err_mm": [
+    0.15,
+    -1.08,
+    0.16
+   ],
+   "o_used_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6593,
+    -0.1447,
+    0.0149
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -7.19,
+    -13.83,
+    29.49
+   ],
+   "o_used_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6412,
+    -0.1323,
+    0.327
+   ],
+   "fob_z": 0.2876,
+   "tip_err_mm": [
+    -0.8,
+    1.11,
+    1.14
+   ],
+   "o_used_mm": [
+    -0.09,
+    0.19,
+    11.54
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5042,
+    -0.0977,
+    0.0065
+   ],
+   "fob_z": 0.0159,
+   "tip_err_mm": [
+    -7.23,
+    -11.3,
+    29.36
+   ],
+   "o_used_mm": [
+    -0.09,
+    0.19,
+    11.54
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6246,
+    -0.1173,
+    0.012
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -7.22,
+    -13.83,
+    29.27
+   ],
+   "o_used_mm": [
+    -0.53,
+    0.11,
+    11.88
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6407,
+    -0.1315,
+    0.3267
+   ],
+   "fob_z": 0.287,
+   "tip_err_mm": [
+    0.33,
+    -3.49,
+    -0.48
+   ],
+   "o_used_mm": [
+    -0.64,
+    0.07,
+    11.73
+   ],
+   "o_true_mm": [
+    -0.64,
+    0.07,
+    11.73
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.962816992350926
+  }
+ },
+ {
+  "seed": 300008,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84765625,
+  "ring_state": "stand",
+  "elev_true": 0.38071469966514954,
+  "elev_fit": 1.3902555291397827,
+  "vis_mean": 0.9660152792930603,
+  "restage": false,
+  "fob_mass_g": 54.421818390404496,
+  "relook_elev": null,
+  "key_xy": [
+   0.3055449355810373,
+   -0.011742682996607863
+  ],
+  "key_dist": 0.3579545223630453,
+  "axis_to_sight_deg": 13.731668279218068,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.1766598623767166,
+  "centre_err_mm": 2.223268069088403,
+  "axis_err_deg": 1.2628290240580082,
+  "rms_px": 0.9969691712189219,
+  "desk_z_mm": 0.13819870167356507,
+  "coarse_to_fob_com_mm": 7.215589696136507,
+  "px_err": [
+   [
+    0.9232327919075253,
+    1.3967513581089852,
+    1.5500057332869106,
+    0.8004162666816675
+   ],
+   [
+    2.097381678300773,
+    0.6136332373013291,
+    0.5457154120497354,
+    0.8870801099359062
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 8.11,
+  "hook_tip_shift_mm": 13.81726694228884,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.653,
+    -0.1792,
+    0.341
+   ],
+   "fob_z": 0.3011,
+   "tip_err_mm": [
+    -0.33,
+    -4.63,
+    1.33
+   ],
+   "o_used_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "o_true_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6354,
+    -0.2169,
+    0.0064
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -5.52,
+    -8.94,
+    -9.44
+   ],
+   "o_used_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "o_true_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6531,
+    -0.1798,
+    0.3407
+   ],
+   "fob_z": 0.3013,
+   "tip_err_mm": [
+    -1.1,
+    3.34,
+    0.01
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.4,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.631,
+    -0.2202,
+    0.003
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -6.51,
+    -10.4,
+    -9.49
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.4,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6314,
+    -0.1982,
+    0.0122
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -5.77,
+    -8.74,
+    -9.56
+   ],
+   "o_used_mm": [
+    -1.78,
+    0.08,
+    10.94
+   ],
+   "o_true_mm": [
+    -1.98,
+    0.06,
+    10.66
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6522,
+    -0.1787,
+    0.3413
+   ],
+   "fob_z": 0.3017,
+   "tip_err_mm": [
+    -0.35,
+    -5.57,
+    1.48
+   ],
+   "o_used_mm": [
+    -1.93,
+    0.06,
+    10.63
+   ],
+   "o_true_mm": [
+    -1.93,
+    0.06,
+    10.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.683528070326559
+  }
+ },
+ {
+  "seed": 300009,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.7890625,
+  "ring_state": "stand",
+  "elev_true": 1.7105735297637672,
+  "elev_fit": 2.0817476908904697,
+  "vis_mean": 0.9321874380111694,
+  "restage": false,
+  "fob_mass_g": 54.27015892109537,
+  "relook_elev": null,
+  "key_xy": [
+   0.2654499370675824,
+   -0.0309798189987594
+  ],
+  "key_dist": 0.32368161904077514,
+  "axis_to_sight_deg": 30.28451670420866,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.407023722197446,
+  "centre_err_mm": 1.4239410057641395,
+  "axis_err_deg": 0.6306451746100682,
+  "rms_px": 1.202339220782775,
+  "desk_z_mm": -0.11780076496482278,
+  "coarse_to_fob_com_mm": 7.7578491956651,
+  "px_err": [
+   [
+    1.5888595207096465,
+    1.6457840332650542,
+    1.2770329721181592,
+    2.274878433521699
+   ],
+   [
+    1.786960352999123,
+    3.6004677626227943,
+    0.7607934785218747,
+    1.9857842342422398
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 9.1,
+  "hook_tip_shift_mm": 12.890369968983876,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6402,
+    -0.2252,
+    0.3379
+   ],
+   "fob_z": 0.2986,
+   "tip_err_mm": [
+    0.86,
+    -1.57,
+    -1.78
+   ],
+   "o_used_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "o_true_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6396,
+    -0.225,
+    0.3379
+   ],
+   "fob_z": 0.2986,
+   "tip_err_mm": [
+    10.27,
+    -6.05,
+    -6.33
+   ],
+   "o_used_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "o_true_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6417,
+    -0.2251,
+    0.3379
+   ],
+   "fob_z": 0.2987,
+   "tip_err_mm": [
+    0.04,
+    -0.09,
+    -1.06
+   ],
+   "o_used_mm": [
+    -0.1,
+    -0.5,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5067,
+    -0.5385,
+    -0.7258
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    1.08,
+    -6.27,
+    17.07
+   ],
+   "o_used_mm": [
+    -0.1,
+    -0.5,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6411,
+    -0.225,
+    0.3379
+   ],
+   "fob_z": 0.2986,
+   "tip_err_mm": [
+    10.04,
+    -5.96,
+    -6.4
+   ],
+   "o_used_mm": [
+    -1.32,
+    0.1,
+    11.26
+   ],
+   "o_true_mm": [
+    -1.41,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6404,
+    -0.2248,
+    0.3379
+   ],
+   "fob_z": 0.2986,
+   "tip_err_mm": [
+    0.61,
+    -2.4,
+    0.01
+   ],
+   "o_used_mm": [
+    -1.4,
+    0.07,
+    11.02
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.07,
+    11.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.0831856859726567
+  }
+ },
+ {
+  "seed": 300010,
+  "rejected": true
+ },
+ {
+  "seed": 300011,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.9140625,
+  "ring_state": "stand",
+  "elev_true": 3.8191468188300837,
+  "elev_fit": 3.2704183211195663,
+  "vis_mean": 0.9407601356506348,
+  "restage": false,
+  "fob_mass_g": 41.363327320419685,
+  "relook_elev": null,
+  "key_xy": [
+   0.26123680371514063,
+   -0.031834532858176764
+  ],
+  "key_dist": 0.30415619095572993,
+  "axis_to_sight_deg": 5.5851800218433345,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.1450254512566893,
+  "centre_err_mm": 1.2193034233794642,
+  "axis_err_deg": 0.8273325944020392,
+  "rms_px": 0.8760626384598044,
+  "desk_z_mm": -2.0544392099967155,
+  "coarse_to_fob_com_mm": 4.445590868382189,
+  "px_err": [
+   [
+    0.40058415421069216,
+    0.7758574522022276,
+    2.6895162552277556,
+    1.8813934435854824
+   ],
+   [
+    0.6817361843319936,
+    0.9965575263663776,
+    1.5822191334611522,
+    1.2062863879919972
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.48,
+  "hook_tip_shift_mm": 20.190016352414677,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6299,
+    -0.0492,
+    0.3277
+   ],
+   "fob_z": 0.2884,
+   "tip_err_mm": [
+    0.55,
+    -0.95,
+    -0.69
+   ],
+   "o_used_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "o_true_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5981,
+    -0.0416,
+    0.0033
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -10.74,
+    13.34,
+    -334.85
+   ],
+   "o_used_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "o_true_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4985,
+    0.0276,
+    0.0135
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -7.65,
+    0.64,
+    7.48
+   ],
+   "o_used_mm": [
+    0.01,
+    0.54,
+    11.6
+   ],
+   "o_true_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5682,
+    -0.0189,
+    0.0161
+   ],
+   "fob_z": 0.0165,
+   "tip_err_mm": [
+    1.67,
+    4.47,
+    31.0
+   ],
+   "o_used_mm": [
+    0.01,
+    0.54,
+    11.6
+   ],
+   "o_true_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6169,
+    -0.1067,
+    0.0348
+   ],
+   "fob_z": 0.024,
+   "tip_err_mm": [
+    5.47,
+    -55.45,
+    -306.38
+   ],
+   "o_used_mm": [
+    0.74,
+    0.02,
+    11.11
+   ],
+   "o_true_mm": [
+    0.54,
+    0.06,
+    10.89
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "min() iterable argument is empty",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.5882431747251058
+  }
+ },
+ {
+  "seed": 300012,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.796875,
+  "ring_state": "stand",
+  "elev_true": 0.24670516089775035,
+  "elev_fit": 0.3919046532425179,
+  "vis_mean": 0.9540218114852905,
+  "restage": false,
+  "fob_mass_g": 50.93330726453826,
+  "relook_elev": null,
+  "key_xy": [
+   0.2956016688001193,
+   -0.00885064852704459
+  ],
+  "key_dist": 0.33607345715593534,
+  "axis_to_sight_deg": 11.04620552662101,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.759235337911856,
+  "centre_err_mm": 2.7436873292913724,
+  "axis_err_deg": 2.140784990594715,
+  "rms_px": 1.1742561441116217,
+  "desk_z_mm": 0.2609313309904366,
+  "coarse_to_fob_com_mm": 8.050688500141673,
+  "px_err": [
+   [
+    2.042203239668807,
+    2.0510490846144758,
+    2.638504735703961,
+    2.7663881096643297
+   ],
+   [
+    0.8699052016635703,
+    0.7141177972353285,
+    0.6606342608397582,
+    0.805008747162367
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.64,
+  "hook_tip_shift_mm": 19.124715910535812,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.648,
+    -0.1258,
+    0.328
+   ],
+   "fob_z": 0.2887,
+   "tip_err_mm": [
+    1.64,
+    -0.64,
+    -2.81
+   ],
+   "o_used_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "o_true_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6322,
+    -0.1917,
+    0.0127
+   ],
+   "fob_z": 0.0023,
+   "tip_err_mm": [
+    -4.43,
+    -18.19,
+    5.52
+   ],
+   "o_used_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "o_true_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6481,
+    -0.1267,
+    0.3283
+   ],
+   "fob_z": 0.2888,
+   "tip_err_mm": [
+    1.89,
+    1.74,
+    -0.36
+   ],
+   "o_used_mm": [
+    0.06,
+    -0.1,
+    11.55
+   ],
+   "o_true_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.2982,
+    0.2725,
+    0.0249
+   ],
+   "fob_z": 0.0204,
+   "tip_err_mm": [
+    -7.63,
+    -14.77,
+    19.63
+   ],
+   "o_used_mm": [
+    0.06,
+    -0.1,
+    11.55
+   ],
+   "o_true_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6462,
+    -0.1423,
+    0.0125
+   ],
+   "fob_z": 0.0022,
+   "tip_err_mm": [
+    0.01,
+    -19.14,
+    1.97
+   ],
+   "o_used_mm": [
+    2.32,
+    0.28,
+    13.55
+   ],
+   "o_true_mm": [
+    1.62,
+    0.05,
+    12.97
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4711,
+    -0.1223,
+    0.0033
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -8.13,
+    1.48,
+    15.53
+   ],
+   "o_used_mm": [
+    1.53,
+    0.04,
+    12.99
+   ],
+   "o_true_mm": [
+    1.53,
+    0.04,
+    12.99
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.9275190170074326
+  }
+ },
+ {
+  "seed": 300013,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84765625,
+  "ring_state": "stand",
+  "elev_true": 2.602257473872445,
+  "elev_fit": 1.5889945382105477,
+  "vis_mean": 0.908711850643158,
+  "restage": false,
+  "fob_mass_g": 37.10288526628786,
+  "relook_elev": null,
+  "key_xy": [
+   0.2700127353583847,
+   -0.0004794298427065329
+  ],
+  "key_dist": 0.3533137064387633,
+  "axis_to_sight_deg": 42.69873179845517,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.3128504696403881,
+  "centre_err_mm": 0.5123833636845064,
+  "axis_err_deg": 1.014047206515225,
+  "rms_px": 0.5502206456535439,
+  "desk_z_mm": 1.164593796681661,
+  "coarse_to_fob_com_mm": 7.995609290372881,
+  "px_err": [
+   [
+    1.3748561274319013,
+    1.0063881386264628,
+    1.2814888962476052,
+    0.8312405977195152
+   ],
+   [
+    0.9155903417313423,
+    0.509272478318646,
+    0.8372407984434299,
+    0.6409768889597383
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.69,
+  "hook_tip_shift_mm": 21.019194535477805,
+  "A": {
+   "carried": true,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.413,
+    0.3557,
+    0.0119
+   ],
+   "fob_z": 0.002,
+   "tip_err_mm": [
+    -0.49,
+    -4.15,
+    1.77
+   ],
+   "o_used_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "o_true_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4254,
+    -0.5026,
+    -0.7207
+   ],
+   "fob_z": -0.7287,
+   "tip_err_mm": [
+    -18.53,
+    2.55,
+    8.4
+   ],
+   "o_used_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "o_true_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.658,
+    -0.194,
+    0.326
+   ],
+   "fob_z": 0.2866,
+   "tip_err_mm": [
+    -8.03,
+    6.82,
+    11.41
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.26,
+    11.57
+   ],
+   "o_true_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6498,
+    -0.2212,
+    0.0093
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -18.64,
+    2.84,
+    8.68
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.26,
+    11.57
+   ],
+   "o_true_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4678,
+    -0.6143,
+    -0.7176
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -18.69,
+    2.67,
+    8.36
+   ],
+   "o_used_mm": [
+    -0.09,
+    0.12,
+    11.8
+   ],
+   "o_true_mm": [
+    -0.24,
+    0.07,
+    11.64
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.301,
+    0.3343,
+    0.0115
+   ],
+   "fob_z": 0.0066,
+   "tip_err_mm": [
+    0.51,
+    -4.01,
+    1.31
+   ],
+   "o_used_mm": [
+    -0.32,
+    0.07,
+    11.68
+   ],
+   "o_true_mm": [
+    -0.32,
+    0.07,
+    11.68
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.8461610541209308
+  }
+ },
+ {
+  "seed": 300014,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.828125,
+  "ring_state": "stand",
+  "elev_true": 0.6759201797071295,
+  "elev_fit": 1.5286263877722752,
+  "vis_mean": 0.9170513153076172,
+  "restage": false,
+  "fob_mass_g": 43.38862550329732,
+  "relook_elev": null,
+  "key_xy": [
+   0.27311808370122753,
+   -0.036323897384164666
+  ],
+  "key_dist": 0.33483501558385553,
+  "axis_to_sight_deg": 41.126139590005494,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.9799886393589516,
+  "centre_err_mm": 3.2696529652955166,
+  "axis_err_deg": 2.2134402495584564,
+  "rms_px": 0.6161718820544833,
+  "desk_z_mm": 0.9125807167817396,
+  "coarse_to_fob_com_mm": 7.680723764760779,
+  "px_err": [
+   [
+    1.6351973852955446,
+    2.5912141453487703,
+    2.142586258385188,
+    0.7917751423051528
+   ],
+   [
+    2.191179531420266,
+    0.24867420134496093,
+    0.9035781849789839,
+    1.7040070611515006
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.26,
+  "hook_tip_shift_mm": 18.367676287133484,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6549,
+    -0.2173,
+    0.3417
+   ],
+   "fob_z": 0.3019,
+   "tip_err_mm": [
+    0.77,
+    -1.11,
+    -1.69
+   ],
+   "o_used_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "o_true_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.2761,
+    -0.7018,
+    -0.7225
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -10.93,
+    -12.16,
+    -8.95
+   ],
+   "o_used_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "o_true_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6548,
+    -0.22,
+    0.3418
+   ],
+   "fob_z": 0.3019,
+   "tip_err_mm": [
+    2.35,
+    2.71,
+    -1.29
+   ],
+   "o_used_mm": [
+    0.04,
+    0.47,
+    11.62
+   ],
+   "o_true_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5375,
+    -0.4485,
+    -0.722
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -9.39,
+    -10.11,
+    -8.52
+   ],
+   "o_used_mm": [
+    0.04,
+    0.47,
+    11.62
+   ],
+   "o_true_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.3562,
+    -0.6041,
+    -0.721
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -11.13,
+    -12.06,
+    -8.95
+   ],
+   "o_used_mm": [
+    1.83,
+    0.17,
+    13.34
+   ],
+   "o_true_mm": [
+    1.72,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4899,
+    -0.6017,
+    -0.7227
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -8.63,
+    2.04,
+    14.04
+   ],
+   "o_used_mm": [
+    1.71,
+    0.07,
+    13.18
+   ],
+   "o_true_mm": [
+    1.71,
+    0.07,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.1725694994023255
+  }
+ },
+ {
+  "seed": 300015,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.82421875,
+  "ring_state": "stand",
+  "elev_true": 0.21364913124657514,
+  "elev_fit": 1.062294017202196,
+  "vis_mean": 0.9612554311752319,
+  "restage": false,
+  "fob_mass_g": 46.0611002672986,
+  "relook_elev": null,
+  "key_xy": [
+   0.26543519511879715,
+   -0.023353732226918923
+  ],
+  "key_dist": 0.3236750797157229,
+  "axis_to_sight_deg": 22.109061776572833,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.8950853961979663,
+  "centre_err_mm": 1.9573748963005333,
+  "axis_err_deg": 0.9406670426820565,
+  "rms_px": 0.5793823011191823,
+  "desk_z_mm": 0.4881535191683369,
+  "coarse_to_fob_com_mm": 8.331593921310635,
+  "px_err": [
+   [
+    1.2104618220187646,
+    1.1256759261786133,
+    0.653696650082583,
+    1.7995661112786525
+   ],
+   [
+    1.445527388585352,
+    1.0444186002563067,
+    1.2349962869863829,
+    0.18862499411998293
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 8.05,
+  "hook_tip_shift_mm": 10.714619230849006,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6524,
+    -0.0066,
+    0.3339
+   ],
+   "fob_z": 0.2945,
+   "tip_err_mm": [
+    1.0,
+    -0.98,
+    -1.99
+   ],
+   "o_used_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.528,
+    -0.0602,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -5.9,
+    -10.0,
+    -1.11
+   ],
+   "o_used_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4764,
+    -0.0447,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -2.86,
+    0.9,
+    5.18
+   ],
+   "o_used_mm": [
+    -0.05,
+    -0.35,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6392,
+    -0.0904,
+    0.0108
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -6.32,
+    -7.45,
+    -0.51
+   ],
+   "o_used_mm": [
+    -0.05,
+    -0.35,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6508,
+    -0.0976,
+    0.012
+   ],
+   "fob_z": 0.016,
+   "tip_err_mm": [
+    -6.04,
+    -9.9,
+    -1.18
+   ],
+   "o_used_mm": [
+    -0.43,
+    0.22,
+    13.54
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6528,
+    -0.0068,
+    0.334
+   ],
+   "fob_z": 0.2944,
+   "tip_err_mm": [
+    -8.78,
+    -1.35,
+    12.87
+   ],
+   "o_used_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "o_true_mm": [
+    -0.5,
+    0.07,
+    13.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.8899119163612186
+  }
+ },
+ {
+  "seed": 300016,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8046875,
+  "ring_state": "stand",
+  "elev_true": 0.027498199275329233,
+  "elev_fit": 2.0190863153476557,
+  "vis_mean": 0.9374206066131592,
+  "restage": false,
+  "fob_mass_g": 37.68989846011914,
+  "relook_elev": null,
+  "key_xy": [
+   0.30020719294557957,
+   -0.01481052341843574
+  ],
+  "key_dist": 0.3682816867979897,
+  "axis_to_sight_deg": 38.63074032164351,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.8293425368626685,
+  "centre_err_mm": 1.213368190037559,
+  "axis_err_deg": 2.220250991441151,
+  "rms_px": 0.6753112826266996,
+  "desk_z_mm": 0.6923784634641562,
+  "coarse_to_fob_com_mm": 9.351759047162016,
+  "px_err": [
+   [
+    1.3235870509530017,
+    1.333331620843687,
+    0.13571487713634237,
+    1.712651543001896
+   ],
+   [
+    2.9450841389430638,
+    0.4042763535529362,
+    1.95348473665615,
+    0.7982097370564472
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.01,
+  "hook_tip_shift_mm": 10.023519552887013,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6486,
+    -0.0627,
+    0.3223
+   ],
+   "fob_z": 0.283,
+   "tip_err_mm": [
+    0.46,
+    -0.52,
+    -0.62
+   ],
+   "o_used_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "o_true_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5523,
+    0.0535,
+    0.0075
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -9.18,
+    6.04,
+    20.87
+   ],
+   "o_used_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "o_true_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6476,
+    -0.0634,
+    0.3223
+   ],
+   "fob_z": 0.2837,
+   "tip_err_mm": [
+    0.11,
+    1.08,
+    -0.6
+   ],
+   "o_used_mm": [
+    -0.29,
+    -0.35,
+    11.9
+   ],
+   "o_true_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5932,
+    -0.0781,
+    0.0121
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -9.2,
+    3.91,
+    16.01
+   ],
+   "o_used_mm": [
+    -0.29,
+    -0.35,
+    11.9
+   ],
+   "o_true_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6239,
+    -0.0257,
+    0.0116
+   ],
+   "fob_z": 0.0062,
+   "tip_err_mm": [
+    -9.18,
+    5.64,
+    20.52
+   ],
+   "o_used_mm": [
+    0.45,
+    -0.1,
+    12.28
+   ],
+   "o_true_mm": [
+    0.12,
+    0.04,
+    12.09
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6479,
+    -0.0625,
+    0.3223
+   ],
+   "fob_z": 0.2831,
+   "tip_err_mm": [
+    -0.51,
+    -1.86,
+    -1.02
+   ],
+   "o_used_mm": [
+    0.15,
+    0.04,
+    12.1
+   ],
+   "o_true_mm": [
+    0.15,
+    0.04,
+    12.1
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.1663585432030599
+  }
+ },
+ {
+  "seed": 300017,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.89453125,
+  "ring_state": "stand",
+  "elev_true": 3.7487266219411626,
+  "elev_fit": 4.6399001262453305,
+  "vis_mean": 0.9551607370376587,
+  "restage": false,
+  "fob_mass_g": 50.336078567269475,
+  "relook_elev": null,
+  "key_xy": [
+   0.2618005422353068,
+   -0.03553343849215104
+  ],
+  "key_dist": 0.3098977601474965,
+  "axis_to_sight_deg": 18.612193235470155,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.5477190827287284,
+  "centre_err_mm": 1.6748983050101047,
+  "axis_err_deg": 1.4201418716233045,
+  "rms_px": 0.7326134988970335,
+  "desk_z_mm": -0.24391895147582848,
+  "coarse_to_fob_com_mm": 7.0649846644269365,
+  "px_err": [
+   [
+    1.1543437683268452,
+    0.5853590836975566,
+    1.0261861207039809,
+    1.889729274485969
+   ],
+   [
+    1.2560342879148292,
+    1.4975598300998152,
+    0.6593011525115272,
+    1.2145961303961397
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.6,
+  "hook_tip_shift_mm": 9.594949784571456,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6484,
+    -0.1539,
+    0.3356
+   ],
+   "fob_z": 0.2961,
+   "tip_err_mm": [
+    0.87,
+    -0.94,
+    -1.54
+   ],
+   "o_used_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5259,
+    -0.1804,
+    0.0037
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -5.27,
+    9.38,
+    -5.32
+   ],
+   "o_used_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6495,
+    -0.1539,
+    0.3356
+   ],
+   "fob_z": 0.2961,
+   "tip_err_mm": [
+    1.77,
+    1.14,
+    -0.86
+   ],
+   "o_used_mm": [
+    -0.04,
+    -0.93,
+    11.49
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5967,
+    -0.1654,
+    0.011
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -1.92,
+    9.37,
+    1.75
+   ],
+   "o_used_mm": [
+    -0.04,
+    -0.93,
+    11.49
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5529,
+    -0.1049,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -4.97,
+    10.11,
+    -5.31
+   ],
+   "o_used_mm": [
+    0.34,
+    0.14,
+    12.96
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6493,
+    -0.1541,
+    0.3356
+   ],
+   "fob_z": 0.2959,
+   "tip_err_mm": [
+    1.8,
+    -0.43,
+    -0.6
+   ],
+   "o_used_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "o_true_mm": [
+    0.2,
+    0.05,
+    12.71
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.5464030055172597
+  }
+ },
+ {
+  "seed": 300018,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87109375,
+  "ring_state": "stand",
+  "elev_true": 0.14997615314316248,
+  "elev_fit": 0.49268103935002056,
+  "vis_mean": 0.9730645418167114,
+  "restage": false,
+  "fob_mass_g": 52.1377920764815,
+  "relook_elev": null,
+  "key_xy": [
+   0.3053349106787566,
+   -0.002697633408236971
+  ],
+  "key_dist": 0.3648423583837511,
+  "axis_to_sight_deg": 17.212606625367933,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.7022745951368443,
+  "centre_err_mm": 3.625002877525024,
+  "axis_err_deg": 0.7670041287646685,
+  "rms_px": 0.9148934609739093,
+  "desk_z_mm": 0.417399508521104,
+  "coarse_to_fob_com_mm": 8.885489204246435,
+  "px_err": [
+   [
+    1.7575314253526755,
+    1.934374530821726,
+    1.0662533650097827,
+    1.1194378688234095
+   ],
+   [
+    0.4289426641304965,
+    1.771018057588828,
+    2.229625136155955,
+    1.3999448722161132
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.16,
+  "hook_tip_shift_mm": 10.16967928991296,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "no IK solution at [ 0.5538 -0.1878  0.3274]",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6463,
+    -0.187,
+    0.3217
+   ],
+   "fob_z": 0.2826,
+   "tip_err_mm": [
+    4.19,
+    -0.44,
+    2.09
+   ],
+   "o_used_mm": [
+    0.14,
+    0.07,
+    14.59
+   ],
+   "o_true_mm": [
+    0.14,
+    0.07,
+    14.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6585,
+    -0.1637,
+    0.0132
+   ],
+   "fob_z": 0.0022,
+   "tip_err_mm": [
+    3.6,
+    0.04,
+    -9.55
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.06,
+    11.55
+   ],
+   "o_true_mm": [
+    0.14,
+    0.07,
+    14.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5704,
+    -0.1695,
+    0.0086
+   ],
+   "fob_z": 0.0014,
+   "tip_err_mm": [
+    -1.69,
+    1.58,
+    15.86
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.06,
+    11.55
+   ],
+   "o_true_mm": [
+    0.14,
+    0.07,
+    14.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6461,
+    -0.1875,
+    0.3216
+   ],
+   "fob_z": 0.2824,
+   "tip_err_mm": [
+    2.52,
+    -0.47,
+    4.17
+   ],
+   "o_used_mm": [
+    0.04,
+    3.53,
+    14.4
+   ],
+   "o_true_mm": [
+    0.14,
+    0.07,
+    14.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6466,
+    -0.1877,
+    0.3216
+   ],
+   "fob_z": 0.2824,
+   "tip_err_mm": [
+    3.44,
+    -0.68,
+    -1.71
+   ],
+   "o_used_mm": [
+    0.15,
+    0.07,
+    14.59
+   ],
+   "o_true_mm": [
+    0.15,
+    0.07,
+    14.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.7279703891712934
+  }
+ },
+ {
+  "seed": 300019,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.828125,
+  "ring_state": "stand",
+  "elev_true": 0.4059508685577247,
+  "elev_fit": 0.29410969191918673,
+  "vis_mean": 0.9720289707183838,
+  "restage": false,
+  "fob_mass_g": 51.544480502862314,
+  "relook_elev": null,
+  "key_xy": [
+   0.26073760052196393,
+   -0.002918337854627089
+  ],
+  "key_dist": 0.32535728119846763,
+  "axis_to_sight_deg": 12.809743697103515,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.3760104017303578,
+  "centre_err_mm": 0.38859489566777883,
+  "axis_err_deg": 0.6496052751768899,
+  "rms_px": 0.8169666373756083,
+  "desk_z_mm": 0.6523011013766682,
+  "coarse_to_fob_com_mm": 8.967859551469893,
+  "px_err": [
+   [
+    0.889945824443831,
+    1.4461657269794963,
+    1.6030027175175696,
+    2.958131582368577
+   ],
+   [
+    1.1780117990859755,
+    1.3795728459223735,
+    0.11856172422955975,
+    1.1167819558814278
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 8.52,
+  "hook_tip_shift_mm": 9.835895824974182,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.647,
+    -0.239,
+    0.3352
+   ],
+   "fob_z": 0.2959,
+   "tip_err_mm": [
+    0.12,
+    -0.42,
+    -0.27
+   ],
+   "o_used_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.548,
+    -0.2995,
+    -0.7177
+   ],
+   "fob_z": -0.7165,
+   "tip_err_mm": [
+    -5.48,
+    7.73,
+    -2.04
+   ],
+   "o_used_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6485,
+    -0.2398,
+    0.3352
+   ],
+   "fob_z": 0.2959,
+   "tip_err_mm": [
+    0.75,
+    2.19,
+    -0.73
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.12,
+    11.53
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5114,
+    -0.3796,
+    -0.7231
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -2.61,
+    8.99,
+    1.41
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.12,
+    11.53
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4146,
+    0.3271,
+    0.0067
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -5.32,
+    8.13,
+    -2.85
+   ],
+   "o_used_mm": [
+    -0.34,
+    0.1,
+    11.77
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.07,
+    11.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6473,
+    -0.2389,
+    0.3352
+   ],
+   "fob_z": 0.296,
+   "tip_err_mm": [
+    -1.18,
+    -0.48,
+    -0.86
+   ],
+   "o_used_mm": [
+    -0.38,
+    0.07,
+    11.59
+   ],
+   "o_true_mm": [
+    -0.38,
+    0.07,
+    11.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.4242950523756712
+  }
+ },
+ {
+  "seed": 300020,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.78125,
+  "ring_state": "stand",
+  "elev_true": 0.06723990010989143,
+  "elev_fit": 1.0489324770736437,
+  "vis_mean": 0.8926290273666382,
+  "restage": false,
+  "fob_mass_g": 50.32866664188897,
+  "relook_elev": null,
+  "key_xy": [
+   0.2976983057720663,
+   0.002769328580666985
+  ],
+  "key_dist": 0.3775363924402025,
+  "axis_to_sight_deg": 41.78742736238096,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.5520416316062808,
+  "centre_err_mm": 1.4228897421855746,
+  "axis_err_deg": 1.014209599349153,
+  "rms_px": 0.7394455522905595,
+  "desk_z_mm": -0.39227267790764164,
+  "coarse_to_fob_com_mm": 7.9406751933364195,
+  "px_err": [
+   [
+    2.3686928660101354,
+    1.3996997939734488,
+    2.169594782228802,
+    0.3689119967628435
+   ],
+   [
+    0.5935292342016689,
+    0.9625447332757724,
+    0.8100526275331714,
+    0.4686777176244227
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 7.58,
+  "hook_tip_shift_mm": 17.361352967013257,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6569,
+    -0.0061,
+    0.3347
+   ],
+   "fob_z": 0.2951,
+   "tip_err_mm": [
+    0.57,
+    -1.63,
+    -0.93
+   ],
+   "o_used_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "o_true_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6337,
+    -0.0279,
+    0.0113
+   ],
+   "fob_z": 0.0197,
+   "tip_err_mm": [
+    -14.75,
+    -8.96,
+    -1.9
+   ],
+   "o_used_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "o_true_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6567,
+    -0.0083,
+    0.3348
+   ],
+   "fob_z": 0.2951,
+   "tip_err_mm": [
+    -2.6,
+    7.19,
+    2.92
+   ],
+   "o_used_mm": [
+    -0.04,
+    0.11,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5729,
+    -0.0563,
+    0.0142
+   ],
+   "fob_z": 0.0191,
+   "tip_err_mm": [
+    -13.71,
+    -8.86,
+    -1.39
+   ],
+   "o_used_mm": [
+    -0.04,
+    0.11,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6126,
+    -0.067,
+    0.0326
+   ],
+   "fob_z": 0.0272,
+   "tip_err_mm": [
+    -14.92,
+    -8.9,
+    -1.9
+   ],
+   "o_used_mm": [
+    -0.27,
+    0.15,
+    12.85
+   ],
+   "o_true_mm": [
+    -0.35,
+    0.06,
+    12.72
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6566,
+    -0.006,
+    0.3349
+   ],
+   "fob_z": 0.2953,
+   "tip_err_mm": [
+    -0.41,
+    -1.97,
+    0.25
+   ],
+   "o_used_mm": [
+    -0.31,
+    0.06,
+    12.69
+   ],
+   "o_true_mm": [
+    -0.31,
+    0.06,
+    12.69
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.9317888196982198
+  }
+ },
+ {
+  "seed": 300021,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84375,
+  "ring_state": "stand",
+  "elev_true": 0.725334434803948,
+  "elev_fit": 1.964669067397961,
+  "vis_mean": 0.9723517894744873,
+  "restage": false,
+  "fob_mass_g": 36.04748251668977,
+  "relook_elev": null,
+  "key_xy": [
+   0.268341971735013,
+   0.0004002214131309434
+  ],
+  "key_dist": 0.3248766634771994,
+  "axis_to_sight_deg": 0.5846982847307244,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.5520425237913025,
+  "centre_err_mm": 1.662437886924862,
+  "axis_err_deg": 1.8072249547274957,
+  "rms_px": 0.6875453020673966,
+  "desk_z_mm": 0.46588451629968547,
+  "coarse_to_fob_com_mm": 7.474182364483447,
+  "px_err": [
+   [
+    0.8791200481514417,
+    0.7892449077227214,
+    0.7097945075805983,
+    0.7451472643422966
+   ],
+   [
+    1.8551288612202272,
+    1.589486090835926,
+    1.611453486191136,
+    2.698537354898565
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.51,
+  "hook_tip_shift_mm": 15.135880014308817,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6457,
+    -0.0737,
+    0.3318
+   ],
+   "fob_z": 0.2925,
+   "tip_err_mm": [
+    0.38,
+    -0.64,
+    -0.52
+   ],
+   "o_used_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "o_true_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6464,
+    -0.0922,
+    0.016
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -3.29,
+    24.52,
+    4.6
+   ],
+   "o_used_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "o_true_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6435,
+    -0.0752,
+    0.3319
+   ],
+   "fob_z": 0.2927,
+   "tip_err_mm": [
+    0.54,
+    -0.03,
+    0.55
+   ],
+   "o_used_mm": [
+    -0.02,
+    0.53,
+    11.51
+   ],
+   "o_true_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6443,
+    -0.0846,
+    0.0042
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -1.04,
+    12.14,
+    10.2
+   ],
+   "o_used_mm": [
+    -0.02,
+    0.53,
+    11.51
+   ],
+   "o_true_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6477,
+    -0.0574,
+    0.012
+   ],
+   "fob_z": 0.0041,
+   "tip_err_mm": [
+    -3.38,
+    24.35,
+    4.67
+   ],
+   "o_used_mm": [
+    1.79,
+    -0.02,
+    12.31
+   ],
+   "o_true_mm": [
+    1.52,
+    0.05,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6452,
+    -0.0737,
+    0.3317
+   ],
+   "fob_z": 0.2923,
+   "tip_err_mm": [
+    0.86,
+    -1.35,
+    0.8
+   ],
+   "o_used_mm": [
+    1.63,
+    0.05,
+    12.17
+   ],
+   "o_true_mm": [
+    1.63,
+    0.05,
+    12.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.6791332182030747
+  }
+ },
+ {
+  "seed": 300022,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84765625,
+  "ring_state": "stand",
+  "elev_true": 0.5938813192371039,
+  "elev_fit": 0.9032416590932194,
+  "vis_mean": 0.9544520974159241,
+  "restage": false,
+  "fob_mass_g": 44.048553864570124,
+  "relook_elev": null,
+  "key_xy": [
+   0.2686046021315111,
+   -0.019862102734171407
+  ],
+  "key_dist": 0.3219712275660486,
+  "axis_to_sight_deg": 12.711638479741938,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.6378885694127072,
+  "centre_err_mm": 0.6227311215739002,
+  "axis_err_deg": 1.600581434231357,
+  "rms_px": 0.7686611532089135,
+  "desk_z_mm": 1.0135137048734177,
+  "coarse_to_fob_com_mm": 7.65690063081154,
+  "px_err": [
+   [
+    1.4605631270529522,
+    1.1511661605129448,
+    1.2702246355657494,
+    1.502250286830524
+   ],
+   [
+    1.535341967486986,
+    1.9033119397334022,
+    0.35310446847060156,
+    1.161273612084907
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 8.95,
+  "hook_tip_shift_mm": 15.458932743780489,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6334,
+    -0.1393,
+    0.3334
+   ],
+   "fob_z": 0.2939,
+   "tip_err_mm": [
+    1.28,
+    -0.78,
+    -2.44
+   ],
+   "o_used_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "o_true_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5142,
+    -0.3381,
+    -0.7178
+   ],
+   "fob_z": -0.7104,
+   "tip_err_mm": [
+    -0.98,
+    -6.27,
+    23.27
+   ],
+   "o_used_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "o_true_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6337,
+    -0.1399,
+    0.3333
+   ],
+   "fob_z": 0.2938,
+   "tip_err_mm": [
+    -0.1,
+    4.51,
+    0.1
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.24,
+    11.53
+   ],
+   "o_true_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.637,
+    -0.1199,
+    0.0184
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    2.89,
+    3.66,
+    16.93
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.24,
+    11.53
+   ],
+   "o_true_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5975,
+    -0.1201,
+    0.0118
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -1.57,
+    -5.65,
+    24.51
+   ],
+   "o_used_mm": [
+    0.23,
+    0.11,
+    12.3
+   ],
+   "o_true_mm": [
+    0.17,
+    0.07,
+    12.13
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5466,
+    -0.1226,
+    0.0143
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -8.53,
+    -1.39,
+    15.38
+   ],
+   "o_used_mm": [
+    0.16,
+    0.07,
+    12.14
+   ],
+   "o_true_mm": [
+    0.16,
+    0.07,
+    12.14
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.8080384696300263
+  }
+ },
+ {
+  "seed": 300023,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.88671875,
+  "ring_state": "stand",
+  "elev_true": 1.827157494158231,
+  "elev_fit": 1.559927568490804,
+  "vis_mean": 0.9641741514205933,
+  "restage": false,
+  "fob_mass_g": 38.685487386573996,
+  "relook_elev": null,
+  "key_xy": [
+   0.2698092475804082,
+   8.389112496030869e-05
+  ],
+  "key_dist": 0.3313177008714364,
+  "axis_to_sight_deg": 7.965892002918042,
+  "ring_behind_fob": false,
+  "top_err_mm": 3.448517490135864,
+  "centre_err_mm": 3.459443587953454,
+  "axis_err_deg": 0.8090453497155269,
+  "rms_px": 1.1073849420843274,
+  "desk_z_mm": 1.3632288909903254,
+  "coarse_to_fob_com_mm": 8.53511092136655,
+  "px_err": [
+   [
+    0.7692710006251933,
+    1.203093541382564,
+    0.5385415732984072,
+    1.2889010282669346
+   ],
+   [
+    1.379403709399813,
+    1.3902128676635865,
+    0.9336996344845295,
+    0.590278426830745
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 7.51,
+  "hook_tip_shift_mm": 15.339677112573035,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6422,
+    -0.2007,
+    0.3265
+   ],
+   "fob_z": 0.2871,
+   "tip_err_mm": [
+    -0.63,
+    -1.29,
+    1.72
+   ],
+   "o_used_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.3715,
+    -0.7503,
+    -0.7228
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -6.54,
+    13.52,
+    31.68
+   ],
+   "o_used_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6401,
+    -0.2003,
+    0.327
+   ],
+   "fob_z": 0.2874,
+   "tip_err_mm": [
+    -0.07,
+    0.52,
+    -0.56
+   ],
+   "o_used_mm": [
+    0.03,
+    0.37,
+    11.54
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6289,
+    -0.1266,
+    0.0114
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    0.84,
+    9.45,
+    13.01
+   ],
+   "o_used_mm": [
+    0.03,
+    0.37,
+    11.54
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5301,
+    -0.3652,
+    -0.7226
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -6.58,
+    13.27,
+    31.39
+   ],
+   "o_used_mm": [
+    3.28,
+    0.0,
+    10.67
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6413,
+    -0.2003,
+    0.3265
+   ],
+   "fob_z": 0.2872,
+   "tip_err_mm": [
+    -0.85,
+    -3.38,
+    -0.6
+   ],
+   "o_used_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "o_true_mm": [
+    3.13,
+    0.06,
+    10.46
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.5458529921771738
+  }
+ },
+ {
+  "seed": 300024,
+  "rejected": true
+ },
+ {
+  "seed": 300025,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.81640625,
+  "ring_state": "stand",
+  "elev_true": 2.4443975346930396,
+  "elev_fit": 3.2227903033264043,
+  "vis_mean": 0.9668693542480469,
+  "restage": false,
+  "fob_mass_g": 43.03207083371768,
+  "relook_elev": null,
+  "key_xy": [
+   0.29533805487144005,
+   -0.01469133045882597
+  ],
+  "key_dist": 0.33055303637972566,
+  "axis_to_sight_deg": 13.972460263715798,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.3219135107905076,
+  "centre_err_mm": 1.3949136262908532,
+  "axis_err_deg": 1.7356732275042552,
+  "rms_px": 0.6802299450273055,
+  "desk_z_mm": -0.9062012271196939,
+  "coarse_to_fob_com_mm": 6.601223410131778,
+  "px_err": [
+   [
+    0.6674225443255483,
+    0.5729074646169497,
+    1.2568867755813298,
+    2.063117984598447
+   ],
+   [
+    0.2936189732619949,
+    1.6765713659513652,
+    1.6002937575420413,
+    1.3597485473706024
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.24,
+  "hook_tip_shift_mm": 23.29539125537877,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6287,
+    -0.0263,
+    0.3293
+   ],
+   "fob_z": 0.2895,
+   "tip_err_mm": [
+    1.24,
+    -1.0,
+    -1.76
+   ],
+   "o_used_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "o_true_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6058,
+    0.0161,
+    0.01
+   ],
+   "fob_z": 0.0101,
+   "tip_err_mm": [
+    5.31,
+    9.31,
+    14.1
+   ],
+   "o_used_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "o_true_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6282,
+    -0.0266,
+    0.3293
+   ],
+   "fob_z": 0.2898,
+   "tip_err_mm": [
+    -1.73,
+    7.73,
+    2.78
+   ],
+   "o_used_mm": [
+    -0.0,
+    -0.61,
+    11.51
+   ],
+   "o_true_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4476,
+    -0.1083,
+    0.0112
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -68.25,
+    -57.91,
+    -281.76
+   ],
+   "o_used_mm": [
+    -0.0,
+    -0.61,
+    11.51
+   ],
+   "o_true_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6258,
+    -0.0401,
+    0.0164
+   ],
+   "fob_z": 0.0026,
+   "tip_err_mm": [
+    4.58,
+    10.23,
+    17.41
+   ],
+   "o_used_mm": [
+    -0.33,
+    0.15,
+    12.93
+   ],
+   "o_true_mm": [
+    -0.34,
+    0.06,
+    12.79
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6277,
+    -0.0543,
+    0.0152
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -8.61,
+    -0.24,
+    16.81
+   ],
+   "o_used_mm": [
+    -0.41,
+    0.06,
+    12.82
+   ],
+   "o_true_mm": [
+    -0.41,
+    0.06,
+    12.82
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.2095043355056436
+  }
+ },
+ {
+  "seed": 300026,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.890625,
+  "ring_state": "stand",
+  "elev_true": 0.21146405501173088,
+  "elev_fit": 0.7950377107541443,
+  "vis_mean": 0.9658423662185669,
+  "restage": false,
+  "fob_mass_g": 41.19339344017291,
+  "relook_elev": null,
+  "key_xy": [
+   0.26304412585140835,
+   0.007842129060979213
+  ],
+  "key_dist": 0.34952611417989293,
+  "axis_to_sight_deg": 36.83921480067966,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.6227996107953817,
+  "centre_err_mm": 1.7148589082131607,
+  "axis_err_deg": 0.5844270786471656,
+  "rms_px": 0.6922598310613222,
+  "desk_z_mm": 3.013103397485452,
+  "coarse_to_fob_com_mm": 10.235594801296072,
+  "px_err": [
+   [
+    0.5501240281126807,
+    1.1815980320511503,
+    1.1031403017990467,
+    0.841478717293102
+   ],
+   [
+    1.42631419222457,
+    2.1567766560956088,
+    0.13522816074150917,
+    1.898222559148403
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 9.41,
+  "hook_tip_shift_mm": 18.222233269583676,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6337,
+    -0.0495,
+    0.3336
+   ],
+   "fob_z": 0.2943,
+   "tip_err_mm": [
+    -0.14,
+    -0.69,
+    0.58
+   ],
+   "o_used_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6425,
+    -0.0726,
+    0.332
+   ],
+   "fob_z": 0.2987,
+   "tip_err_mm": [
+    -9.09,
+    -6.51,
+    8.94
+   ],
+   "o_used_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6333,
+    -0.0495,
+    0.3338
+   ],
+   "fob_z": 0.2944,
+   "tip_err_mm": [
+    -0.82,
+    0.82,
+    -0.86
+   ],
+   "o_used_mm": [
+    -0.1,
+    0.13,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.3251,
+    0.3238,
+    0.0091
+   ],
+   "fob_z": 0.0027,
+   "tip_err_mm": [
+    0.14,
+    -8.08,
+    17.0
+   ],
+   "o_used_mm": [
+    -0.1,
+    0.13,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6377,
+    -0.0505,
+    0.3338
+   ],
+   "fob_z": 0.2945,
+   "tip_err_mm": [
+    -9.15,
+    -6.92,
+    10.97
+   ],
+   "o_used_mm": [
+    -0.08,
+    0.08,
+    10.75
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.634,
+    -0.0493,
+    0.3336
+   ],
+   "fob_z": 0.2943,
+   "tip_err_mm": [
+    -3.42,
+    -2.35,
+    1.86
+   ],
+   "o_used_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "o_true_mm": [
+    -0.08,
+    0.07,
+    10.61
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.4513778700022293
+  }
+ },
+ {
+  "seed": 300027,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.921875,
+  "ring_state": "stand",
+  "elev_true": 1.1024796644611992,
+  "elev_fit": 1.691951056534917,
+  "vis_mean": 0.949891209602356,
+  "restage": false,
+  "fob_mass_g": 36.56919897070804,
+  "relook_elev": null,
+  "key_xy": [
+   0.29233839794295735,
+   -0.02738736606906615
+  ],
+  "key_dist": 0.3272126082752926,
+  "axis_to_sight_deg": 4.6354791609954935,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.4932652251373744,
+  "centre_err_mm": 1.4896986621010984,
+  "axis_err_deg": 0.8907313072180525,
+  "rms_px": 0.8296935506745401,
+  "desk_z_mm": 1.1096100449436777,
+  "coarse_to_fob_com_mm": 8.188647579099355,
+  "px_err": [
+   [
+    0.8661244828016014,
+    1.531025439544741,
+    1.4414107777163594,
+    1.2702798080990936
+   ],
+   [
+    0.1673077136105598,
+    1.3195943197160411,
+    1.1834510652498023,
+    0.904112100377621
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.14,
+  "hook_tip_shift_mm": 20.204008040282996,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6368,
+    -0.1597,
+    0.3262
+   ],
+   "fob_z": 0.2868,
+   "tip_err_mm": [
+    0.72,
+    -1.2,
+    -1.55
+   ],
+   "o_used_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0346,
+    0.2961,
+    0.3736
+   ],
+   "fob_z": 0.3904,
+   "tip_err_mm": [
+    -10.81,
+    15.27,
+    24.34
+   ],
+   "o_used_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6361,
+    -0.1601,
+    0.3266
+   ],
+   "fob_z": 0.2871,
+   "tip_err_mm": [
+    0.08,
+    2.51,
+    -0.45
+   ],
+   "o_used_mm": [
+    -0.04,
+    -0.19,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0321,
+    0.2972,
+    0.3731
+   ],
+   "fob_z": 0.3755,
+   "tip_err_mm": [
+    -6.85,
+    21.32,
+    33.09
+   ],
+   "o_used_mm": [
+    -0.04,
+    -0.19,
+    11.52
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0476,
+    0.2969,
+    0.3665
+   ],
+   "fob_z": 0.3388,
+   "tip_err_mm": [
+    -1.23,
+    14.93,
+    17.9
+   ],
+   "o_used_mm": [
+    -1.09,
+    -0.02,
+    11.56
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.04,
+    11.39
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6368,
+    -0.1597,
+    0.3262
+   ],
+   "fob_z": 0.2869,
+   "tip_err_mm": [
+    -0.13,
+    -0.25,
+    -1.37
+   ],
+   "o_used_mm": [
+    -1.37,
+    0.04,
+    11.4
+   ],
+   "o_true_mm": [
+    -1.37,
+    0.04,
+    11.4
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.500701951004233
+  }
+ },
+ {
+  "seed": 300028,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8203125,
+  "ring_state": "stand",
+  "elev_true": 0.33888430954383636,
+  "elev_fit": 1.2961158617605466,
+  "vis_mean": 0.962117612361908,
+  "restage": false,
+  "fob_mass_g": 52.29715772086488,
+  "relook_elev": null,
+  "key_xy": [
+   0.30071645957339715,
+   0.001111685063428926
+  ],
+  "key_dist": 0.35078154890716656,
+  "axis_to_sight_deg": 2.2283059001415246,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.6977567909535777,
+  "centre_err_mm": 0.7918408729816748,
+  "axis_err_deg": 1.1624380054160683,
+  "rms_px": 0.7588583291457889,
+  "desk_z_mm": 0.39613822584569913,
+  "coarse_to_fob_com_mm": 8.689724346725992,
+  "px_err": [
+   [
+    0.31475427993606103,
+    1.0694041117267983,
+    0.7082770157711148,
+    0.34101612441413537
+   ],
+   [
+    2.430557293773958,
+    2.2094871446879507,
+    1.4336570713987384,
+    0.5281311566260994
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.08,
+  "hook_tip_shift_mm": 21.10107518654676,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6556,
+    -0.2005,
+    0.3441
+   ],
+   "fob_z": 0.3043,
+   "tip_err_mm": [
+    1.43,
+    -1.93,
+    -1.68
+   ],
+   "o_used_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6304,
+    -0.1182,
+    0.0089
+   ],
+   "fob_z": 0.0014,
+   "tip_err_mm": [
+    -11.99,
+    13.07,
+    -10.71
+   ],
+   "o_used_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6563,
+    -0.2029,
+    0.3436
+   ],
+   "fob_z": 0.3036,
+   "tip_err_mm": [
+    -6.54,
+    4.49,
+    5.65
+   ],
+   "o_used_mm": [
+    0.02,
+    -0.37,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4712,
+    -0.2063,
+    -0.7227
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -12.0,
+    13.06,
+    -10.23
+   ],
+   "o_used_mm": [
+    0.02,
+    -0.37,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6083,
+    -0.1314,
+    0.0088
+   ],
+   "fob_z": 0.0008,
+   "tip_err_mm": [
+    -12.52,
+    13.29,
+    -10.95
+   ],
+   "o_used_mm": [
+    -0.39,
+    0.1,
+    12.31
+   ],
+   "o_true_mm": [
+    -0.63,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6556,
+    -0.2001,
+    0.3441
+   ],
+   "fob_z": 0.3042,
+   "tip_err_mm": [
+    -8.67,
+    -5.86,
+    12.91
+   ],
+   "o_used_mm": [
+    -0.64,
+    0.04,
+    11.74
+   ],
+   "o_true_mm": [
+    -0.64,
+    0.04,
+    11.74
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.459599040671669
+  }
+ },
+ {
+  "seed": 300029,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.82421875,
+  "ring_state": "stand",
+  "elev_true": 0.18656271785968354,
+  "elev_fit": 0.12478447897425231,
+  "vis_mean": 0.9682177305221558,
+  "restage": false,
+  "fob_mass_g": 53.101190149782006,
+  "relook_elev": null,
+  "key_xy": [
+   0.2653903796020012,
+   -0.0039030250083515986
+  ],
+  "key_dist": 0.3248298553682748,
+  "axis_to_sight_deg": 6.903737758357118,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.3218986728642734,
+  "centre_err_mm": 1.3545830126306013,
+  "axis_err_deg": 1.456962161675571,
+  "rms_px": 0.7632504529432839,
+  "desk_z_mm": 1.318032290946345,
+  "coarse_to_fob_com_mm": 9.140016450457482,
+  "px_err": [
+   [
+    0.35851992496015245,
+    1.809262444754454,
+    1.866245765812126,
+    2.406022305901013
+   ],
+   [
+    0.6492282768413687,
+    0.9725484620828165,
+    1.2151141806956354,
+    1.0425193418224525
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 7.99,
+  "hook_tip_shift_mm": 22.09403399229369,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6457,
+    -0.2458,
+    0.3482
+   ],
+   "fob_z": 0.3089,
+   "tip_err_mm": [
+    0.7,
+    -1.55,
+    -1.85
+   ],
+   "o_used_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6524,
+    -0.4722,
+    -0.72
+   ],
+   "fob_z": -0.7135,
+   "tip_err_mm": [
+    3.05,
+    15.17,
+    -16.65
+   ],
+   "o_used_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6437,
+    -0.2466,
+    0.3484
+   ],
+   "fob_z": 0.3094,
+   "tip_err_mm": [
+    1.13,
+    0.82,
+    0.04
+   ],
+   "o_used_mm": [
+    -0.0,
+    0.18,
+    11.53
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5441,
+    -0.4705,
+    -0.7233
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    3.38,
+    12.14,
+    -15.2
+   ],
+   "o_used_mm": [
+    -0.0,
+    0.18,
+    11.53
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6244,
+    -0.2917,
+    -0.7234
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    2.84,
+    14.81,
+    -16.64
+   ],
+   "o_used_mm": [
+    1.23,
+    -0.07,
+    12.7
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.52
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6461,
+    -0.246,
+    0.3483
+   ],
+   "fob_z": 0.3089,
+   "tip_err_mm": [
+    2.36,
+    -1.91,
+    -1.7
+   ],
+   "o_used_mm": [
+    0.91,
+    0.05,
+    12.53
+   ],
+   "o_true_mm": [
+    0.91,
+    0.05,
+    12.53
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.6141283421528976
+  }
+ },
+ {
+  "seed": 300030,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8828125,
+  "ring_state": "stand",
+  "elev_true": 2.2603085411303074,
+  "elev_fit": 0.8870600733279252,
+  "vis_mean": 0.9665518999099731,
+  "restage": false,
+  "fob_mass_g": 50.421202777849736,
+  "relook_elev": null,
+  "key_xy": [
+   0.3060250957487771,
+   -0.02384878366026737
+  ],
+  "key_dist": 0.3536086077523707,
+  "axis_to_sight_deg": 15.071468192606364,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.5050795827655419,
+  "centre_err_mm": 1.5343131092604436,
+  "axis_err_deg": 1.4238287083526457,
+  "rms_px": 0.8719130336006722,
+  "desk_z_mm": -0.03229557416929216,
+  "coarse_to_fob_com_mm": 9.248076079837626,
+  "px_err": [
+   [
+    0.9581641462260448,
+    2.145917993280507,
+    0.8313091142768695,
+    2.0438073777717545
+   ],
+   [
+    0.9417365021220462,
+    1.6225270006602146,
+    1.2090820393326414,
+    1.5752922638326396
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 7.49,
+  "hook_tip_shift_mm": 11.557651738410103,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.653,
+    -0.0137,
+    0.3417
+   ],
+   "fob_z": 0.3021,
+   "tip_err_mm": [
+    0.67,
+    -1.63,
+    -0.96
+   ],
+   "o_used_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "o_true_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4933,
+    -0.0902,
+    0.0144
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -6.57,
+    -1.28,
+    -9.58
+   ],
+   "o_used_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "o_true_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6531,
+    -0.0154,
+    0.3413
+   ],
+   "fob_z": 0.3025,
+   "tip_err_mm": [
+    0.99,
+    -0.0,
+    0.14
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.07,
+    11.53
+   ],
+   "o_true_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5775,
+    -0.1379,
+    0.0148
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -5.77,
+    -2.99,
+    -9.2
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.07,
+    11.53
+   ],
+   "o_true_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5946,
+    -0.1228,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -6.76,
+    -1.55,
+    -9.62
+   ],
+   "o_used_mm": [
+    1.71,
+    -0.02,
+    12.6
+   ],
+   "o_true_mm": [
+    1.47,
+    0.05,
+    12.42
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.653,
+    -0.0138,
+    0.3412
+   ],
+   "fob_z": 0.3017,
+   "tip_err_mm": [
+    0.25,
+    -4.1,
+    3.96
+   ],
+   "o_used_mm": [
+    1.56,
+    0.05,
+    12.47
+   ],
+   "o_true_mm": [
+    1.56,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.1392101015550105
+  }
+ },
+ {
+  "seed": 300031,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8125,
+  "ring_state": "stand",
+  "elev_true": 1.9165079103875133,
+  "elev_fit": 3.0053032901422867,
+  "vis_mean": 0.8919846415519714,
+  "restage": false,
+  "fob_mass_g": 41.636602892712865,
+  "relook_elev": null,
+  "key_xy": [
+   0.29427795608784174,
+   -0.014329288787346336
+  ],
+  "key_dist": 0.36788193400537983,
+  "axis_to_sight_deg": 45.62737393283105,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.0035330783822474,
+  "centre_err_mm": 1.8393629859440188,
+  "axis_err_deg": 1.5394851799445066,
+  "rms_px": 0.7284164831736711,
+  "desk_z_mm": 1.576826455329226,
+  "coarse_to_fob_com_mm": 9.739703103905738,
+  "px_err": [
+   [
+    1.9567469750579385,
+    1.8873909888538907,
+    1.3827450894339197,
+    1.251378454793047
+   ],
+   [
+    0.9385097951786402,
+    1.07791845238135,
+    1.3285896311213083,
+    0.8660095850285005
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 7.66,
+  "hook_tip_shift_mm": 10.401152335086193,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.637331936862262
+  }
+ },
+ {
+  "seed": 300032,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.85546875,
+  "ring_state": "stand",
+  "elev_true": 1.688071149530124,
+  "elev_fit": 0.425632342465419,
+  "vis_mean": 0.9566206932067871,
+  "restage": false,
+  "fob_mass_g": 39.69986181322294,
+  "relook_elev": null,
+  "key_xy": [
+   0.30830705341676873,
+   -0.025933216664634298
+  ],
+  "key_dist": 0.35812661490901515,
+  "axis_to_sight_deg": 20.565565353088218,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.8021869165939757,
+  "centre_err_mm": 1.0042214793691016,
+  "axis_err_deg": 2.1491954249168894,
+  "rms_px": 0.4724398232296503,
+  "desk_z_mm": 1.04045070896989,
+  "coarse_to_fob_com_mm": 8.522222495817314,
+  "px_err": [
+   [
+    0.7972529209119497,
+    2.446220000293065,
+    0.41472749402057263,
+    1.8859490604105564
+   ],
+   [
+    0.6732308455803656,
+    1.5445734050408113,
+    1.6711161323873585,
+    0.7697290236525309
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.63,
+  "hook_tip_shift_mm": 9.980160178781603,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [
+    "tumbler"
+   ],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.087789103842342
+  }
+ },
+ {
+  "seed": 300033,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.83984375,
+  "ring_state": "stand",
+  "elev_true": 0.15473010181990732,
+  "elev_fit": 0.7122540269199901,
+  "vis_mean": 0.969307541847229,
+  "restage": false,
+  "fob_mass_g": 45.86728992409746,
+  "relook_elev": null,
+  "key_xy": [
+   0.28419686399987,
+   -0.008739822289677481
+  ],
+  "key_dist": 0.3308854778526229,
+  "axis_to_sight_deg": 3.4523556030200835,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.141780084596444,
+  "centre_err_mm": 1.0937210602671166,
+  "axis_err_deg": 1.2591881449917406,
+  "rms_px": 0.7906821146997441,
+  "desk_z_mm": 0.1334788502764512,
+  "coarse_to_fob_com_mm": 7.246929241306907,
+  "px_err": [
+   [
+    0.9854609759478411,
+    2.14517760753306,
+    1.601134503111557,
+    1.5699833347424936
+   ],
+   [
+    1.210340831172093,
+    0.5867116533988395,
+    1.339985770074319,
+    2.012406222964078
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.37,
+  "hook_tip_shift_mm": 9.083083621452895,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6525,
+    -0.185,
+    0.3259
+   ],
+   "fob_z": 0.2863,
+   "tip_err_mm": [
+    1.37,
+    -0.33,
+    -2.27
+   ],
+   "o_used_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "o_true_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6517,
+    -0.1847,
+    0.3257
+   ],
+   "fob_z": 0.2862,
+   "tip_err_mm": [
+    -9.32,
+    -5.39,
+    9.24
+   ],
+   "o_used_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "o_true_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4652,
+    0.3372,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -5.7,
+    5.03,
+    8.04
+   ],
+   "o_used_mm": [
+    -0.0,
+    -0.12,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6057,
+    -0.594,
+    -0.7207
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -8.88,
+    -2.86,
+    16.13
+   ],
+   "o_used_mm": [
+    -0.0,
+    -0.12,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.652,
+    -0.1847,
+    0.3256
+   ],
+   "fob_z": 0.286,
+   "tip_err_mm": [
+    -9.29,
+    -5.4,
+    9.14
+   ],
+   "o_used_mm": [
+    -0.92,
+    0.16,
+    12.57
+   ],
+   "o_true_mm": [
+    -1.05,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5395,
+    -0.5139,
+    -0.7271
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -8.57,
+    -3.75,
+    14.73
+   ],
+   "o_used_mm": [
+    -1.06,
+    0.05,
+    12.12
+   ],
+   "o_true_mm": [
+    -1.06,
+    0.05,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.2669188749336264
+  }
+ },
+ {
+  "seed": 300034,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.734375,
+  "ring_state": "stand",
+  "elev_true": 3.2876271199826923,
+  "elev_fit": 3.106034627029008,
+  "vis_mean": 0.9659898281097412,
+  "restage": false,
+  "fob_mass_g": 50.610994405868006,
+  "relook_elev": null,
+  "key_xy": [
+   0.30376796315763577,
+   0.007918102804750648
+  ],
+  "key_dist": 0.3639356502031202,
+  "axis_to_sight_deg": 9.700048128874313,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.0733027984728827,
+  "centre_err_mm": 1.064259409102935,
+  "axis_err_deg": 0.2527401169421091,
+  "rms_px": 0.7368347217928658,
+  "desk_z_mm": 0.7485697067361825,
+  "coarse_to_fob_com_mm": 8.85040858488827,
+  "px_err": [
+   [
+    0.9523017102476797,
+    0.8225782549690895,
+    0.6973816961485619,
+    0.9405805066910595
+   ],
+   [
+    1.9416343141584569,
+    1.555144894451237,
+    1.1893357990251587,
+    1.2340886157873905
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.86,
+  "hook_tip_shift_mm": 9.57115985524409,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6395,
+    -0.2277,
+    0.3338
+   ],
+   "fob_z": 0.2946,
+   "tip_err_mm": [
+    1.0,
+    -1.05,
+    -1.98
+   ],
+   "o_used_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.639,
+    -0.2278,
+    0.3338
+   ],
+   "fob_z": 0.2946,
+   "tip_err_mm": [
+    4.76,
+    -5.14,
+    -4.76
+   ],
+   "o_used_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6391,
+    -0.2287,
+    0.3338
+   ],
+   "fob_z": 0.2945,
+   "tip_err_mm": [
+    1.46,
+    2.62,
+    -0.73
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.54,
+    11.54
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6482,
+    -0.2102,
+    0.3314
+   ],
+   "fob_z": 0.2964,
+   "tip_err_mm": [
+    -6.54,
+    -0.17,
+    24.27
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.54,
+    11.54
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6371,
+    -0.2278,
+    0.3339
+   ],
+   "fob_z": 0.2947,
+   "tip_err_mm": [
+    4.59,
+    -5.68,
+    -4.19
+   ],
+   "o_used_mm": [
+    0.52,
+    0.15,
+    12.74
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6397,
+    -0.2274,
+    0.3338
+   ],
+   "fob_z": 0.2945,
+   "tip_err_mm": [
+    1.03,
+    -0.56,
+    -1.85
+   ],
+   "o_used_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "o_true_mm": [
+    0.51,
+    0.05,
+    12.47
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.1956248516853363
+  }
+ },
+ {
+  "seed": 300035,
+  "rejected": true
+ },
+ {
+  "seed": 300036,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.86328125,
+  "ring_state": "stand",
+  "elev_true": 0.163149058855624,
+  "elev_fit": 1.0628028549019026,
+  "vis_mean": 0.9579951763153076,
+  "restage": false,
+  "fob_mass_g": 52.34924544872153,
+  "relook_elev": null,
+  "key_xy": [
+   0.3067093620447131,
+   0.008321660464688737
+  ],
+  "key_dist": 0.3689483884088818,
+  "axis_to_sight_deg": 12.079466913368398,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.8899260105367606,
+  "centre_err_mm": 1.7625148745110177,
+  "axis_err_deg": 1.2202634906567522,
+  "rms_px": 0.9976727851582848,
+  "desk_z_mm": 0.06738800802892542,
+  "coarse_to_fob_com_mm": 7.6524935560179825,
+  "px_err": [
+   [
+    2.2315754905517258,
+    1.45220023673493,
+    2.6010209433842997,
+    0.6876700096383013
+   ],
+   [
+    1.7675277686381459,
+    0.8940237816393363,
+    0.6363478691718966,
+    0.2864413398698799
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 8.77,
+  "hook_tip_shift_mm": 14.720243404190345,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6543,
+    -0.0699,
+    0.3313
+   ],
+   "fob_z": 0.2915,
+   "tip_err_mm": [
+    -0.26,
+    -3.93,
+    1.65
+   ],
+   "o_used_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5723,
+    0.0256,
+    0.0029
+   ],
+   "fob_z": 0.0242,
+   "tip_err_mm": [
+    -10.35,
+    12.66,
+    2.39
+   ],
+   "o_used_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6555,
+    -0.0702,
+    0.3309
+   ],
+   "fob_z": 0.291,
+   "tip_err_mm": [
+    -3.28,
+    4.42,
+    1.92
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.22,
+    11.57
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6529,
+    -0.0233,
+    0.007
+   ],
+   "fob_z": 0.0241,
+   "tip_err_mm": [
+    -9.71,
+    11.29,
+    0.62
+   ],
+   "o_used_mm": [
+    -0.03,
+    -0.22,
+    11.57
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.578,
+    0.0252,
+    0.0064
+   ],
+   "fob_z": 0.0239,
+   "tip_err_mm": [
+    -10.32,
+    12.57,
+    2.23
+   ],
+   "o_used_mm": [
+    -0.74,
+    0.08,
+    10.67
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6544,
+    -0.0701,
+    0.3313
+   ],
+   "fob_z": 0.2914,
+   "tip_err_mm": [
+    -0.52,
+    -3.81,
+    -0.33
+   ],
+   "o_used_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "o_true_mm": [
+    -0.74,
+    0.06,
+    10.54
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.7404604169074618
+  }
+ },
+ {
+  "seed": 300037,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.875,
+  "ring_state": "stand",
+  "elev_true": 2.683238647815128,
+  "elev_fit": 2.4744370765299624,
+  "vis_mean": 0.9701776504516602,
+  "restage": false,
+  "fob_mass_g": 50.03587397742532,
+  "relook_elev": null,
+  "key_xy": [
+   0.2975601301204628,
+   -0.0017436199402030745
+  ],
+  "key_dist": 0.35431652892477755,
+  "axis_to_sight_deg": 10.396316939727967,
+  "ring_behind_fob": false,
+  "top_err_mm": 3.790941256866325,
+  "centre_err_mm": 3.7694308774766117,
+  "axis_err_deg": 0.3078657359085381,
+  "rms_px": 0.9972576705765144,
+  "desk_z_mm": -0.22064334699492644,
+  "coarse_to_fob_com_mm": 8.7172936509903,
+  "px_err": [
+   [
+    1.0392899031724638,
+    1.4555417957982708,
+    0.8446422836261599,
+    1.2836248952126326
+   ],
+   [
+    1.2663164854080322,
+    0.7077034699678802,
+    1.2550096136629374,
+    0.24369442167279845
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 7.7,
+  "hook_tip_shift_mm": 14.144874286643594,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6403,
+    -0.1375,
+    0.3416
+   ],
+   "fob_z": 0.3024,
+   "tip_err_mm": [
+    0.87,
+    -1.17,
+    -1.67
+   ],
+   "o_used_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "o_true_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6429,
+    -0.1378,
+    0.3419
+   ],
+   "fob_z": 0.3025,
+   "tip_err_mm": [
+    2.33,
+    -5.5,
+    -1.55
+   ],
+   "o_used_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "o_true_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5984,
+    -0.1614,
+    0.0097
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -8.58,
+    1.33,
+    15.87
+   ],
+   "o_used_mm": [
+    0.0,
+    -0.63,
+    11.53
+   ],
+   "o_true_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5612,
+    -0.0773,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -3.85,
+    -6.96,
+    -5.67
+   ],
+   "o_used_mm": [
+    0.0,
+    -0.63,
+    11.53
+   ],
+   "o_true_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6403,
+    -0.1378,
+    0.3416
+   ],
+   "fob_z": 0.3022,
+   "tip_err_mm": [
+    2.08,
+    -5.44,
+    -1.53
+   ],
+   "o_used_mm": [
+    -2.94,
+    0.18,
+    13.16
+   ],
+   "o_true_mm": [
+    -3.02,
+    0.06,
+    13.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6394,
+    -0.1373,
+    0.342
+   ],
+   "fob_z": 0.3026,
+   "tip_err_mm": [
+    -0.2,
+    -3.82,
+    1.49
+   ],
+   "o_used_mm": [
+    -3.04,
+    0.06,
+    13.0
+   ],
+   "o_true_mm": [
+    -3.04,
+    0.06,
+    13.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 4.70861367751028
+  }
+ },
+ {
+  "seed": 300038,
+  "rejected": true
+ },
+ {
+  "seed": 300039,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.88671875,
+  "ring_state": "stand",
+  "elev_true": 1.3921947812834496,
+  "elev_fit": 2.126815435004024,
+  "vis_mean": 0.9614013433456421,
+  "restage": false,
+  "fob_mass_g": 41.057146749433585,
+  "relook_elev": null,
+  "key_xy": [
+   0.2902285104592737,
+   -0.01773808740670972
+  ],
+  "key_dist": 0.33877522231998314,
+  "axis_to_sight_deg": 8.289886973062654,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.5721078842597487,
+  "centre_err_mm": 0.6291152341852593,
+  "axis_err_deg": 0.7807743712986984,
+  "rms_px": 0.7780209063940582,
+  "desk_z_mm": -1.5192474758553733,
+  "coarse_to_fob_com_mm": 7.786470885590989,
+  "px_err": [
+   [
+    0.9344097796024903,
+    0.6474068804436596,
+    0.5405907476375346,
+    0.409401127712041
+   ],
+   [
+    2.546030675903512,
+    1.9207106435772112,
+    0.4727386606293683,
+    0.450515779085538
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.9,
+  "hook_tip_shift_mm": 14.212186836361372,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6515,
+    -0.2412,
+    0.3412
+   ],
+   "fob_z": 0.3019,
+   "tip_err_mm": [
+    -0.45,
+    -2.82,
+    0.77
+   ],
+   "o_used_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "o_true_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5314,
+    -0.507,
+    -0.7163
+   ],
+   "fob_z": -0.716,
+   "tip_err_mm": [
+    -2.98,
+    10.61,
+    -9.44
+   ],
+   "o_used_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "o_true_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6495,
+    -0.242,
+    0.3412
+   ],
+   "fob_z": 0.3026,
+   "tip_err_mm": [
+    0.01,
+    1.44,
+    -0.92
+   ],
+   "o_used_mm": [
+    0.0,
+    -0.29,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5611,
+    -0.3618,
+    -0.7178
+   ],
+   "fob_z": -0.7273,
+   "tip_err_mm": [
+    -3.04,
+    11.22,
+    -9.9
+   ],
+   "o_used_mm": [
+    0.0,
+    -0.29,
+    11.52
+   ],
+   "o_true_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.596,
+    -0.4066,
+    -0.712
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -3.15,
+    10.5,
+    -9.48
+   ],
+   "o_used_mm": [
+    -0.03,
+    0.0,
+    11.22
+   ],
+   "o_true_mm": [
+    -0.12,
+    0.05,
+    11.06
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6502,
+    -0.2407,
+    0.3412
+   ],
+   "fob_z": 0.3018,
+   "tip_err_mm": [
+    -0.72,
+    -1.39,
+    0.72
+   ],
+   "o_used_mm": [
+    -0.11,
+    0.05,
+    11.05
+   ],
+   "o_true_mm": [
+    -0.11,
+    0.05,
+    11.05
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.6036157025865089
+  }
+ },
+ {
+  "seed": 300040,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.890625,
+  "ring_state": "stand",
+  "elev_true": 0.8298219198442794,
+  "elev_fit": 0.046690539663927166,
+  "vis_mean": 0.9691992998123169,
+  "restage": false,
+  "fob_mass_g": 48.107830577562694,
+  "relook_elev": null,
+  "key_xy": [
+   0.2811550039661867,
+   -0.004934704090405191
+  ],
+  "key_dist": 0.3283159468912579,
+  "axis_to_sight_deg": 7.365396501204414,
+  "ring_behind_fob": false,
+  "top_err_mm": 3.6496449748434423,
+  "centre_err_mm": 3.728424593033667,
+  "axis_err_deg": 0.800006943936668,
+  "rms_px": 0.7360553995119771,
+  "desk_z_mm": -1.120690893703881,
+  "coarse_to_fob_com_mm": 6.361948944045833,
+  "px_err": [
+   [
+    0.8567714717501692,
+    1.18004341331282,
+    1.03328456965893,
+    1.8708293583536406
+   ],
+   [
+    0.41322327247463636,
+    0.420835759764253,
+    0.8531241623530426,
+    1.0408846961272054
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 7.18,
+  "hook_tip_shift_mm": 18.24062012162809,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6419,
+    0.0023,
+    0.3271
+   ],
+   "fob_z": 0.2876,
+   "tip_err_mm": [
+    1.17,
+    -1.41,
+    0.88
+   ],
+   "o_used_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "o_true_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6606,
+    -0.1006,
+    0.0403
+   ],
+   "fob_z": 0.0338,
+   "tip_err_mm": [
+    22.19,
+    -84.36,
+    -296.83
+   ],
+   "o_used_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "o_true_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6418,
+    0.0007,
+    0.327
+   ],
+   "fob_z": 0.2876,
+   "tip_err_mm": [
+    -0.65,
+    2.8,
+    -0.97
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.08,
+    11.6
+   ],
+   "o_true_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0489,
+    0.2912,
+    0.369
+   ],
+   "fob_z": 0.3352,
+   "tip_err_mm": [
+    -6.41,
+    -15.52,
+    19.22
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.08,
+    11.6
+   ],
+   "o_true_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6185,
+    -0.0049,
+    0.0116
+   ],
+   "fob_z": 0.0075,
+   "tip_err_mm": [
+    -2.54,
+    -19.3,
+    7.99
+   ],
+   "o_used_mm": [
+    -2.39,
+    0.01,
+    9.94
+   ],
+   "o_true_mm": [
+    -2.68,
+    0.05,
+    9.6
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6418,
+    0.0019,
+    0.3271
+   ],
+   "fob_z": 0.2877,
+   "tip_err_mm": [
+    -4.69,
+    0.11,
+    0.99
+   ],
+   "o_used_mm": [
+    -2.7,
+    0.05,
+    9.58
+   ],
+   "o_true_mm": [
+    -2.7,
+    0.05,
+    9.58
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.9701184753614576
+  }
+ },
+ {
+  "seed": 300041,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8984375,
+  "ring_state": "stand",
+  "elev_true": 0.4219327846527627,
+  "elev_fit": 0.4938945628390804,
+  "vis_mean": 0.9229715466499329,
+  "restage": false,
+  "fob_mass_g": 41.197780601605515,
+  "relook_elev": null,
+  "key_xy": [
+   0.27512305133956555,
+   0.004643270338419223
+  ],
+  "key_dist": 0.36040357381490246,
+  "axis_to_sight_deg": 42.09617184741539,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.5604600010946121,
+  "centre_err_mm": 1.736156580849479,
+  "axis_err_deg": 1.064076075826618,
+  "rms_px": 1.146503518283365,
+  "desk_z_mm": -0.7625428761475199,
+  "coarse_to_fob_com_mm": 7.630640666680139,
+  "px_err": [
+   [
+    1.1820099732144234,
+    2.2907861601438966,
+    2.070643659265516,
+    0.9085852143900418
+   ],
+   [
+    1.381054510271826,
+    1.8765945520993315,
+    2.273730422763694,
+    1.1010127391618632
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.55,
+  "hook_tip_shift_mm": 16.944300809241334,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6512,
+    -0.0498,
+    0.3455
+   ],
+   "fob_z": 0.3062,
+   "tip_err_mm": [
+    -0.06,
+    -0.7,
+    0.29
+   ],
+   "o_used_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "o_true_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6256,
+    -0.032,
+    0.0225
+   ],
+   "fob_z": 0.0179,
+   "tip_err_mm": [
+    -5.11,
+    -8.99,
+    -13.77
+   ],
+   "o_used_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "o_true_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6527,
+    -0.0501,
+    0.3454
+   ],
+   "fob_z": 0.3058,
+   "tip_err_mm": [
+    -2.84,
+    5.77,
+    2.8
+   ],
+   "o_used_mm": [
+    -0.05,
+    0.12,
+    11.55
+   ],
+   "o_true_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.643,
+    -0.0056,
+    0.0141
+   ],
+   "fob_z": 0.0024,
+   "tip_err_mm": [
+    -5.3,
+    -8.41,
+    -13.98
+   ],
+   "o_used_mm": [
+    -0.05,
+    0.12,
+    11.55
+   ],
+   "o_true_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5947,
+    0.0125,
+    0.0189
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -5.24,
+    -8.92,
+    -13.81
+   ],
+   "o_used_mm": [
+    0.26,
+    0.08,
+    11.43
+   ],
+   "o_true_mm": [
+    0.18,
+    0.05,
+    11.29
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6526,
+    -0.0503,
+    0.3451
+   ],
+   "fob_z": 0.3061,
+   "tip_err_mm": [
+    2.38,
+    0.17,
+    -3.87
+   ],
+   "o_used_mm": [
+    0.17,
+    0.05,
+    11.3
+   ],
+   "o_true_mm": [
+    0.17,
+    0.05,
+    11.3
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.124129898962142
+  }
+ },
+ {
+  "seed": 300042,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84765625,
+  "ring_state": "stand",
+  "elev_true": 0.6850157998615178,
+  "elev_fit": 1.2003391469821691,
+  "vis_mean": 0.9642958045005798,
+  "restage": false,
+  "fob_mass_g": 47.38422572856396,
+  "relook_elev": null,
+  "key_xy": [
+   0.30245700283933996,
+   -0.0052470175854069006
+  ],
+  "key_dist": 0.35635766275278713,
+  "axis_to_sight_deg": 9.966103667918198,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.924783992485262,
+  "centre_err_mm": 2.9454470653114986,
+  "axis_err_deg": 0.6861351300124472,
+  "rms_px": 1.0204380610407457,
+  "desk_z_mm": 0.5931318903158597,
+  "coarse_to_fob_com_mm": 7.555937210045386,
+  "px_err": [
+   [
+    1.1288581352469518,
+    1.5244062108294172,
+    1.4969083641303058,
+    1.0844220485528084
+   ],
+   [
+    0.30650527271234906,
+    1.0884643655954487,
+    1.8388130367723363,
+    0.7211598239623369
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 7.57,
+  "hook_tip_shift_mm": 19.863183088907263,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6563,
+    -0.1564,
+    0.3309
+   ],
+   "fob_z": 0.2912,
+   "tip_err_mm": [
+    -0.22,
+    -4.47,
+    1.32
+   ],
+   "o_used_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "o_true_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6556,
+    -0.188,
+    0.0134
+   ],
+   "fob_z": 0.0014,
+   "tip_err_mm": [
+    -14.35,
+    13.28,
+    1.47
+   ],
+   "o_used_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "o_true_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5701,
+    -0.4274,
+    -0.7183
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -7.64,
+    -1.95,
+    16.13
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.37,
+    11.52
+   ],
+   "o_true_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.652,
+    -0.1467,
+    0.0032
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -14.87,
+    10.43,
+    1.59
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.37,
+    11.52
+   ],
+   "o_true_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6203,
+    -0.2111,
+    -0.0
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -14.55,
+    13.32,
+    1.43
+   ],
+   "o_used_mm": [
+    -3.03,
+    0.12,
+    11.37
+   ],
+   "o_true_mm": [
+    -3.09,
+    0.06,
+    11.17
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6569,
+    -0.1576,
+    0.3303
+   ],
+   "fob_z": 0.2906,
+   "tip_err_mm": [
+    -1.05,
+    -5.72,
+    2.39
+   ],
+   "o_used_mm": [
+    -3.17,
+    0.06,
+    11.2
+   ],
+   "o_true_mm": [
+    -3.17,
+    0.06,
+    11.2
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 3.7654880851164036
+  }
+ },
+ {
+  "seed": 300043,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8515625,
+  "ring_state": "stand",
+  "elev_true": 0.058645247318565935,
+  "elev_fit": 0.1505111677355433,
+  "vis_mean": 0.928950309753418,
+  "restage": false,
+  "fob_mass_g": 44.38209190780026,
+  "relook_elev": null,
+  "key_xy": [
+   0.27276506432437053,
+   -0.029764049837293496
+  ],
+  "key_dist": 0.33340040400317017,
+  "axis_to_sight_deg": 33.28250959109105,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.48182484969502126,
+  "centre_err_mm": 0.487357082536176,
+  "axis_err_deg": 0.7316878040038706,
+  "rms_px": 0.9561147494754128,
+  "desk_z_mm": 0.29433597740828865,
+  "coarse_to_fob_com_mm": 8.463366853528553,
+  "px_err": [
+   [
+    0.8531440181665466,
+    1.0313175545567708,
+    1.380854020906397,
+    1.3793702961208765
+   ],
+   [
+    1.2593155444718491,
+    1.9981654465215508,
+    0.698506301370944,
+    1.3705631305621129
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.88,
+  "hook_tip_shift_mm": 21.477898389972175,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "min() iterable argument is empty",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6589,
+    -0.1563,
+    0.0121
+   ],
+   "fob_z": 0.0167,
+   "tip_err_mm": [
+    -9.32,
+    -15.34,
+    32.7
+   ],
+   "o_used_mm": [
+    0.12,
+    0.07,
+    11.96
+   ],
+   "o_true_mm": [
+    0.12,
+    0.07,
+    11.96
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "min() iterable argument is empty",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5936,
+    -0.0914,
+    0.011
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -0.3,
+    -12.54,
+    22.83
+   ],
+   "o_used_mm": [
+    -0.08,
+    0.0,
+    11.53
+   ],
+   "o_true_mm": [
+    0.12,
+    0.07,
+    11.96
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.2567,
+    0.3116,
+    0.007
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -9.19,
+    -14.41,
+    31.86
+   ],
+   "o_used_mm": [
+    0.97,
+    0.12,
+    12.6
+   ],
+   "o_true_mm": [
+    0.12,
+    0.07,
+    11.96
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "min() iterable argument is empty",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.8952003079851656
+  }
+ },
+ {
+  "seed": 300044,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.91015625,
+  "ring_state": "stand",
+  "elev_true": 5.431286622808985,
+  "elev_fit": 4.615524805026322,
+  "vis_mean": 0.9367660284042358,
+  "restage": false,
+  "fob_mass_g": 53.13716902983013,
+  "relook_elev": null,
+  "key_xy": [
+   0.28034572534218255,
+   -0.03722887636837001
+  ],
+  "key_dist": 0.31201346138038255,
+  "axis_to_sight_deg": 3.199969516565338,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.015403752749397,
+  "centre_err_mm": 1.026644555650234,
+  "axis_err_deg": 1.1021555387326298,
+  "rms_px": 1.0295515114419933,
+  "desk_z_mm": 1.5039498118970291,
+  "coarse_to_fob_com_mm": 8.224420520198201,
+  "px_err": [
+   [
+    0.556342950707143,
+    1.8870219910978263,
+    2.2338310812153646,
+    1.0760862274003449
+   ],
+   [
+    2.5864404486632293,
+    0.8646641651246145,
+    0.7320063944526046,
+    1.527157605851577
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 9.57,
+  "hook_tip_shift_mm": 22.769358393447103,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6379,
+    -0.247,
+    0.3445
+   ],
+   "fob_z": 0.3052,
+   "tip_err_mm": [
+    -0.13,
+    -3.04,
+    -0.49
+   ],
+   "o_used_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6522,
+    -0.268,
+    -0.7198
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    7.77,
+    20.66,
+    -12.55
+   ],
+   "o_used_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6377,
+    -0.2473,
+    0.3446
+   ],
+   "fob_z": 0.3059,
+   "tip_err_mm": [
+    -0.13,
+    1.42,
+    0.27
+   ],
+   "o_used_mm": [
+    0.01,
+    0.81,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.0222,
+    0.3023,
+    0.3666
+   ],
+   "fob_z": 0.3343,
+   "tip_err_mm": [
+    9.9,
+    16.79,
+    -12.56
+   ],
+   "o_used_mm": [
+    0.01,
+    0.81,
+    11.6
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.466,
+    -0.2408,
+    -0.7243
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    7.34,
+    20.32,
+    -12.78
+   ],
+   "o_used_mm": [
+    -0.68,
+    0.0,
+    12.17
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.01
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6404,
+    -0.2467,
+    0.3445
+   ],
+   "fob_z": 0.3054,
+   "tip_err_mm": [
+    2.86,
+    -1.54,
+    -2.32
+   ],
+   "o_used_mm": [
+    -0.92,
+    0.07,
+    12.02
+   ],
+   "o_true_mm": [
+    -0.92,
+    0.07,
+    12.02
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.982528815161128
+  }
+ },
+ {
+  "seed": 300045,
+  "rejected": true
+ },
+ {
+  "seed": 300046,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8359375,
+  "ring_state": "stand",
+  "elev_true": 0.6526479091756111,
+  "elev_fit": 0.6804535636887163,
+  "vis_mean": 0.9749233722686768,
+  "restage": false,
+  "fob_mass_g": 47.35501628214999,
+  "relook_elev": null,
+  "key_xy": [
+   0.29194562671012403,
+   0.00841464378374874
+  ],
+  "key_dist": 0.34352759064892036,
+  "axis_to_sight_deg": 9.822978215229943,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.673883532701495,
+  "centre_err_mm": 1.6774488966291254,
+  "axis_err_deg": 0.29177667039728644,
+  "rms_px": 0.6228534050817262,
+  "desk_z_mm": 0.8761749089168968,
+  "coarse_to_fob_com_mm": 8.208861231258846,
+  "px_err": [
+   [
+    0.5547879029721754,
+    0.8351384153276563,
+    0.30190790005972423,
+    1.8168996654866474
+   ],
+   [
+    0.6270644919468232,
+    0.8801987249012856,
+    0.7594287718794889,
+    0.43308096575112914
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 9.14,
+  "hook_tip_shift_mm": 9.205528106808204,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6528,
+    -0.061,
+    0.3385
+   ],
+   "fob_z": 0.2989,
+   "tip_err_mm": [
+    1.12,
+    -0.68,
+    -0.54
+   ],
+   "o_used_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "o_true_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6491,
+    -0.0035,
+    0.0124
+   ],
+   "fob_z": 0.0074,
+   "tip_err_mm": [
+    -8.39,
+    3.05,
+    -5.44
+   ],
+   "o_used_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "o_true_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6534,
+    -0.062,
+    0.3379
+   ],
+   "fob_z": 0.2984,
+   "tip_err_mm": [
+    -2.33,
+    4.19,
+    1.1
+   ],
+   "o_used_mm": [
+    0.03,
+    0.04,
+    11.54
+   ],
+   "o_true_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.622,
+    -0.1405,
+    0.0068
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    -7.28,
+    3.63,
+    -6.87
+   ],
+   "o_used_mm": [
+    0.03,
+    0.04,
+    11.54
+   ],
+   "o_true_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6394,
+    -0.0668,
+    0.0042
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -7.08,
+    3.34,
+    -6.88
+   ],
+   "o_used_mm": [
+    0.9,
+    0.08,
+    10.68
+   ],
+   "o_true_mm": [
+    0.81,
+    0.07,
+    10.5
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6534,
+    -0.0615,
+    0.3382
+   ],
+   "fob_z": 0.2985,
+   "tip_err_mm": [
+    0.18,
+    -2.26,
+    -1.39
+   ],
+   "o_used_mm": [
+    0.8,
+    0.07,
+    10.48
+   ],
+   "o_true_mm": [
+    0.8,
+    0.07,
+    10.48
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.315773223454311
+  }
+ },
+ {
+  "seed": 300047,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.69921875,
+  "ring_state": "stand",
+  "elev_true": 0.6172533916845253,
+  "elev_fit": 0.6104624855479162,
+  "vis_mean": 0.9676721096038818,
+  "restage": false,
+  "fob_mass_g": 54.51935478942735,
+  "relook_elev": null,
+  "key_xy": [
+   0.2989688062448113,
+   -0.007684328770799743
+  ],
+  "key_dist": 0.3492661563985555,
+  "axis_to_sight_deg": 5.770132214289304,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.664003469238184,
+  "centre_err_mm": 1.6654424657414342,
+  "axis_err_deg": 0.7222777018848195,
+  "rms_px": 0.9158065599811163,
+  "desk_z_mm": 0.9457900246658008,
+  "coarse_to_fob_com_mm": 9.134986362936088,
+  "px_err": [
+   [
+    1.0147541909548528,
+    0.883273488654169,
+    1.549940954273229,
+    1.253524679123752
+   ],
+   [
+    0.26026427418438786,
+    1.1951352074556796,
+    2.0549417708325173,
+    0.7684404114417526
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 6.22,
+  "hook_tip_shift_mm": 10.03253267754524,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6388,
+    -0.1446,
+    0.3328
+   ],
+   "fob_z": 0.2935,
+   "tip_err_mm": [
+    1.25,
+    -1.32,
+    -2.01
+   ],
+   "o_used_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.088,
+    0.2218,
+    0.0212
+   ],
+   "fob_z": 0.0223,
+   "tip_err_mm": [
+    2.94,
+    -11.87,
+    -10.24
+   ],
+   "o_used_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6398,
+    -0.1451,
+    0.3328
+   ],
+   "fob_z": 0.2934,
+   "tip_err_mm": [
+    -3.26,
+    -0.27,
+    4.16
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.14,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6419,
+    -0.1442,
+    0.3328
+   ],
+   "fob_z": 0.2936,
+   "tip_err_mm": [
+    -6.16,
+    -0.12,
+    25.64
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.14,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5227,
+    -0.3411,
+    -0.7178
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -21.56,
+    -0.71,
+    -312.45
+   ],
+   "o_used_mm": [
+    -1.53,
+    0.14,
+    12.27
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.85
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 1
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6375,
+    -0.1444,
+    0.3328
+   ],
+   "fob_z": 0.2936,
+   "tip_err_mm": [
+    0.84,
+    -3.43,
+    -0.34
+   ],
+   "o_used_mm": [
+    -1.66,
+    0.05,
+    11.84
+   ],
+   "o_true_mm": [
+    -1.66,
+    0.05,
+    11.84
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.446747303804048
+  }
+ },
+ {
+  "seed": 300048,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.82421875,
+  "ring_state": "stand",
+  "elev_true": 1.0811467937634842,
+  "elev_fit": 0.29838276524584484,
+  "vis_mean": 0.9570527076721191,
+  "restage": false,
+  "fob_mass_g": 35.732480561162184,
+  "relook_elev": null,
+  "key_xy": [
+   0.2698649920262685,
+   0.004767995708414213
+  ],
+  "key_dist": 0.35039551153075726,
+  "axis_to_sight_deg": 32.83791879975727,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.1963737433446535,
+  "centre_err_mm": 1.0851976789196751,
+  "axis_err_deg": 1.058248927989057,
+  "rms_px": 0.738755094606038,
+  "desk_z_mm": -0.7171123289182493,
+  "coarse_to_fob_com_mm": 6.909898813267234,
+  "px_err": [
+   [
+    0.8243281081591742,
+    2.798027573181215,
+    1.8614898222938359,
+    1.1330196367860612
+   ],
+   [
+    1.9357007945268616,
+    0.6182966732304932,
+    1.064233403837643,
+    0.49386774441451425
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 10.0,
+  "reg_deg": 1.0,
+  "squeeze": 7.9,
+  "hook_tip_shift_mm": 9.84659944674206,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6446,
+    -0.1834,
+    0.3402
+   ],
+   "fob_z": 0.3009,
+   "tip_err_mm": [
+    0.82,
+    -2.54,
+    -1.41
+   ],
+   "o_used_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "o_true_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6462,
+    -0.1831,
+    0.3399
+   ],
+   "fob_z": 0.3015,
+   "tip_err_mm": [
+    1.16,
+    -3.61,
+    -3.2
+   ],
+   "o_used_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "o_true_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6446,
+    -0.1837,
+    0.3398
+   ],
+   "fob_z": 0.3005,
+   "tip_err_mm": [
+    1.36,
+    2.01,
+    -1.66
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.16,
+    11.53
+   ],
+   "o_true_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.472,
+    0.2122,
+    0.0041
+   ],
+   "fob_z": 0.016,
+   "tip_err_mm": [
+    -6.99,
+    -6.36,
+    -0.24
+   ],
+   "o_used_mm": [
+    -0.06,
+    -0.16,
+    11.53
+   ],
+   "o_true_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6455,
+    -0.1832,
+    0.3398
+   ],
+   "fob_z": 0.3013,
+   "tip_err_mm": [
+    0.42,
+    -3.57,
+    -2.35
+   ],
+   "o_used_mm": [
+    -0.72,
+    0.11,
+    12.31
+   ],
+   "o_true_mm": [
+    -0.8,
+    0.06,
+    12.15
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6446,
+    -0.1837,
+    0.3401
+   ],
+   "fob_z": 0.3005,
+   "tip_err_mm": [
+    0.73,
+    -5.22,
+    2.51
+   ],
+   "o_used_mm": [
+    -0.71,
+    0.06,
+    12.12
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.06,
+    12.12
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "map prior",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.872806780545059
+  }
+ },
+ {
+  "seed": 300049,
+  "rejected": true
+ },
+ {
+  "seed": 300050,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87890625,
+  "ring_state": "stand",
+  "elev_true": 1.6385113347903346,
+  "elev_fit": 0.2863977187178484,
+  "vis_mean": 0.9487020969390869,
+  "restage": false,
+  "fob_mass_g": 38.817257302586306,
+  "relook_elev": null,
+  "key_xy": [
+   0.2889118909827848,
+   -0.030945089947889998
+  ],
+  "key_dist": 0.3318619098994911,
+  "axis_to_sight_deg": 12.255293858921236,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.476262298743733,
+  "centre_err_mm": 2.300783058474216,
+  "axis_err_deg": 1.359825491443639,
+  "rms_px": 1.2526907167799108,
+  "desk_z_mm": 0.2648569470909903,
+  "coarse_to_fob_com_mm": 8.597248328777937,
+  "px_err": [
+   [
+    1.535676505479724,
+    1.5343866415006837,
+    0.8382454370467388,
+    1.6203320983838163
+   ],
+   [
+    1.6672648089987898,
+    1.443222693995059,
+    1.3706089817776426,
+    0.778242903310141
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.22,
+  "hook_tip_shift_mm": 16.83067308107695,
+  "A": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "plan_failed": "grasp missed: jaw gap -0.01 mm",
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.9005866366752833
+  }
+ },
+ {
+  "seed": 300051,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8828125,
+  "ring_state": "stand",
+  "elev_true": 2.817523461992241,
+  "elev_fit": 3.4400871653906435,
+  "vis_mean": 0.9700044989585876,
+  "restage": false,
+  "fob_mass_g": 37.408430030077014,
+  "relook_elev": null,
+  "key_xy": [
+   0.30091262190799695,
+   -0.019101193019156994
+  ],
+  "key_dist": 0.33977616616237827,
+  "axis_to_sight_deg": 1.9866989777202944,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.4597081992454296,
+  "centre_err_mm": 0.5208782039744246,
+  "axis_err_deg": 1.7824644243900316,
+  "rms_px": 0.6673783882473808,
+  "desk_z_mm": -0.8255121088530027,
+  "coarse_to_fob_com_mm": 7.795986805313059,
+  "px_err": [
+   [
+    1.2572006198679253,
+    0.3348429099490775,
+    3.12694388478786,
+    0.31966936135721646
+   ],
+   [
+    1.261171227600595,
+    0.6269204949875818,
+    1.3569028438347317,
+    2.0386105343437806
+   ]
+  ],
+  "hook": 2,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 8.69,
+  "hook_tip_shift_mm": 14.712014599837408,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6473,
+    -0.0741,
+    0.331
+   ],
+   "fob_z": 0.2916,
+   "tip_err_mm": [
+    0.05,
+    -0.67,
+    0.2
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5368,
+    -0.0355,
+    0.0133
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -4.45,
+    23.5,
+    5.44
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.648,
+    -0.0747,
+    0.3308
+   ],
+   "fob_z": 0.2909,
+   "tip_err_mm": [
+    0.66,
+    2.6,
+    -1.08
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.62,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6099,
+    -0.003,
+    0.0111
+   ],
+   "fob_z": 0.0191,
+   "tip_err_mm": [
+    0.28,
+    14.56,
+    1.26
+   ],
+   "o_used_mm": [
+    -0.01,
+    -0.62,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6483,
+    -0.0725,
+    0.02
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -4.53,
+    23.36,
+    5.51
+   ],
+   "o_used_mm": [
+    -0.37,
+    0.12,
+    12.18
+   ],
+   "o_true_mm": [
+    -0.37,
+    0.07,
+    12.0
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": false,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6489,
+    -0.0741,
+    0.3308
+   ],
+   "fob_z": 0.291,
+   "tip_err_mm": [
+    -8.85,
+    -1.58,
+    14.63
+   ],
+   "o_used_mm": [
+    -0.44,
+    0.07,
+    12.03
+   ],
+   "o_true_mm": [
+    -0.44,
+    0.07,
+    12.03
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 0.8076717903758115
+  }
+ },
+ {
+  "seed": 300052,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.84375,
+  "ring_state": "stand",
+  "elev_true": 0.051343282375648024,
+  "elev_fit": 1.3864083041157982,
+  "vis_mean": 0.9372860193252563,
+  "restage": false,
+  "fob_mass_g": 49.65409886699843,
+  "relook_elev": null,
+  "key_xy": [
+   0.27881593146677325,
+   -0.03268721925881444
+  ],
+  "key_dist": 0.33115728230107183,
+  "axis_to_sight_deg": 24.412340592213788,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.130037423562649,
+  "centre_err_mm": 2.330646928826313,
+  "axis_err_deg": 1.6672828069405954,
+  "rms_px": 0.9080393130568515,
+  "desk_z_mm": -0.7949006901051096,
+  "coarse_to_fob_com_mm": 6.265871076448642,
+  "px_err": [
+   [
+    1.191629999566061,
+    2.0698249916763443,
+    1.2550856529660503,
+    2.069522238725249
+   ],
+   [
+    1.413973219986462,
+    2.534457400300016,
+    1.3498905050630825,
+    1.4710579682208245
+   ]
+  ],
+  "hook": 4,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 9.95,
+  "hook_tip_shift_mm": 15.075230761833334,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6559,
+    -0.1386,
+    0.3396
+   ],
+   "fob_z": 0.2999,
+   "tip_err_mm": [
+    0.77,
+    -2.26,
+    -1.23
+   ],
+   "o_used_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6342,
+    -0.1083,
+    0.0123
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -12.74,
+    -4.75,
+    -6.6
+   ],
+   "o_used_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6416,
+    -0.0908,
+    0.0089
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -7.38,
+    6.79,
+    9.08
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.41,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.652,
+    -0.1867,
+    0.0029
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -11.57,
+    -4.98,
+    -5.35
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.41,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6513,
+    -0.1175,
+    0.0089
+   ],
+   "fob_z": 0.014,
+   "tip_err_mm": [
+    -12.99,
+    -4.61,
+    -6.62
+   ],
+   "o_used_mm": [
+    -0.56,
+    0.18,
+    13.4
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6561,
+    -0.1387,
+    0.3395
+   ],
+   "fob_z": 0.2999,
+   "tip_err_mm": [
+    -8.81,
+    -4.33,
+    10.48
+   ],
+   "o_used_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "o_true_mm": [
+    -0.71,
+    0.08,
+    13.18
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.192041636784175
+  }
+ },
+ {
+  "seed": 300053,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.875,
+  "ring_state": "stand",
+  "elev_true": 0.15971929448034883,
+  "elev_fit": 0.013602009396861778,
+  "vis_mean": 0.9298344254493713,
+  "restage": false,
+  "fob_mass_g": 42.478532888114444,
+  "relook_elev": null,
+  "key_xy": [
+   0.28039505873268017,
+   -0.03165623379204971
+  ],
+  "key_dist": 0.33668607377463916,
+  "axis_to_sight_deg": 29.826801492858753,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.056060325492083,
+  "centre_err_mm": 2.074852593124221,
+  "axis_err_deg": 1.0280113465062628,
+  "rms_px": 0.9714363521787904,
+  "desk_z_mm": 1.1877623367885248,
+  "coarse_to_fob_com_mm": 7.70777926607767,
+  "px_err": [
+   [
+    1.1963005177902244,
+    1.7266605952889633,
+    1.4816565839635214,
+    1.545213044928197
+   ],
+   [
+    1.466699506181183,
+    1.2894462678747542,
+    1.7963766771610508,
+    0.5793070337970988
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 15.0,
+  "reg_deg": 2.0,
+  "squeeze": 6.27,
+  "hook_tip_shift_mm": 15.792074303210297,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6566,
+    -0.1807,
+    0.332
+   ],
+   "fob_z": 0.2925,
+   "tip_err_mm": [
+    1.27,
+    -0.81,
+    -2.26
+   ],
+   "o_used_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.647,
+    -0.1612,
+    0.0124
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -14.31,
+    -5.96,
+    0.55
+   ],
+   "o_used_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4057,
+    -0.3841,
+    -0.7094
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -5.28,
+    2.02,
+    14.16
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.13,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6139,
+    -0.3211,
+    -0.716
+   ],
+   "fob_z": -0.7286,
+   "tip_err_mm": [
+    -12.64,
+    -5.5,
+    0.93
+   ],
+   "o_used_mm": [
+    -0.02,
+    -0.13,
+    11.55
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6273,
+    -0.1359,
+    0.0122
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    -14.68,
+    -5.88,
+    0.89
+   ],
+   "o_used_mm": [
+    -0.12,
+    0.5,
+    13.35
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6566,
+    -0.1806,
+    0.332
+   ],
+   "fob_z": 0.2925,
+   "tip_err_mm": [
+    -8.48,
+    -5.6,
+    8.11
+   ],
+   "o_used_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "o_true_mm": [
+    -0.25,
+    0.06,
+    13.21
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.5365082832108996
+  }
+ },
+ {
+  "seed": 300054,
+  "rejected": true
+ },
+ {
+  "seed": 300055,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.81640625,
+  "ring_state": "stand",
+  "elev_true": 0.5575944619613087,
+  "elev_fit": 1.3101431299323674,
+  "vis_mean": 0.9695334434509277,
+  "restage": false,
+  "fob_mass_g": 41.96610147735309,
+  "relook_elev": null,
+  "key_xy": [
+   0.2665172206548256,
+   -0.017735650895867337
+  ],
+  "key_dist": 0.3165682468018704,
+  "axis_to_sight_deg": 5.895355212011688,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.534590657557312,
+  "centre_err_mm": 2.629298143273893,
+  "axis_err_deg": 1.4650950192215468,
+  "rms_px": 0.9572775888488488,
+  "desk_z_mm": 2.9951581010618638,
+  "coarse_to_fob_com_mm": 11.067309659525762,
+  "px_err": [
+   [
+    0.5813827685420444,
+    0.3328422158138788,
+    1.7655390635952333,
+    0.4561190445903168
+   ],
+   [
+    3.2070277506105547,
+    1.8642132847589834,
+    2.0057816433710127,
+    2.9285222870611616
+   ]
+  ],
+  "hook": 1,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.64,
+  "hook_tip_shift_mm": 22.163251683581308,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.636,
+    -0.021,
+    0.3494
+   ],
+   "fob_z": 0.3102,
+   "tip_err_mm": [
+    0.84,
+    -0.44,
+    -1.66
+   ],
+   "o_used_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "o_true_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6244,
+    -0.1078,
+    0.0041
+   ],
+   "fob_z": 0.0153,
+   "tip_err_mm": [
+    10.09,
+    5.95,
+    -19.62
+   ],
+   "o_used_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "o_true_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6368,
+    -0.021,
+    0.3498
+   ],
+   "fob_z": 0.31,
+   "tip_err_mm": [
+    -2.27,
+    0.84,
+    1.7
+   ],
+   "o_used_mm": [
+    -0.01,
+    0.43,
+    11.54
+   ],
+   "o_true_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6427,
+    -0.0212,
+    0.3495
+   ],
+   "fob_z": 0.3101,
+   "tip_err_mm": [
+    3.26,
+    4.83,
+    -2.91
+   ],
+   "o_used_mm": [
+    -0.01,
+    0.43,
+    11.54
+   ],
+   "o_true_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5405,
+    -0.1021,
+    0.0082
+   ],
+   "fob_z": -0.0,
+   "tip_err_mm": [
+    9.68,
+    5.72,
+    -19.64
+   ],
+   "o_used_mm": [
+    1.06,
+    -0.52,
+    13.79
+   ],
+   "o_true_mm": [
+    0.74,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6372,
+    -0.0209,
+    0.3495
+   ],
+   "fob_z": 0.3102,
+   "tip_err_mm": [
+    0.72,
+    -0.59,
+    -0.02
+   ],
+   "o_used_mm": [
+    0.75,
+    0.06,
+    13.59
+   ],
+   "o_true_mm": [
+    0.75,
+    0.06,
+    13.59
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 2.110113258933167
+  }
+ },
+ {
+  "seed": 300056,
+  "rejected": true
+ },
+ {
+  "seed": 300057,
+  "rejected": true
+ },
+ {
+  "seed": 300058,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.90234375,
+  "ring_state": "stand",
+  "elev_true": 0.3915975119613792,
+  "elev_fit": 0.8894669302889296,
+  "vis_mean": 0.965552031993866,
+  "restage": false,
+  "fob_mass_g": 53.24472532170283,
+  "relook_elev": null,
+  "key_xy": [
+   0.2649510933544643,
+   -0.011951706107166487
+  ],
+  "key_dist": 0.3189523990308852,
+  "axis_to_sight_deg": 5.462668429156825,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.6884300739523275,
+  "centre_err_mm": 1.7330302955190326,
+  "axis_err_deg": 1.849134929674838,
+  "rms_px": 0.9433323619353783,
+  "desk_z_mm": 1.1853261096238359,
+  "coarse_to_fob_com_mm": 8.656548280613679,
+  "px_err": [
+   [
+    1.0118745779873741,
+    1.7417688824176412,
+    1.948931114751442,
+    1.8562537552481015
+   ],
+   [
+    1.6796047350265886,
+    1.2247871036005311,
+    2.417171320326086,
+    0.8220107662283573
+   ]
+  ],
+  "hook": 5,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 6.92,
+  "hook_tip_shift_mm": 18.217204362088886,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6541,
+    -0.1933,
+    0.3186
+   ],
+   "fob_z": 0.2789,
+   "tip_err_mm": [
+    0.52,
+    -2.02,
+    -1.37
+   ],
+   "o_used_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5953,
+    -0.1191,
+    0.0121
+   ],
+   "fob_z": 0.0034,
+   "tip_err_mm": [
+    -11.03,
+    6.81,
+    17.55
+   ],
+   "o_used_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6505,
+    -0.1952,
+    0.3201
+   ],
+   "fob_z": 0.2843,
+   "tip_err_mm": [
+    0.3,
+    2.27,
+    -0.38
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.11,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.4516,
+    -0.6078,
+    -0.7166
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -9.42,
+    7.39,
+    13.98
+   ],
+   "o_used_mm": [
+    0.01,
+    -0.11,
+    11.53
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5731,
+    -0.2847,
+    -0.7179
+   ],
+   "fob_z": -0.7139,
+   "tip_err_mm": [
+    -11.13,
+    6.53,
+    17.31
+   ],
+   "o_used_mm": [
+    -1.18,
+    -0.01,
+    11.8
+   ],
+   "o_true_mm": [
+    -1.4,
+    0.05,
+    11.63
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6549,
+    -0.1936,
+    0.3183
+   ],
+   "fob_z": 0.2783,
+   "tip_err_mm": [
+    0.43,
+    -0.39,
+    -2.03
+   ],
+   "o_used_mm": [
+    -1.36,
+    0.05,
+    11.65
+   ],
+   "o_true_mm": [
+    -1.36,
+    0.05,
+    11.65
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.3862181091323404
+  }
+ },
+ {
+  "seed": 300059,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.875,
+  "ring_state": "stand",
+  "elev_true": 2.0557117363743616,
+  "elev_fit": 1.035631675484859,
+  "vis_mean": 0.9638707041740417,
+  "restage": false,
+  "fob_mass_g": 43.028944553316514,
+  "relook_elev": null,
+  "key_xy": [
+   0.2812638833957569,
+   0.0033973765019502723
+  ],
+  "key_dist": 0.35071440362431777,
+  "axis_to_sight_deg": 20.630538131984228,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.0542700781359318,
+  "centre_err_mm": 2.0902254632566435,
+  "axis_err_deg": 1.0838513784624264,
+  "rms_px": 0.7018954148475377,
+  "desk_z_mm": 1.9496608385870366,
+  "coarse_to_fob_com_mm": 8.899780586349,
+  "px_err": [
+   [
+    1.2626632326014737,
+    2.5065665326201323,
+    1.3062930410663054,
+    0.19722576486214172
+   ],
+   [
+    1.5280992581821045,
+    1.0291000965260204,
+    1.2688328057097318,
+    1.8704635234488167
+   ]
+  ],
+  "hook": 6,
+  "reg_mm": 20.0,
+  "reg_deg": 3.0,
+  "squeeze": 8.61,
+  "hook_tip_shift_mm": 20.67561842925959,
+  "A": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.657,
+    -0.2335,
+    0.3207
+   ],
+   "fob_z": 0.2814,
+   "tip_err_mm": [
+    -0.21,
+    -3.89,
+    0.03
+   ],
+   "o_used_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "o_true_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "B": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.5628,
+    -0.5055,
+    -0.7265
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -14.93,
+    4.05,
+    13.08
+   ],
+   "o_used_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "o_true_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "C": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6122,
+    -0.2962,
+    -0.7183
+   ],
+   "fob_z": -0.7147,
+   "tip_err_mm": [
+    -8.85,
+    -1.1,
+    16.16
+   ],
+   "o_used_mm": [
+    -0.05,
+    -0.22,
+    11.55
+   ],
+   "o_true_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "D": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6071,
+    -0.384,
+    -0.7187
+   ],
+   "fob_z": -0.716,
+   "tip_err_mm": [
+    -15.51,
+    2.09,
+    13.06
+   ],
+   "o_used_mm": [
+    -0.05,
+    -0.22,
+    11.55
+   ],
+   "o_true_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "E": {
+   "carried": false,
+   "placed": false,
+   "after": false,
+   "ring": [
+    0.6579,
+    -0.4086,
+    -0.7081
+   ],
+   "fob_z": -0.73,
+   "tip_err_mm": [
+    -15.07,
+    4.09,
+    13.02
+   ],
+   "o_used_mm": [
+    -2.1,
+    0.09,
+    11.22
+   ],
+   "o_true_mm": [
+    -2.14,
+    0.07,
+    11.07
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0
+  },
+  "F": {
+   "carried": true,
+   "placed": true,
+   "after": true,
+   "ring": [
+    0.6571,
+    -0.2339,
+    0.3206
+   ],
+   "fob_z": 0.2813,
+   "tip_err_mm": [
+    -1.26,
+    -4.54,
+    0.96
+   ],
+   "o_used_mm": [
+    -2.22,
+    0.07,
+    11.1
+   ],
+   "o_true_mm": [
+    -2.22,
+    0.07,
+    11.1
+   ],
+   "robot_hit": [],
+   "robot_shelf_contact_steps": 0,
+   "look_unreachable": false,
+   "ambiguous": false,
+   "reason": "both row ends",
+   "n_detected": 6,
+   "target_seen": true,
+   "index_right": true,
+   "reg_tip_err_mm": 1.9353321665521692
+  }
+ }
+]

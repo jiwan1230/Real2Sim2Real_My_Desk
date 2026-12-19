@@ -54,6 +54,40 @@ def ring_frame(m, d):
     return c, np.linalg.svd(P - c)[2][2]
 
 
+def loop_points(m, d):
+    """The ring's wire centreline (world) as its capsules' start points in order, and the wire radius. Any closed
+    loop of chained capsules (loop_objects.py), not only the round ring."""
+    _, gs = ring_geoms(m)
+    return np.array([d.geom_xpos[g] - d.geom_xmat[g].reshape(3, 3)[:, 2] * m.geom_size[g][1] for g in gs]), m.geom_size[gs[0]][0]
+
+
+def _seg_dist(P, p):
+    """Distance of p to the closed polyline P (any dimension)."""
+    Q = np.roll(P, -1, 0)
+    t = np.clip(((p - P) * (Q - P)).sum(1) / np.maximum(((Q - P) ** 2).sum(1), 1e-12), 0, 1)
+    return np.linalg.norm(P + t[:, None] * (Q - P) - p, axis=1).min()
+
+
+def wire_dist(m, d, p):
+    """Distance of p to the ring's wire centreline."""
+    return _seg_dist(loop_points(m, d)[0], p)
+
+
+def inside_loop(m, d, x):
+    """x, taken along the ring's axis onto its plane, is in the ring's opening: inside the wire's centreline and
+    more than a wire radius from it."""
+    P, r = loop_points(m, d)
+    c, n = ring_frame(m, d)
+    u = np.cross(n, [1.0, 0, 0] if abs(n[0]) < 0.9 else [0, 1.0, 0])
+    u /= np.linalg.norm(u)
+    B = np.c_[u, np.cross(n, u)]
+    Q, y = (P - c) @ B, (x - c) @ B
+    a, b = Q, np.roll(Q, -1, 0)
+    cross = (a[:, 1] > y[1]) != (b[:, 1] > y[1])
+    xs = a[cross, 0] + (y[1] - a[cross, 1]) * (b[cross, 0] - a[cross, 0]) / (b[cross, 1] - a[cross, 1])
+    return bool((xs > y[0]).sum() % 2 == 1 and _seg_dist(Q, y) > r)
+
+
 def hung(m, d, y, straight):
     """The hook still passes through the ring: its centreline at the ring's x lies inside the ring."""
     c, n = ring_frame(m, d)
@@ -61,7 +95,7 @@ def hung(m, d, y, straight):
     if abs(n[0]) < 0.5 or not (lo < c[0] < HOOK_X):
         return False
     zc = HOOK_TOP - BAR_H / 2 + max(0.0, BEND_X - c[0]) * np.tan(BEND)  # hook centreline height at the ring
-    return np.hypot(c[1] - y, c[2] - zc) < RING_R - RING_WIRE
+    return inside_loop(m, d, np.array([c[0], y, zc]))
 
 
 def hold_pose(m, d):

@@ -30,15 +30,23 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
-from hang_test import RING_R, hung, ring_frame
+from hang_test import RING_R, hung, inside_loop, ring_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 TCP = 0.130                                   # pinch point on link6's axis, 5 mm in from the finger ends
 BETA, GAMMA, DELTA = np.radians(30), np.radians(30), 0.005
 SQUEEZE, GRIP_KP = 10.0, 300.0                # the menagerie finger's forcerange
+FINGER_STOP = True                             # hard finger limits (make_spec)
 OPEN = 0.010                                  # finger travel each side when open (2 cm gap)
 ARM_GAIN = 8.0                                # 0.3 mm TCP error 0.2 s after a move stops, 3 mm lag while moving
 ASIDE, LIFT, CLEAR = -0.12, 0.08, 0.01        # carry: slide-aside y, midpoint lift, arm clearance (m)
+KEY_CLEAR = 0.13                              # straight up after the grasp: the 45 g fob hangs ~9 cm under the pinch,
+                                              # so at 6 cm it still dragged on the desk when the carry began, turning
+                                              # the ring in the pads or pulling it out (hang_diag.py, 2026-12-19);
+                                              # pointing down that high near the base is past joint 5, so the approach
+                                              # tilts outward (away from the base) on the way up, as little as reach
+                                              # allows (RISE_TILT, deg)
+RISE_TILT = (0, 20, 40)
 
 
 def make_spec(xml):
@@ -51,6 +59,13 @@ def make_spec(xml):
     # the fingers share one rack (joint8 = -joint7); at the default solref 0.02 the lower finger gave way
     # by 2 mm under the swinging fob and the ring fell out on the way to the hook
     next(e for e in spec.equalities if e.name1 == "piper/joint8").solref = [0.002, 1]
+    # finger travel stops: at the default soft limit a 10 N squeeze that lost its object (a fob end slipping out)
+    # drove both fingers ~5 mm past closed, where they crossed and stayed locked (jaw gap -9.7 mm, 2026-12-19)
+    if FINGER_STOP:
+        for j in spec.joints:
+            if j.name in ("piper/joint7", "piper/joint8"):
+                j.solref_limit = [0.002, 1]
+                j.solimp_limit = [0.99, 0.999, 0.0005, 0.5, 2]
     for a in spec.actuators:
         if a.name.startswith("piper/joint"):
             a.gainprm[0] *= ARM_GAIN
@@ -202,7 +217,7 @@ def threaded(m, d, hook):
         s0, s1 = (p0 - c) @ n, (p1 - c) @ n
         if s0 * s1 <= 0 and s0 != s1:
             x = p0 + (p1 - p0) * s0 / (s0 - s1)
-            if np.linalg.norm(x - c) < RING_R - 0.0009:
+            if inside_loop(m, d, x):
                 return True
     return False
 
@@ -231,93 +246,10 @@ def run(xml, hook, video=None, log=print):
     free = [b for b in range(m.nbody) if m.body_jntnum[b] and m.jnt_type[m.body_jntadr[b]] == mujoco.mjtJoint.mjJNT_FREE]
     pos0 = {b: d.xpos[b].copy() for b in free}
     arm.touched.clear()
-
-    # hook geometry; the gripper ends tilted up by BETA with its closing axis on the ring's axis
-    E = d.geom_xpos[m.geom(f"hook_shelf/hook{hook}_end").id]
-    g = m.geom(f"hook_shelf/hook{hook}_base").id
-    B = d.geom_xpos[g] - [m.geom_size[g][0], 0, 0]
-    a = np.array([np.cos(BETA), 0, np.sin(BETA)])
-    w = np.array([np.cos(GAMMA), 0, -np.sin(GAMMA)])             # the ring's way in, more level than the tip
-    start = lambda o, Rh: E - DELTA * a - 0.03 * w - 0.04 * a - Rh @ o   # TCP below and behind, clear of the shelf
-
-    # grasp: straight down onto the ring's top wire, pads parallel to the ring
-    c, n = ring_frame(m, d)
-    up = np.array([0, 0, 1.0]) - n[2] * n
-    top = c + RING_R * up / np.linalg.norm(up)
-    above = top + [0, 0, 0.06]                                   # higher up, pointing down is past joint 5
-    # Plan the carry to the hook before the grasp, over two choices:
-    # - which way the fingers close. The fob hangs off the ring's plane (its slot is 22 deg off the ring) and
-    #   the ring's hinge in the slot turns only in that plane, so once the closing axis tilts, the fob's weight
-    #   twists the ring about the pinch. With the fob above the ring's plane that pried the ring out of the
-    #   pads even at 10 N; below it the fob leans on the lower finger and the ring stays put. At the hook the
-    #   fob is below; the closing direction at the grasp decides which way the wrist turns to get there.
-    # - whether to slide the key toward the robot first: going straight over, the gripper swept through the
-    #   tumbler 8 cm past the key for the hooks on the robot's side.
-    # Take a path that keeps the arm CLEAR of everything, then the one that lets the fob rise least.
-    f_n = (d.xipos[m.body("car_key").id] - c) @ n               # fob's side of the ring's plane
-    hang_frame = lambda fob_c: frame(a, -np.sign(fob_c) * np.array([-np.sin(BETA), 0, np.cos(BETA)]))
-    lerp = lambda q0, q1: [(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, 21)]
-    plans = []
-    for sgn in (1, -1):
-        Rg, Rh = frame(np.array([0, 0, -1.0]), sgn * n), hang_frame(sgn * f_n)
-        q_up = arm.reach(above, Rg, q)
-        for aside in (False, True):
-            try:
-                slide = arm.line(above, Rg, above + [0, ASIDE - above[1], 0], Rg, q_up) if aside else np.array([q_up])
-                q_h = arm.reach(start(np.array([0, 0, RING_R]), Rh), Rh, slide[-1])
-                pm, Rm = arm.pose(0.5 * (slide[-1] + q_h))
-                q_m = arm.reach(pm + [0, 0, LIFT], Rm, 0.5 * (slide[-1] + q_h))
-            except AssertionError:
-                continue
-            path = np.r_[slide, lerp(slide[-1], q_m), lerp(q_m, q_h)]
-            fob_up = max(np.sign(sgn * f_n) * arm.pose(qq)[1][2, 1] for qq in path)
-            plans.append((len(arm.near(path)), fob_up, sgn, aside, Rg, slide, q_m))
-    near, fob_up, sgn, aside, Rg, slide, q_m = min(plans, key=lambda p: p[:2])
-    log(f"carry plan: fingers close along {sgn:+d} x ring axis, {'slide toward the robot first, ' if aside else ''}"
-        f"fob rises at most {fob_up:.2f} g along the closing axis" + (f"; WARNING: arm within {CLEAR} m of {near} objects" if near else ""))
-    q_up = slide[0]
-    q = arm.move(np.array([q, q_up]), 2.5, OPEN)
-    q = arm.move(arm.line(above, Rg, top, Rg, q), 1.2, OPEN)
-    arm.hold(q, 0.6, OPEN, -SQUEEZE / GRIP_KP)
-    arm.hold(q, 0.4, -SQUEEZE / GRIP_KP)
-    grip = -SQUEEZE / GRIP_KP
-    q = arm.move(arm.line(top, Rg, above, Rg, q), 1.5, grip)
-    arm.hold(q, 0.8, grip)
-    o, k, fob = in_hand(m, d, arm)
-    log(f"grasped: ring centre in the TCP frame {(o * 1000).round(1)} mm, axis {k.round(3)}, fob {(fob * 1000).round(1)} mm")
-
-    # hang: ring centre path in world
-    Rh = hang_frame(fob[1])
-    tcp_of = lambda pc: pc - Rh @ o
-    ring_way = [start(np.zeros(3), Rh),                           # below and behind, clear of the shelf
-                E - DELTA * a - 0.03 * w,                         # 3 cm out along the way in
-                E - DELTA * a,                                    # the tip's end in the ring, near its far wire
-                B - DELTA * a + [0.002, 0, 0]]                    # down the tip, just past the bend
-    log("ring way (m): " + "  ".join(str(p.round(4)) for p in ring_way))
-    if aside:
-        q = arm.move(slide, 1.5, grip)
-    q = arm.move(np.array([q, q_m, arm.reach(tcp_of(ring_way[0]), Rh, q_m)]), 6.0, grip)
-    for p_from, p_to, secs in zip(ring_way, ring_way[1:], (1.5, 1.5, 1.5)):
-        q = arm.move(arm.line(tcp_of(p_from), Rh, tcp_of(p_to), Rh, q), secs, grip)
-        cc, _ = ring_frame(m, d)
-        log(f"  ring centre {cc.round(4)} (aimed at {p_to.round(4)}, off {np.linalg.norm(cc - p_to) * 1000:.1f} mm)")
-    log(f"  in hand now {(in_hand(m, d, arm)[0] * 1000).round(1)} mm")
-    arm.hold(q, 0.5, grip)
-    carried = threaded(m, d, hook)
-    arm.hold(q, 0.5, grip, OPEN)                                 # let go
-    arm.hold(q, 0.5, OPEN)
-    p, _ = arm.tcp()
-    back = p - 0.035 * a                                         # straight out of the ring, then away
-    q = arm.move(arm.line(p, Rh, back, Rh, q), 1.2, OPEN)
-    arm.hold(q, 1.0, OPEN)
-    placed = hung(m, d, y, False)                                # the open pads no longer box the ring in
-    q = arm.move(np.array([q, m.key("home").qpos[:6]]), 3.0, OPEN)
-    arm.hold(q, 2.0, OPEN)
+    res = hang_key(m, d, arm, hook, q, log)
     moved = [m.body(b).name for b in free if m.body(b).name != "car_key" and
              np.linalg.norm(d.xpos[b] - pos0[b]) > 0.003]
-    res = {"carried": bool(carried), "placed": bool(placed), "after": bool(hung(m, d, y, False)),
-           "ring": ring_frame(m, d)[0].round(4).tolist(), "fob_z": round(float(d.xpos[m.body("car_key").id][2]), 4),
-           "touched": sorted(arm.touched - {"car_key", "desk_top", "hook_shelf", "right_partition"}), "moved": moved}
+    res.update({"touched": sorted(arm.touched - {"car_key", "desk_top", "hook_shelf", "right_partition"}), "moved": moved})
     if video:
         import cv2
         wr = cv2.VideoWriter(str(video), cv2.VideoWriter_fourcc(*"mp4v"), 30, arm.frames[0].shape[1::-1])
@@ -327,6 +259,146 @@ def run(xml, hook, video=None, log=print):
         arm.renderer.close()
         res["video"] = f"{video} ({len(arm.frames)} frames)"
     return res
+
+
+def spin(k, ang):
+    """Rotation by ang about the unit axis k (Rodrigues)."""
+    K = np.array([[0, -k[2], k[1]], [k[2], 0, -k[0]], [-k[1], k[0], 0]])
+    return np.eye(3) + np.sin(ang) * K + (1 - np.cos(ang)) * K @ K
+
+
+def hang_key(m, d, arm, hook, q, log=print, ring=None, fob=None, o=None, min_top_z=-np.inf, hooks=None,
+             squeeze=SQUEEZE, refresh=False, hung_test=None):
+    """Pick the key up by its ring and hang it on `hook`, from joint config q. What the robot knows defaults to the
+    simulator's truth; key_hang_eval.py passes estimates instead:
+    ring = (centre, axis); fob = the fob's centre (which side of the ring's plane it hangs);
+    o = the ring centre in the TCP frame after the grasp, or "closure": the ring estimate carried into the TCP
+    frame where the fingers close (with o given, the hang orientation is the one planned before the grasp);
+    hooks = the hook's (tip end, base end) from the robot's map; refresh: re-measure the ring in the hand (truth)
+    just before entering the hook. min_top_z: lowest pinch point (desk guard). hung_test(m, d): the hang check
+    (default hang_test.hung for an unmoved shelf). Raises AssertionError when no grasp or carry is in reach."""
+    y = -0.016 - 0.043 * (hook - 1)
+    hung_test = hung_test or (lambda m, d: hung(m, d, y, False))
+    # hook geometry; the gripper ends tilted up by BETA with its closing axis on the ring's axis
+    E_true = d.geom_xpos[m.geom(f"hook_shelf/hook{hook}_end").id].copy()
+    g = m.geom(f"hook_shelf/hook{hook}_base").id
+    E, B = hooks if hooks is not None else (E_true, d.geom_xpos[g] - [m.geom_size[g][0], 0, 0])
+    a = np.array([np.cos(BETA), 0, np.sin(BETA)])
+    w = np.array([np.cos(GAMMA), 0, -np.sin(GAMMA)])             # the ring's way in, more level than the tip
+    start = lambda o, Rh: E - DELTA * a - 0.03 * w - 0.04 * a - Rh @ o   # TCP below and behind, clear of the shelf
+
+    # grasp: straight down onto the ring's top wire, pads parallel to the ring
+    c, n = ring_frame(m, d) if ring is None else ring
+    up = np.array([0, 0, 1.0]) - n[2] * n
+    top = c + RING_R * up / np.linalg.norm(up)
+    top[2] = max(top[2], min_top_z)
+    above = top + [0, 0, 0.06]                                   # higher up, pointing down is past joint 5
+    lifted = top + [0, 0, KEY_CLEAR]                             # the whole key off the desk before the carry
+    out = top - d.xpos[m.body("piper/base_link").id]
+    side = np.cross([0, 0, 1.0], [out[0], out[1], 0]) / np.hypot(out[0], out[1])   # tilting about it turns the
+                                                                 # approach outward for a negative angle
+    # Plan the carry to the hook before the grasp, over two choices:
+    # - which way the fingers close. The fob hangs off the ring's plane (its slot is 22 deg off the ring) and
+    #   the ring's hinge in the slot turns only in that plane, so once the closing axis tilts, the fob's weight
+    #   twists the ring about the pinch. With the fob above the ring's plane that pried the ring out of the
+    #   pads even at 10 N; below it the fob leans on the lower finger and the ring stays put. At the hook the
+    #   fob is below; the closing direction at the grasp decides which way the wrist turns to get there.
+    # - whether to slide the key toward the robot first: going straight over, the gripper swept through the
+    #   tumbler 8 cm past the key for the hooks on the robot's side.
+    # Take a path that keeps the arm CLEAR of everything, then the one that lets the fob rise least. The path
+    # includes the way down to the grasp: checking only the carry, the wrist swept the tumbler next to the key on
+    # the way to the top wire for one closing sign and the pads closed on nothing (9 of 12 hang_big2 failures).
+    f_n = ((d.xipos[m.body("car_key").id] if fob is None else fob) - c) @ n   # fob's side of the ring's plane
+    hang_frame = lambda fob_c: frame(a, -np.sign(fob_c) * np.array([-np.sin(BETA), 0, np.cos(BETA)]))
+    lerp = lambda q0, q1: [(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, 21)]
+    plans = []
+    for sgn in (1, -1):
+        Rg, Rh = frame(np.array([0, 0, -1.0]), sgn * n), hang_frame(sgn * f_n)
+        q_up = arm.reach(above, Rg, q)
+        try:
+            down = arm.line(above, Rg, top, Rg, q_up)
+        except AssertionError:
+            continue
+        q_top = down[-1]
+        for tilt in RISE_TILT:
+            R1 = spin(side, -np.radians(tilt)) @ Rg
+            try:
+                q_hi = arm.line(top, Rg, lifted, R1, q_top)[-1]
+                break
+            except AssertionError:
+                pass
+        else:
+            continue
+        for aside in (False, True):
+            try:
+                slide = arm.line(lifted, R1, lifted + [0, ASIDE - lifted[1], 0], R1, q_hi) if aside else np.array([q_hi])
+                q_h = arm.reach(start(np.array([0, 0, RING_R]), Rh), Rh, slide[-1])
+                pm, Rm = arm.pose(0.5 * (slide[-1] + q_h))
+                q_m = arm.reach(pm + [0, 0, LIFT], Rm, 0.5 * (slide[-1] + q_h))
+            except AssertionError:
+                continue
+            path = np.r_[slide, lerp(slide[-1], q_m), lerp(q_m, q_h)]
+            fob_up = max(np.sign(sgn * f_n) * arm.pose(qq)[1][2, 1] for qq in path)
+            plans.append((len(arm.near(np.r_[lerp(q, q_up), down, path])), fob_up, sgn, aside, Rg, q_up, R1, slide, q_m))
+    near, fob_up, sgn, aside, Rg, q_up, R1, slide, q_m = min(plans, key=lambda p: p[:2])
+    log(f"carry plan: fingers close along {sgn:+d} x ring axis, {'slide toward the robot first, ' if aside else ''}"
+        f"fob rises at most {fob_up:.2f} g along the closing axis" + (f"; WARNING: arm within {CLEAR} m of {near} objects" if near else ""))
+    grip = -squeeze / GRIP_KP
+    q = arm.move(np.array([q, q_up]), 2.5, OPEN)
+    q = arm.move(arm.line(above, Rg, top, Rg, q), 1.2, OPEN)
+    arm.hold(q, 0.6, OPEN, grip)
+    arm.hold(q, 0.4, grip)
+    gap = d.qpos[6] - d.qpos[7]                                  # under key_monitor's 0.6 mm: closed on nothing
+    assert gap > 0.0006, f"grasp missed: jaw gap {gap * 1e3:.2f} mm"
+    if isinstance(o, str):                                       # "closure": where the fingers closed
+        p, R = arm.tcp()
+        o = R.T @ (c - p)
+    q = arm.move(arm.line(top, Rg, lifted, R1, q), 2.5, grip)
+    arm.hold(q, 0.8, grip)
+    o_true, k, fob_h = in_hand(m, d, arm)
+    log(f"grasped: ring centre in the TCP frame {(o_true * 1000).round(1)} mm, axis {k.round(3)}, fob {(fob_h * 1000).round(1)} mm")
+
+    # hang: ring centre path in world
+    if o is None:
+        o, Rh = o_true, hang_frame(fob_h[1])
+    else:
+        Rh = hang_frame(sgn * f_n)
+    tcp_of = lambda pc: pc - Rh @ o
+    ring_way = [start(np.zeros(3), Rh),                           # below and behind, clear of the shelf
+                E - DELTA * a - 0.03 * w,                         # 3 cm out along the way in
+                E - DELTA * a,                                    # the tip's end in the ring, near its far wire
+                B - DELTA * a + [0.002, 0, 0]]                    # down the tip, just past the bend
+    log("ring way (m): " + "  ".join(str(p.round(4)) for p in ring_way))
+    if aside:
+        q = arm.move(slide, 1.5, grip)
+    q = arm.move(np.array([q, q_m, arm.reach(tcp_of(ring_way[0]), Rh, q_m)]), 6.0, grip)
+    if refresh:                                                  # the ring where it is in the hand now
+        p0 = tcp_of(ring_way[0])
+        o = in_hand(m, d, arm)[0]
+        q = arm.move(arm.line(p0, Rh, tcp_of(ring_way[0]), Rh, q), 0.8, grip)
+    tip_err = None
+    for i, (p_from, p_to, secs) in enumerate(zip(ring_way, ring_way[1:], (1.5, 1.5, 1.5))):
+        q = arm.move(arm.line(tcp_of(p_from), Rh, tcp_of(p_to), Rh, q), secs, grip)
+        cc, _ = ring_frame(m, d)
+        log(f"  ring centre {cc.round(4)} (aimed at {p_to.round(4)}, off {np.linalg.norm(cc - p_to) * 1000:.1f} mm)")
+        if i == 1:                                               # at the tip: off where it should be on the real hook
+            tip_err = cc - (E_true - DELTA * a)
+    log(f"  in hand now {(in_hand(m, d, arm)[0] * 1000).round(1)} mm")
+    arm.hold(q, 0.5, grip)
+    carried = threaded(m, d, hook)
+    arm.hold(q, 0.5, grip, OPEN)                                 # let go
+    arm.hold(q, 0.5, OPEN)
+    p, _ = arm.tcp()
+    back = p - 0.035 * a                                         # straight out of the ring, then away
+    q = arm.move(arm.line(p, Rh, back, Rh, q), 1.2, OPEN)
+    arm.hold(q, 1.0, OPEN)
+    placed = hung_test(m, d)                                     # the open pads no longer box the ring in
+    q = arm.move(np.array([q, m.key("home").qpos[:6]]), 3.0, OPEN)
+    arm.hold(q, 2.0, OPEN)
+    return {"carried": bool(carried), "placed": bool(placed), "after": bool(hung_test(m, d)),
+            "ring": ring_frame(m, d)[0].round(4).tolist(), "fob_z": round(float(d.xpos[m.body("car_key").id][2]), 4),
+            "tip_err_mm": (tip_err * 1000).round(2).tolist(), "o_used_mm": (np.asarray(o) * 1000).round(2).tolist(),
+            "o_true_mm": (o_true * 1000).round(2).tolist()}
 
 
 def main():

@@ -1,0 +1,7131 @@
+[
+ {
+  "seed": 730000,
+  "rejected": true
+ },
+ {
+  "seed": 730001,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.80859375,
+  "ring_state": "stand",
+  "elev_true": 12.951764969237237,
+  "elev_fit": 7.243820444354297,
+  "vis_mean": 0.8673850297927856,
+  "restage": false,
+  "fob_mass_g": 37.25008248047827,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.23340484655010646,
+   -0.03449927648701186
+  ],
+  "key_dist": 0.2750704337436027,
+  "axis_to_sight_deg": 52.1959467656004,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.292383472038821,
+  "centre_err_mm": 2.548215715065107,
+  "axis_err_deg": 5.985802928718799,
+  "rms_px": 2.2891778086715195,
+  "desk_z_mm": 1.7424194908901571,
+  "coarse_to_fob_com_mm": 8.10151386830316,
+  "px_err": [
+   [
+    7.966027606847429,
+    5.913777546126841,
+    1.375728724133944,
+    1.4542743802983733
+   ],
+   [
+    1.0281355518739355,
+    2.2792774453628977,
+    3.939323920552159,
+    2.6323793253244347
+   ],
+   [
+    4.87254827439277,
+    10.953140083654672,
+    2.6560815652472987,
+    3.5475132189141045
+   ],
+   [
+    2.6835099353959024,
+    2.1367568604408853,
+    3.0593911211544635,
+    1.4186915076188737
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "lens_cloth"
+   ],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [
+    9505,
+    9689,
+    9690,
+    9745,
+    9746,
+    9747,
+    9748,
+    9749,
+    9837,
+    9838,
+    9839,
+    9840,
+    9841,
+    9842,
+    9887,
+    9888,
+    9889,
+    9890,
+    9942,
+    9943,
+    9944,
+    9945,
+    9946,
+    9947,
+    10007,
+    10008,
+    10009,
+    10010,
+    10012,
+    10013,
+    10090,
+    10092,
+    10095
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "lens_cloth"
+   ],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [
+    "lens_cloth"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0.33,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730002,
+  "rejected": true
+ },
+ {
+  "seed": 730003,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.75,
+  "ring_state": "stand",
+  "elev_true": 6.840587489498916,
+  "elev_fit": 5.753317078102173,
+  "vis_mean": 0.7895233035087585,
+  "restage": false,
+  "fob_mass_g": 48.867253733574294,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.26903813178157304,
+   -0.022910024845752993
+  ],
+  "key_dist": 0.36191731983728376,
+  "axis_to_sight_deg": 68.48532086743509,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.8412573631217959,
+  "centre_err_mm": 1.7518079633817794,
+  "axis_err_deg": 1.1369371082614592,
+  "rms_px": 1.6859162373172352,
+  "desk_z_mm": -1.3331388555601156,
+  "coarse_to_fob_com_mm": 5.372630660350869,
+  "px_err": [
+   [
+    4.98423263036292,
+    2.9368969437531938,
+    1.3850204066671572,
+    2.035881940621889
+   ],
+   [
+    4.028163361127657,
+    4.215032724902005,
+    2.7042571203488004,
+    3.5884625600697944
+   ],
+   [
+    2.020207564467844,
+    0.8557787692669498,
+    1.3136239829885208,
+    0.5321693249433456
+   ],
+   [
+    3.1603347248874023,
+    2.1011106032464393,
+    1.1596936557340656,
+    3.4836525229011155
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  }
+ },
+ {
+  "seed": 730004,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.9140625,
+  "ring_state": "stand",
+  "elev_true": 1.0628059172056092,
+  "elev_fit": 0.3337880734007315,
+  "vis_mean": 0.9557887315750122,
+  "restage": false,
+  "fob_mass_g": 48.82415846497546,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.3460741056380772,
+   -0.13680368313276467
+  ],
+  "key_dist": 0.35120934254023956,
+  "axis_to_sight_deg": 15.364531801132602,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.011927600228275,
+  "centre_err_mm": 1.9556891234809313,
+  "axis_err_deg": 1.6545876346933535,
+  "rms_px": 1.206375346316551,
+  "desk_z_mm": -1.6058874189124939,
+  "coarse_to_fob_com_mm": 5.521568280131506,
+  "px_err": [
+   [
+    1.6144330651763783,
+    2.26369939332201,
+    1.3396732886250302,
+    0.7434945919169857
+   ],
+   [
+    1.1337923107012347,
+    3.0161343355807864,
+    3.8197501429996183,
+    1.579313247139603
+   ],
+   [
+    1.5055414387030392,
+    1.5253715870500115,
+    0.963892766495053,
+    2.1844824505093245
+   ],
+   [
+    1.9494339324465906,
+    0.8163584233999115,
+    1.6626730790497415,
+    2.0976013730773126
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [
+    5560,
+    5646,
+    5647
+   ],
+   "candidate": 8,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730005,
+  "rejected": true
+ },
+ {
+  "seed": 730006,
+  "rejected": true
+ },
+ {
+  "seed": 730007,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.6015625,
+  "ring_state": "stand",
+  "elev_true": 0.1920842657074195,
+  "elev_fit": 0.7989288544951257,
+  "vis_mean": 0.9617414474487305,
+  "restage": false,
+  "fob_mass_g": 49.057557384752904,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2610783890570125,
+   0.0014555008414278054
+  ],
+  "key_dist": 0.332798856044737,
+  "axis_to_sight_deg": 19.27163202230942,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.5288859196012485,
+  "centre_err_mm": 0.554403381332854,
+  "axis_err_deg": 0.6128203578934438,
+  "rms_px": 1.1630512207800603,
+  "desk_z_mm": 0.971426355776321,
+  "coarse_to_fob_com_mm": 7.987172796627123,
+  "px_err": [
+   [
+    1.3660169925242829,
+    1.8774606012661825,
+    0.8621251915518814,
+    2.0404387227300753
+   ],
+   [
+    2.5371061760913567,
+    1.8114432589250409,
+    1.9824166890333972,
+    1.3874800741275959
+   ],
+   [
+    0.7779741429834697,
+    1.213488909099808,
+    1.0862505023723714,
+    1.4151775884707856
+   ],
+   [
+    1.4778675901547975,
+    1.7663607161476844,
+    1.3882161259013333,
+    2.3849778642276713
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [
+    9379,
+    9380
+   ],
+   "candidate": 6,
+   "rim_turn": [
+    15,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [
+    "pen_blue"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730008,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.88671875,
+  "ring_state": "stand",
+  "elev_true": 0.09649886377532799,
+  "elev_fit": 0.2224281322034678,
+  "vis_mean": 0.7917243838310242,
+  "restage": false,
+  "fob_mass_g": 54.47402885490711,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2800476420165036,
+   -0.029572093355985273
+  ],
+  "key_dist": 0.3512144054354084,
+  "axis_to_sight_deg": 51.79406652420689,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.19658730736794136,
+  "centre_err_mm": 0.24032879626039208,
+  "axis_err_deg": 0.5713148574278006,
+  "rms_px": 1.1139699411008321,
+  "desk_z_mm": 1.8352854873415674,
+  "coarse_to_fob_com_mm": 8.472330884709041,
+  "px_err": [
+   [
+    1.3811358879192883,
+    2.933001345983263,
+    1.3853980065742775,
+    1.4900134210343003
+   ],
+   [
+    0.8010371438503074,
+    2.37803076662438,
+    0.3240260455166657,
+    1.6841005608543675
+   ],
+   [
+    1.901701210431442,
+    1.918024769473962,
+    1.5840417130044668,
+    1.6524357221961194
+   ],
+   [
+    1.4732525427636158,
+    2.435330041983108,
+    1.886719209664423,
+    2.0722231188665057
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    11489,
+    11492,
+    11614,
+    11615,
+    11622,
+    11623,
+    11624,
+    11625,
+    11626,
+    11639,
+    11640,
+    11641,
+    11642,
+    11650,
+    11651,
+    11652
+   ],
+   "candidate": 8,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 5,
+   "rim_turn": [
+    0,
+    0,
+    -30
+   ]
+  }
+ },
+ {
+  "seed": 730009,
+  "rejected": true
+ },
+ {
+  "seed": 730010,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730011,
+  "rejected": true
+ },
+ {
+  "seed": 730012,
+  "rejected": true
+ },
+ {
+  "seed": 730013,
+  "rejected": true
+ },
+ {
+  "seed": 730014,
+  "rejected": true
+ },
+ {
+  "seed": 730015,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730016,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.79296875,
+  "ring_state": "stand",
+  "elev_true": 6.516284590149388,
+  "elev_fit": 7.464985275977901,
+  "vis_mean": 0.8548417687416077,
+  "restage": false,
+  "fob_mass_g": 51.859519189107374,
+  "relook_elev": null,
+  "key_xy": [
+   0.29505335676457267,
+   -0.14033849566035944
+  ],
+  "key_dist": 0.27179105696520384,
+  "axis_to_sight_deg": 65.16606624543374,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.3481354528701954,
+  "centre_err_mm": 1.3062664546520637,
+  "axis_err_deg": 0.9981845416031859,
+  "rms_px": 0.965164364447362,
+  "desk_z_mm": 1.8386704669944336,
+  "coarse_to_fob_com_mm": 9.591290992053786,
+  "px_err": [
+   [
+    0.32324768296381484,
+    1.631922974530576,
+    1.607486099018486,
+    0.7796468236514499
+   ],
+   [
+    0.8557231569209217,
+    4.7132529139056,
+    1.9725964588872293,
+    2.752977944070495
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    9955
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  }
+ },
+ {
+  "seed": 730017,
+  "rejected": true
+ },
+ {
+  "seed": 730018,
+  "rejected": true
+ },
+ {
+  "seed": 730019,
+  "rejected": true
+ },
+ {
+  "seed": 730020,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.326171875,
+  "ring_state": "stand",
+  "elev_true": 1.5861898981147335,
+  "elev_fit": 3.049857547400405,
+  "vis_mean": 0.8136137127876282,
+  "restage": false,
+  "fob_mass_g": 45.450845282588105,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.23181751524400815,
+   -0.06455400527158611
+  ],
+  "key_dist": 0.2669771512872672,
+  "axis_to_sight_deg": 26.49594061450205,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.594959341101726,
+  "centre_err_mm": 2.8074203576563708,
+  "axis_err_deg": 1.8422697510640673,
+  "rms_px": 2.358108182869033,
+  "desk_z_mm": -0.1768354909843701,
+  "coarse_to_fob_com_mm": 9.706339116806546,
+  "px_err": [
+   [
+    8.802466965716212,
+    8.005559763384381,
+    8.265855744085775,
+    7.15456149236965
+   ],
+   [
+    2.6774796594083274,
+    3.768520153631958,
+    1.2908199558962503,
+    2.1576800209482143
+   ],
+   [
+    3.6930654858226117,
+    3.7110106129936464,
+    5.003490190914383,
+    6.0429268677544075
+   ],
+   [
+    2.4370829389805344,
+    6.318347782584269,
+    3.642007781582145,
+    0.47143849994349435
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730021,
+  "rejected": false,
+  "not_found": true
+ },
+ {
+  "seed": 730022,
+  "rejected": true
+ },
+ {
+  "seed": 730023,
+  "rejected": true
+ },
+ {
+  "seed": 730024,
+  "rejected": true
+ },
+ {
+  "seed": 730025,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8359375,
+  "ring_state": "stand",
+  "elev_true": 0.44256876522481914,
+  "elev_fit": 1.0758551570860277,
+  "vis_mean": 0.8652020692825317,
+  "restage": false,
+  "fob_mass_g": 41.07758416155346,
+  "relook_elev": null,
+  "key_xy": [
+   0.28903106739011836,
+   -0.007466408789655677
+  ],
+  "key_dist": 0.31877049644028654,
+  "axis_to_sight_deg": 37.94646935672508,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.4453108376382486,
+  "centre_err_mm": 2.5293642742128406,
+  "axis_err_deg": 0.7401101805310113,
+  "rms_px": 0.6691300247300372,
+  "desk_z_mm": 1.869635229665112,
+  "coarse_to_fob_com_mm": 8.831239727475909,
+  "px_err": [
+   [
+    0.9126132210807839,
+    1.0636297985376377,
+    1.4781931706078508,
+    1.1205847371504651
+   ],
+   [
+    2.026529434844477,
+    4.639242349266857,
+    2.2670037770930835,
+    2.7831936283302445
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730026,
+  "rejected": true
+ },
+ {
+  "seed": 730027,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.90625,
+  "ring_state": "stand",
+  "elev_true": 0.22440730659703442,
+  "elev_fit": 0.19781620431743993,
+  "vis_mean": 0.9010038375854492,
+  "restage": false,
+  "fob_mass_g": 54.20160111718967,
+  "relook_elev": null,
+  "key_xy": [
+   0.2764777713421201,
+   0.00017063839677061338
+  ],
+  "key_dist": 0.31175235907896104,
+  "axis_to_sight_deg": 73.64102307197145,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.7253563697589123,
+  "centre_err_mm": 1.7577422567229701,
+  "axis_err_deg": 0.4224086686424624,
+  "rms_px": 0.7947749600556944,
+  "desk_z_mm": -0.17333227784661226,
+  "coarse_to_fob_com_mm": 6.645611673593471,
+  "px_err": [
+   [
+    0.6559079075573426,
+    1.4347614925359908,
+    0.9261168110443173,
+    1.9324262928169296
+   ],
+   [
+    0.281119585873799,
+    2.1608259128476623,
+    1.1304278435172872,
+    0.2016435311402976
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730028,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8515625,
+  "ring_state": "stand",
+  "elev_true": 0.9225559454192603,
+  "elev_fit": 0.5044793738794938,
+  "vis_mean": 0.8459463119506836,
+  "restage": false,
+  "fob_mass_g": 54.425655286089345,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.24294493547204946,
+   0.04236736966667873
+  ],
+  "key_dist": 0.3776019738406934,
+  "axis_to_sight_deg": 74.8060678774963,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.7722977514667514,
+  "centre_err_mm": 0.7333093895667401,
+  "axis_err_deg": 0.4320096147132231,
+  "rms_px": 1.2917351172149416,
+  "desk_z_mm": -0.6619896434947977,
+  "coarse_to_fob_com_mm": 7.301413208653993,
+  "px_err": [
+   [
+    1.9801364738736362,
+    2.825311177219224,
+    1.4759293591221851,
+    2.0737974938082253
+   ],
+   [
+    1.732202253024159,
+    3.318406628181948,
+    0.3049365951004633,
+    4.0046116036324735
+   ],
+   [
+    1.810641195878164,
+    0.9775430582865471,
+    0.6290265688434663,
+    0.8902419300918166
+   ],
+   [
+    1.5393867041108975,
+    0.7334858432100873,
+    1.419262438162233,
+    1.7853184499854036
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 4,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730029,
+  "rejected": true
+ },
+ {
+  "seed": 730030,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.859375,
+  "ring_state": "stand",
+  "elev_true": 1.491440210367086,
+  "elev_fit": 1.8311186117600091,
+  "vis_mean": 0.8426942825317383,
+  "restage": false,
+  "fob_mass_g": 43.256638545297086,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2604915762248146,
+   -0.006469610198620483
+  ],
+  "key_dist": 0.34776247708941743,
+  "axis_to_sight_deg": 51.87103506245974,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.1155303669941565,
+  "centre_err_mm": 3.160823461015744,
+  "axis_err_deg": 0.6029044333385458,
+  "rms_px": 1.167592999025238,
+  "desk_z_mm": -0.31419354556462586,
+  "coarse_to_fob_com_mm": 7.025266505069684,
+  "px_err": [
+   [
+    0.48776157297180583,
+    2.1343033233471593,
+    0.873846551701746,
+    1.2237971052013155
+   ],
+   [
+    2.0375665710050397,
+    2.4797245045748024,
+    0.8813449436707587,
+    1.4737661676716902
+   ],
+   [
+    0.7404579591391564,
+    3.1766782047007225,
+    1.3189660195477282,
+    2.1075975736613506
+   ],
+   [
+    1.7876539023232312,
+    1.5492865436638792,
+    0.8491028239933968,
+    1.1544512021270341
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730031,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730032,
+  "rejected": true
+ },
+ {
+  "seed": 730033,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.92578125,
+  "ring_state": "stand",
+  "elev_true": 3.535256117119938,
+  "elev_fit": 3.3168034878853057,
+  "vis_mean": 0.9732580184936523,
+  "restage": false,
+  "fob_mass_g": 50.975068412628644,
+  "relook_elev": null,
+  "key_xy": [
+   0.31823358479779096,
+   -0.12950296619731805
+  ],
+  "key_dist": 0.2918816403207561,
+  "axis_to_sight_deg": 82.75927893752004,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.7573536753694565,
+  "centre_err_mm": 1.7193477083501443,
+  "axis_err_deg": 0.7392848777424531,
+  "rms_px": 0.9560310131945156,
+  "desk_z_mm": -0.6435017102332764,
+  "coarse_to_fob_com_mm": 6.419282381821897,
+  "px_err": [
+   [
+    0.9045665401354537,
+    1.9773523443453058,
+    1.561020684611315,
+    1.330385098185622
+   ],
+   [
+    4.370374994122765,
+    2.069327583823412,
+    3.046549093472993,
+    2.531765491367986
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    10106,
+    10107,
+    10181,
+    10183
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "lens_cloth"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730034,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.73828125,
+  "ring_state": "stand",
+  "elev_true": 1.0351562002589956,
+  "elev_fit": 0.21418914658742214,
+  "vis_mean": 0.9677731394767761,
+  "restage": false,
+  "fob_mass_g": 49.688483104908826,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.20022630497216923,
+   0.028149879369743527
+  ],
+  "key_dist": 0.26976358901118935,
+  "axis_to_sight_deg": 82.26623632820787,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.7796354770699092,
+  "centre_err_mm": 1.914156267913142,
+  "axis_err_deg": 1.3418845449502774,
+  "rms_px": 1.4457087452155912,
+  "desk_z_mm": -1.164740261041326,
+  "coarse_to_fob_com_mm": 8.600122613577822,
+  "px_err": [
+   [
+    2.060951403189267,
+    3.600856056625923,
+    2.1062937173991587,
+    0.8994789166567692
+   ],
+   [
+    2.030845261724327,
+    1.6778836566194022,
+    1.7263128728031343,
+    2.125484276075393
+   ],
+   [
+    1.9599947682702334,
+    0.7074832631311886,
+    0.9164468312555213,
+    0.9308100711623124
+   ],
+   [
+    3.3499396204667495,
+    2.1940031634277903,
+    0.852816678562598,
+    4.531708249848707
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730035,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.88671875,
+  "ring_state": "stand",
+  "elev_true": 0.020701182291931228,
+  "elev_fit": 1.0803074061711055,
+  "vis_mean": 0.741313099861145,
+  "restage": false,
+  "fob_mass_g": 40.72444390845731,
+  "relook_elev": null,
+  "key_xy": [
+   0.29841998753749377,
+   -0.020804041037796088
+  ],
+  "key_dist": 0.3773328123382565,
+  "axis_to_sight_deg": 63.134056687763255,
+  "ring_behind_fob": true,
+  "top_err_mm": 4.098179701887676,
+  "centre_err_mm": 4.239602512728356,
+  "axis_err_deg": 1.115012323646549,
+  "rms_px": 0.6327718106748633,
+  "desk_z_mm": 0.3009765551370791,
+  "coarse_to_fob_com_mm": 7.952189124117963,
+  "px_err": [
+   [
+    0.4644136246578604,
+    3.3279193386554287,
+    1.0209691057078234,
+    1.4372024112181148
+   ],
+   [
+    0.6666666750233213,
+    2.296465334744487,
+    0.13722231358126072,
+    1.5048813484356882
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    11834,
+    11835,
+    11836,
+    11837,
+    11838,
+    11839,
+    11840,
+    11841,
+    11843,
+    11844,
+    11845,
+    11846,
+    11847,
+    11848,
+    11849,
+    11851,
+    11852,
+    11853,
+    11854,
+    11855,
+    11863,
+    11864,
+    11982,
+    11983,
+    11984,
+    11985,
+    11987,
+    11988,
+    11989,
+    11990,
+    11991,
+    11992,
+    11993,
+    11994,
+    11995,
+    11996,
+    11997,
+    12000,
+    12001,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12019,
+    12026,
+    12027,
+    12028,
+    12035,
+    12036,
+    12045,
+    12046,
+    12047,
+    12048,
+    12049,
+    12059,
+    12060,
+    12061,
+    12196,
+    12197,
+    12198,
+    12200,
+    12201,
+    12202,
+    12203,
+    12204,
+    12205,
+    12206,
+    12207,
+    12208,
+    12209,
+    12217,
+    12218,
+    12219,
+    12220,
+    12221,
+    12222,
+    12223,
+    12429,
+    12430,
+    12431,
+    12432,
+    12433,
+    12434,
+    12435
+   ],
+   "candidate": 6,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730036,
+  "rejected": true
+ },
+ {
+  "seed": 730037,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87109375,
+  "ring_state": "stand",
+  "elev_true": 4.061365376216621,
+  "elev_fit": 4.335414622995208,
+  "vis_mean": 0.9543490409851074,
+  "restage": false,
+  "fob_mass_g": 45.8962569744904,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2926674429810104,
+   -0.0246347325312208
+  ],
+  "key_dist": 0.3060757168930625,
+  "axis_to_sight_deg": 70.98417230387318,
+  "ring_behind_fob": false,
+  "top_err_mm": 5.354612610746786,
+  "centre_err_mm": 5.399312671287711,
+  "axis_err_deg": 1.0817931742834848,
+  "rms_px": 1.4883056841047924,
+  "desk_z_mm": 0.9598259976139694,
+  "coarse_to_fob_com_mm": 7.958751212692605,
+  "px_err": [
+   [
+    1.6031482316422294,
+    1.1181410635981297,
+    0.7743721746809592,
+    1.8330121427468926
+   ],
+   [
+    1.1634773402841774,
+    1.6905410804335734,
+    2.291318488133339,
+    2.505916083288376
+   ],
+   [
+    2.1564458677029363,
+    0.7205004683684662,
+    1.1954892304572695,
+    1.2249707615666487
+   ],
+   [
+    2.8431216305118143,
+    0.19989247710316443,
+    1.0902590371588619,
+    0.7242824685533171
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730038,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.9296875,
+  "ring_state": "stand",
+  "elev_true": 7.421477448954323,
+  "elev_fit": 7.514085849109759,
+  "vis_mean": 0.950059711933136,
+  "restage": false,
+  "fob_mass_g": 36.044634876847965,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.30587111777695397,
+   -0.08976580288168841
+  ],
+  "key_dist": 0.29383791305503826,
+  "axis_to_sight_deg": 83.15448135681206,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.0802347198601319,
+  "centre_err_mm": 1.0970966688199753,
+  "axis_err_deg": 0.09292417155329363,
+  "rms_px": 1.7822458336042442,
+  "desk_z_mm": 0.667762872949982,
+  "coarse_to_fob_com_mm": 8.110081804903723,
+  "px_err": [
+   [
+    2.033052074620964,
+    1.392317302464014,
+    0.2914815782067276,
+    1.7556134291290482
+   ],
+   [
+    0.9388487709404322,
+    4.499492121724141,
+    1.7880512834147926,
+    4.633339335293135
+   ],
+   [
+    2.8640360975319514,
+    3.632418171626764,
+    1.3459954413968684,
+    1.286019037442335
+   ],
+   [
+    0.8713567426693734,
+    1.5937309154387234,
+    0.3838784806542367,
+    1.5861816594899094
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730039,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.89453125,
+  "ring_state": "stand",
+  "elev_true": 1.0543585095815284,
+  "elev_fit": 1.4446052220821657,
+  "vis_mean": 0.9385835528373718,
+  "restage": false,
+  "fob_mass_g": 50.252573939894916,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2934920368077785,
+   -0.016888434152318336
+  ],
+  "key_dist": 0.36573832191026967,
+  "axis_to_sight_deg": 14.580448815248808,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.618282422563592,
+  "centre_err_mm": 2.6308645912813375,
+  "axis_err_deg": 0.863136516432647,
+  "rms_px": 1.479288307338231,
+  "desk_z_mm": -0.3960045371351273,
+  "coarse_to_fob_com_mm": 6.587578677014538,
+  "px_err": [
+   [
+    1.725784495483451,
+    1.483228607051107,
+    2.2822810530064004,
+    1.1255480736818095
+   ],
+   [
+    1.3331135689571723,
+    3.8161881346542934,
+    1.6536310684629292,
+    3.6105194577282003
+   ],
+   [
+    1.9358250432467687,
+    0.7576076287924391,
+    0.8238674159437914,
+    1.5303125269742246
+   ],
+   [
+    1.371706148056788,
+    1.1746966156680774,
+    0.6071017524925792,
+    1.5941417226868073
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [],
+   "crowded": [
+    5350,
+    5351,
+    5438,
+    11652,
+    11653,
+    11754,
+    11755,
+    11756,
+    11762,
+    11763,
+    11764,
+    11765,
+    11766,
+    11767,
+    11768,
+    11774,
+    11775,
+    11776,
+    11785,
+    11786,
+    11787,
+    11788,
+    11789,
+    11790,
+    11796,
+    11797,
+    11798,
+    11799,
+    11800,
+    11801,
+    11802,
+    11809,
+    11810,
+    11811,
+    11812,
+    11813,
+    11814,
+    11815,
+    11816,
+    11827,
+    11828,
+    11829,
+    11830,
+    11947,
+    11958,
+    11960,
+    12009,
+    12010,
+    12011,
+    12012,
+    12018,
+    12019,
+    12020,
+    12021,
+    12022,
+    12023,
+    12024,
+    12025,
+    12026,
+    12031,
+    12032,
+    12033,
+    12034,
+    12035,
+    12036,
+    12037,
+    12038,
+    12039,
+    12168,
+    12169,
+    12170,
+    12171,
+    12172,
+    12210,
+    12219,
+    12220,
+    12221,
+    12222,
+    12223,
+    12224,
+    12225,
+    12226,
+    12227,
+    12228,
+    12230,
+    12231,
+    12232,
+    12233,
+    12234,
+    12235,
+    12236,
+    12237,
+    12238,
+    12248,
+    12432,
+    12433,
+    12434,
+    12435,
+    12436,
+    12437,
+    12438,
+    12439,
+    12440,
+    12441,
+    12443,
+    12444,
+    12445,
+    12446,
+    12447,
+    12448,
+    12449,
+    12637,
+    12638,
+    12639,
+    12643,
+    12644,
+    12645,
+    12646,
+    12647,
+    12648,
+    12649,
+    12650,
+    12651,
+    12652,
+    12829,
+    12830,
+    12831,
+    12832,
+    12833,
+    12834,
+    12835,
+    12836,
+    12837,
+    12838,
+    12839,
+    12840,
+    12841,
+    12842,
+    13024,
+    13025,
+    13026,
+    13027,
+    13028,
+    13029,
+    13030,
+    13031,
+    13032,
+    13033,
+    13209,
+    13210,
+    13211
+   ],
+   "candidate": 7,
+   "rim_turn": [
+    -30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730040,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.83203125,
+  "ring_state": "stand",
+  "elev_true": 0.6102199448072634,
+  "elev_fit": 0.7517925450269562,
+  "vis_mean": 0.9531023502349854,
+  "restage": false,
+  "fob_mass_g": 41.650942658297886,
+  "relook_elev": null,
+  "key_xy": [
+   0.2770430106517639,
+   -0.004469108925734554
+  ],
+  "key_dist": 0.3576540411994873,
+  "axis_to_sight_deg": 12.370589276908273,
+  "ring_behind_fob": true,
+  "top_err_mm": 0.41734182887934757,
+  "centre_err_mm": 0.39023747810782744,
+  "axis_err_deg": 0.3706195643022287,
+  "rms_px": 0.7281586171501563,
+  "desk_z_mm": 1.349313813317266,
+  "coarse_to_fob_com_mm": 8.91388963976828,
+  "px_err": [
+   [
+    0.5360517311310355,
+    0.8900532669325206,
+    1.5810454992235472,
+    1.141538718054461
+   ],
+   [
+    0.6321119891619194,
+    0.7198698926513634,
+    0.8543048633726931,
+    1.1351606235795118
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [
+    5663,
+    5751
+   ],
+   "candidate": 5,
+   "rim_turn": [
+    0,
+    0,
+    -30
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 8,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730041,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.86328125,
+  "ring_state": "stand",
+  "elev_true": 16.305669582431598,
+  "elev_fit": 15.112617499667534,
+  "vis_mean": 0.9350578188896179,
+  "restage": false,
+  "fob_mass_g": 35.12244519154051,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2792663895097339,
+   -0.055565639305048695
+  ],
+  "key_dist": 0.317105239820469,
+  "axis_to_sight_deg": 18.890494520243482,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.0262147856615724,
+  "centre_err_mm": 0.8056059925477282,
+  "axis_err_deg": 3.0143772389268024,
+  "rms_px": 1.8267208750767348,
+  "desk_z_mm": -0.3158198943887463,
+  "coarse_to_fob_com_mm": 6.228590623408387,
+  "px_err": [
+   [
+    3.1672203610226104,
+    4.74553385993873,
+    2.047618255647305,
+    3.165903259818487
+   ],
+   [
+    3.287502574673616,
+    3.4972144503444773,
+    3.0383165235634606,
+    0.7081066776844113
+   ],
+   [
+    3.357347045508409,
+    4.567323095217242,
+    1.3657027338538228,
+    1.890864135508908
+   ],
+   [
+    1.1919980507605532,
+    2.3474118555737253,
+    0.9473300964254939,
+    1.5800789436003764
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 4,
+   "rim_turn": [
+    15,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730042,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730043,
+  "rejected": true
+ },
+ {
+  "seed": 730044,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   65
+  ],
+  "truth_free": true,
+  "sam_score": 0.53515625,
+  "ring_state": "stand",
+  "elev_true": 8.943829761556762,
+  "elev_fit": 5.170184680251745,
+  "vis_mean": 0.8789308071136475,
+  "restage": false,
+  "fob_mass_g": 42.35120466694549,
+  "relook_elev": null,
+  "key_xy": [
+   0.16301973315446466,
+   0.003252504169161828
+  ],
+  "key_dist": 0.2882005509752099,
+  "axis_to_sight_deg": 31.626529700542704,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.9063072353484047,
+  "centre_err_mm": 2.5028280099186473,
+  "axis_err_deg": 3.9499352756558888,
+  "rms_px": 1.6452626024152905,
+  "desk_z_mm": 1.0262203560410743,
+  "coarse_to_fob_com_mm": 7.988130074335256,
+  "px_err": [
+   [
+    1.2576730614923657,
+    1.7788825633195542,
+    0.7420685289848504,
+    2.228797178733547
+   ],
+   [
+    5.346994205601299,
+    6.084959510775917,
+    0.4932159867493038,
+    1.5533159570608028
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730045,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.9140625,
+  "ring_state": "stand",
+  "elev_true": 0.7915129238071477,
+  "elev_fit": 0.6564149009181882,
+  "vis_mean": 0.8291534781455994,
+  "restage": false,
+  "fob_mass_g": 39.17927007064596,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.2626296948692744,
+   0.03635760890427946
+  ],
+  "key_dist": 0.3921935436779182,
+  "axis_to_sight_deg": 89.25200073003526,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.518442751591862,
+  "centre_err_mm": 2.49241205721114,
+  "axis_err_deg": 1.6420122016334036,
+  "rms_px": 1.7226218893325969,
+  "desk_z_mm": 0.3829741021234577,
+  "coarse_to_fob_com_mm": 9.176396445817337,
+  "px_err": [
+   [
+    1.7331165223602674,
+    5.872630112264332,
+    1.0195105998319474,
+    7.178673555035361
+   ],
+   [
+    1.855834601591927,
+    3.1298644944166023,
+    0.8076800235706617,
+    1.8688325350766328
+   ],
+   [
+    2.4451924427393283,
+    3.809305333267879,
+    2.1906921793342793,
+    2.3950702299372146
+   ],
+   [
+    0.7569189658284924,
+    0.47765936779083146,
+    2.329796524684367,
+    0.5845874557386126
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  }
+ },
+ {
+  "seed": 730046,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8984375,
+  "ring_state": "stand",
+  "elev_true": 10.570062792885844,
+  "elev_fit": 9.785051969040572,
+  "vis_mean": 0.814035952091217,
+  "restage": false,
+  "fob_mass_g": 54.832293399483724,
+  "relook_elev": null,
+  "key_xy": [
+   0.32577483126535794,
+   -0.10792266357471787
+  ],
+  "key_dist": 0.36751389308739807,
+  "axis_to_sight_deg": 29.807439773229653,
+  "ring_behind_fob": true,
+  "top_err_mm": 4.040956257214771,
+  "centre_err_mm": 4.145380045008347,
+  "axis_err_deg": 0.8402879660506068,
+  "rms_px": 0.8023586112762334,
+  "desk_z_mm": 0.6235245619043076,
+  "coarse_to_fob_com_mm": 7.607138025323695,
+  "px_err": [
+   [
+    0.46842207664539864,
+    0.19370018447277468,
+    0.6033715247909776,
+    1.1793257280755656
+   ],
+   [
+    0.6615775102759013,
+    0.30811755108275907,
+    1.3518204016348492,
+    1.0487426825173722
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5569,
+    5650,
+    11633,
+    11634,
+    11712,
+    11713,
+    11714,
+    11715,
+    11716,
+    11717,
+    11718,
+    11805,
+    11806,
+    11807,
+    11811,
+    11812,
+    11818,
+    11819,
+    11820,
+    11821,
+    11822,
+    11828,
+    11829,
+    11830,
+    11831,
+    11832,
+    11839,
+    11840,
+    11841,
+    11842,
+    11843,
+    11854,
+    11855,
+    11856,
+    11984,
+    11985,
+    11986,
+    11993,
+    11994,
+    11995,
+    11996,
+    11997,
+    11999,
+    12000,
+    12004,
+    12199,
+    12200,
+    12201,
+    12202,
+    12203,
+    12206,
+    12207,
+    12208,
+    12209,
+    12210,
+    12211,
+    12212,
+    12213,
+    12225,
+    12226,
+    12413,
+    12414,
+    12415,
+    12416,
+    12417,
+    12418,
+    12419,
+    12420,
+    12421,
+    12422,
+    12423,
+    12424,
+    12425,
+    12426,
+    12439,
+    12440,
+    12441,
+    12442,
+    12620,
+    12621,
+    12622,
+    12623,
+    12624,
+    12625,
+    12626,
+    12627,
+    12631,
+    12632,
+    12633,
+    12634,
+    12635,
+    12636,
+    12637,
+    12638,
+    12639,
+    12640,
+    12641,
+    12642,
+    12643,
+    12644,
+    12645,
+    12827,
+    12828,
+    12829,
+    12830,
+    12831,
+    12832,
+    12833,
+    12834,
+    12835,
+    12836,
+    12837,
+    12838,
+    12839,
+    12840,
+    12841,
+    12842,
+    12843,
+    12854,
+    12855,
+    12856,
+    12857,
+    12858,
+    12859,
+    12860,
+    12861,
+    12862,
+    12863,
+    13032,
+    13033,
+    13034,
+    13035,
+    13036,
+    13037,
+    13038,
+    13039,
+    13040,
+    13041,
+    13042,
+    13043,
+    13044,
+    13045,
+    13046,
+    13047,
+    13048,
+    13049,
+    13050,
+    13051,
+    13052,
+    13053,
+    13066,
+    13067,
+    13068,
+    13069,
+    13225,
+    13226,
+    13227,
+    13228,
+    13229,
+    13230,
+    13231,
+    13232,
+    13233,
+    13234,
+    13235,
+    13236,
+    13237,
+    13238,
+    13239,
+    13240,
+    13241,
+    13242,
+    13243,
+    13244,
+    13245,
+    13246,
+    13247,
+    13248,
+    13249,
+    13250,
+    13251,
+    13268,
+    13420,
+    13421,
+    13422,
+    13423,
+    13424,
+    13425,
+    13426,
+    13427,
+    13428,
+    13429,
+    13431,
+    13432,
+    13433,
+    13434,
+    13435,
+    13436,
+    13437,
+    13438,
+    13439,
+    13440,
+    13441,
+    13442,
+    13601,
+    13602,
+    13603,
+    13604,
+    13605,
+    13606,
+    13607,
+    13608,
+    13609,
+    13613,
+    13614,
+    13615,
+    13616,
+    13617,
+    13618,
+    13619,
+    13620,
+    13621,
+    13622,
+    13623,
+    13624,
+    13767,
+    13768,
+    13769,
+    13770,
+    13771,
+    13772,
+    13773,
+    13774,
+    13775,
+    13779,
+    13780,
+    13781,
+    13782,
+    13783,
+    13784,
+    13785,
+    13786,
+    13787,
+    13788,
+    13789,
+    13790,
+    13791,
+    13792,
+    13793,
+    13794,
+    13795,
+    13796,
+    13933,
+    13934,
+    13935,
+    13936,
+    13937,
+    13938,
+    13939,
+    13940,
+    13942,
+    13943,
+    13944,
+    13945,
+    13946,
+    13947,
+    13948,
+    13949,
+    13950,
+    13951,
+    13952,
+    13953,
+    13954,
+    13955,
+    13956,
+    13957,
+    13958,
+    13973,
+    13974,
+    14094,
+    14095,
+    14096,
+    14097,
+    14098,
+    14099,
+    14100,
+    14101,
+    14102,
+    14103,
+    14104,
+    14105,
+    14106,
+    14107,
+    14108,
+    14109,
+    14110,
+    14111,
+    14112,
+    14113,
+    14114,
+    14115,
+    14116,
+    14129,
+    14130,
+    14131,
+    14132,
+    14257,
+    14258,
+    14259,
+    14260,
+    14261,
+    14262,
+    14263,
+    14264,
+    14265,
+    14266,
+    14267,
+    14268,
+    14269,
+    14270
+   ],
+   "candidate": 6,
+   "rim_turn": [
+    -15,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730047,
+  "rejected": true
+ },
+ {
+  "seed": 730048,
+  "rejected": true
+ },
+ {
+  "seed": 730049,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.89453125,
+  "ring_state": "stand",
+  "elev_true": 2.1944526521134216,
+  "elev_fit": 3.3559345116837647,
+  "vis_mean": 0.9325118064880371,
+  "restage": false,
+  "fob_mass_g": 51.335110582096426,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.3456004103748343,
+   -0.1273713847667131
+  ],
+  "key_dist": 0.3173210618556407,
+  "axis_to_sight_deg": 60.75045952902043,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.8494492016400381,
+  "centre_err_mm": 2.010848105479284,
+  "axis_err_deg": 1.2337913947727845,
+  "rms_px": 1.484696273312357,
+  "desk_z_mm": 0.2784338274212165,
+  "coarse_to_fob_com_mm": 8.310904804734186,
+  "px_err": [
+   [
+    3.0983666198521767,
+    1.9805235148379052,
+    1.945028548134834,
+    2.364940035335294
+   ],
+   [
+    4.133410908965491,
+    1.9388227333980361,
+    1.7479318678881746,
+    1.5042243702119236
+   ],
+   [
+    2.333240962068962,
+    0.8380644097697613,
+    0.9740245202168124,
+    2.2670479624056092
+   ],
+   [
+    6.801373746392593,
+    3.201120082379918,
+    5.725501575476802,
+    3.13094345455319
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730050,
+  "rejected": true
+ },
+ {
+  "seed": 730051,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730052,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87109375,
+  "ring_state": "stand",
+  "elev_true": 10.823533607763304,
+  "elev_fit": 11.358873137949892,
+  "vis_mean": 0.8732892870903015,
+  "restage": false,
+  "fob_mass_g": 50.74577288571304,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.29437955569930657,
+   -0.0752812483117972
+  ],
+  "key_dist": 0.33037867403271237,
+  "axis_to_sight_deg": 4.201487228277101,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.227225595854456,
+  "centre_err_mm": 1.2110602468057714,
+  "axis_err_deg": 1.1190915181322174,
+  "rms_px": 1.1823281300902935,
+  "desk_z_mm": 1.6955849970720855,
+  "coarse_to_fob_com_mm": 9.141487570148966,
+  "px_err": [
+   [
+    2.140610238459458,
+    1.6805967604678802,
+    0.5160142349853586,
+    0.3904936688128395
+   ],
+   [
+    1.895047506116081,
+    4.434447785241888,
+    0.15600491194098678,
+    3.986913249993028
+   ],
+   [
+    0.8316277240573774,
+    1.9380115884585367,
+    1.4632116063578526,
+    0.321341566977243
+   ],
+   [
+    1.0557779242379288,
+    1.5248356542946373,
+    1.3142856783379941,
+    1.5514691943389574
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5311,
+    5392
+   ],
+   "candidate": 2,
+   "rim_turn": [
+    15,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 3,
+   "rim_turn": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730053,
+  "rejected": true
+ },
+ {
+  "seed": 730054,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.79296875,
+  "ring_state": "stand",
+  "elev_true": 2.7493811257309146,
+  "elev_fit": 2.0428850628893036,
+  "vis_mean": 0.6031594276428223,
+  "restage": false,
+  "fob_mass_g": 48.587991108042765,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.16555617260399755,
+   -0.0015254209080875466
+  ],
+  "key_dist": 0.28071496862884293,
+  "axis_to_sight_deg": 30.824219528494687,
+  "ring_behind_fob": true,
+  "top_err_mm": 4.449498701043193,
+  "centre_err_mm": 4.0873855034733975,
+  "axis_err_deg": 5.646453764942885,
+  "rms_px": 4.8610697069610955,
+  "desk_z_mm": 0.15925471560781534,
+  "coarse_to_fob_com_mm": 5.778966469739653,
+  "px_err": [
+   [
+    5.576058629932315,
+    13.160441413787025,
+    4.403699067568647,
+    8.423024574061744
+   ],
+   [
+    4.152454111453088,
+    3.33554311753728,
+    6.101156277613396,
+    7.171243851004598
+   ],
+   [
+    3.1543607935939106,
+    9.144686952612537,
+    2.0210054250209524,
+    8.62299794595392
+   ],
+   [
+    5.890486194525121,
+    12.735186598268786,
+    5.761382893195566,
+    10.429215219128755
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730055,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.76171875,
+  "ring_state": "stand",
+  "elev_true": 0.12970186902990108,
+  "elev_fit": 3.7395412847311342,
+  "vis_mean": 0.7663346529006958,
+  "restage": false,
+  "fob_mass_g": 52.73762746972799,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.18803785089704034,
+   0.021386991748792553
+  ],
+  "key_dist": 0.293473229389924,
+  "axis_to_sight_deg": 19.20867237228092,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.5432101358729595,
+  "centre_err_mm": 1.0576067948013217,
+  "axis_err_deg": 4.182431765449319,
+  "rms_px": 1.3608877415688465,
+  "desk_z_mm": 0.7624404756437619,
+  "coarse_to_fob_com_mm": 7.992550831285536,
+  "px_err": [
+   [
+    2.4331470814141536,
+    2.9601166207157616,
+    1.6148293895769354,
+    3.8247159892230345
+   ],
+   [
+    2.560426894726203,
+    1.4637587061595756,
+    2.034624315042424,
+    1.7807857459986214
+   ],
+   [
+    2.693438411046735,
+    4.749518221257023,
+    1.3597286883547346,
+    5.984350133109528
+   ],
+   [
+    3.8113386210658073,
+    6.837230090029138,
+    3.5958334951488116,
+    3.4927821470860514
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730056,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.625,
+  "ring_state": "stand",
+  "elev_true": 2.5150735087529874,
+  "elev_fit": 7.296271276193759,
+  "vis_mean": 0.7753034234046936,
+  "restage": false,
+  "fob_mass_g": 52.950791590632335,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.13138345397426326,
+   0.04796015636765045
+  ],
+  "key_dist": 0.24631781885568413,
+  "axis_to_sight_deg": 60.37933999676326,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.7136591512516794,
+  "centre_err_mm": 2.1869613688284275,
+  "axis_err_deg": 4.94633920552602,
+  "rms_px": 3.7066226463596688,
+  "desk_z_mm": 0.20659130914878807,
+  "coarse_to_fob_com_mm": 6.825718865632086,
+  "px_err": [
+   [
+    9.67587389430932,
+    11.012777393504766,
+    3.0938453170318634,
+    4.235724316185755
+   ],
+   [
+    6.845289239984029,
+    4.404829768825697,
+    5.812036496662231,
+    3.2190395646341967
+   ],
+   [
+    6.956634248017886,
+    10.752576232041601,
+    2.1932635930573903,
+    1.9809203132683946
+   ],
+   [
+    1.5685442652205885,
+    5.236885272791321,
+    4.209028443579458,
+    0.07023889635401406
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "charuco_paper",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "charuco_paper",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730057,
+  "rejected": true
+ },
+ {
+  "seed": 730058,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.91015625,
+  "ring_state": "stand",
+  "elev_true": 4.493148980711505,
+  "elev_fit": 3.760637421641279,
+  "vis_mean": 0.9723510146141052,
+  "restage": false,
+  "fob_mass_g": 47.63400328306594,
+  "relook_elev": null,
+  "key_xy": [
+   0.25786934072562534,
+   0.027519832012396696
+  ],
+  "key_dist": 0.3478442093615244,
+  "axis_to_sight_deg": 11.234984180638566,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.1172039005368495,
+  "centre_err_mm": 2.0161765586748372,
+  "axis_err_deg": 0.9298994551453048,
+  "rms_px": 0.5152584616758118,
+  "desk_z_mm": -1.5236885842279293,
+  "coarse_to_fob_com_mm": 5.914665633042295,
+  "px_err": [
+   [
+    0.3686074962132997,
+    1.3598685130617194,
+    0.6183223016317011,
+    1.61639468407584
+   ],
+   [
+    0.5050529258983465,
+    1.8233721110198895,
+    0.5548868785166036,
+    1.9102436978776856
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [],
+   "crowded": [
+    5544,
+    5633,
+    5634,
+    5723,
+    11713,
+    11714,
+    11715,
+    11716,
+    11717,
+    11718,
+    11719,
+    11720,
+    11721,
+    11796,
+    11797,
+    11798,
+    11799,
+    11800,
+    11801,
+    11802,
+    11803,
+    11804,
+    11805,
+    11806,
+    11807,
+    11808,
+    11809,
+    11810,
+    11811,
+    11812,
+    11813,
+    11814,
+    11815,
+    11816,
+    11817,
+    11818,
+    11819,
+    11820,
+    11821,
+    11822,
+    11823,
+    11824,
+    11825,
+    11826,
+    11827,
+    11828,
+    11829,
+    11830,
+    11831,
+    11832,
+    11833,
+    11834,
+    11835,
+    11836,
+    11837,
+    11838,
+    11839,
+    11840,
+    11841,
+    11842,
+    11843,
+    11844,
+    11845,
+    11846,
+    11847,
+    11848,
+    11849,
+    11850,
+    11851,
+    11852,
+    11853,
+    11854,
+    11855,
+    11856,
+    11857,
+    11858,
+    11859,
+    11860,
+    11861,
+    11862,
+    11863,
+    11864,
+    11865,
+    11866,
+    11867,
+    11868,
+    11869,
+    11870,
+    11871,
+    11872,
+    11873,
+    11874,
+    11875,
+    11951,
+    11952,
+    11953,
+    11954,
+    11955,
+    11956,
+    11957,
+    11958,
+    11959,
+    11960,
+    11961,
+    11963,
+    11964,
+    11965,
+    11968,
+    11969,
+    11970,
+    11977,
+    11978,
+    11979,
+    11980,
+    11981,
+    11982,
+    11983,
+    11984,
+    11985,
+    11986,
+    11987,
+    11989,
+    11990,
+    11991,
+    11992,
+    11993,
+    11994,
+    11995,
+    11999,
+    12000,
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12023,
+    12024,
+    12025,
+    12026,
+    12027,
+    12028,
+    12029,
+    12030,
+    12031,
+    12032,
+    12033,
+    12034,
+    12035,
+    12037,
+    12038,
+    12039,
+    12040,
+    12041,
+    12042,
+    12043,
+    12044,
+    12045,
+    12046,
+    12047,
+    12048,
+    12049,
+    12050,
+    12051,
+    12052,
+    12053,
+    12054,
+    12055,
+    12056,
+    12057,
+    12058,
+    12059,
+    12060,
+    12061,
+    12062,
+    12063,
+    12064,
+    12065,
+    12066,
+    12067,
+    12068,
+    12069,
+    12070,
+    12071,
+    12072,
+    12073,
+    12074,
+    12075,
+    12076,
+    12077,
+    12078,
+    12079,
+    12080,
+    12081,
+    12082,
+    12166,
+    12167,
+    12168,
+    12172,
+    12173,
+    12174,
+    12175,
+    12176,
+    12177,
+    12178,
+    12179,
+    12190,
+    12191,
+    12192,
+    12193,
+    12248,
+    12249,
+    12250,
+    12260,
+    12261,
+    12262,
+    12263,
+    12264,
+    12265,
+    12266,
+    12267,
+    12268,
+    12269,
+    12272,
+    12273,
+    12274,
+    12275,
+    12276,
+    12277,
+    12278,
+    12279,
+    12280,
+    12281,
+    12282,
+    12283,
+    12284,
+    12285,
+    12286,
+    12287,
+    12288,
+    12289,
+    12290,
+    12291,
+    12292,
+    12293,
+    12294,
+    12295,
+    12296,
+    12297,
+    12298,
+    12299,
+    12300,
+    12301,
+    12302,
+    12303,
+    12304,
+    12305,
+    12306,
+    12307,
+    12388,
+    12389,
+    12399,
+    12400,
+    12401,
+    12402,
+    12403,
+    12404,
+    12416,
+    12417,
+    12418,
+    12472,
+    12473,
+    12474,
+    12475,
+    12476,
+    12477,
+    12482,
+    12483,
+    12484,
+    12485,
+    12486,
+    12487,
+    12488,
+    12489,
+    12490,
+    12491,
+    12492,
+    12493,
+    12494,
+    12495,
+    12496,
+    12497,
+    12498,
+    12499,
+    12500,
+    12501,
+    12502,
+    12503,
+    12504,
+    12505,
+    12506,
+    12507,
+    12508,
+    12509,
+    12510,
+    12511,
+    12512,
+    12513,
+    12514,
+    12515,
+    12516,
+    12606,
+    12626,
+    12683,
+    12684,
+    12685,
+    12686,
+    12687,
+    12692,
+    12693,
+    12694,
+    12695,
+    12696,
+    12697,
+    12698,
+    12699,
+    12700,
+    12701,
+    12702,
+    12703,
+    12704,
+    12705,
+    12706,
+    12707,
+    12708,
+    12709,
+    12710,
+    12711,
+    12712,
+    12713,
+    12714,
+    12715,
+    12716,
+    12717,
+    12718,
+    12719,
+    12720,
+    12834,
+    12884,
+    12885,
+    12886,
+    12887,
+    12888,
+    12889,
+    12896,
+    12897,
+    12898,
+    12899,
+    12900,
+    12901,
+    12902,
+    12903,
+    12904,
+    12905,
+    12906,
+    12907,
+    12909,
+    12910,
+    12911,
+    12912,
+    12913
+   ],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": false,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": -1,
+   "rim_turn": null
+  }
+ },
+ {
+  "seed": 730059,
+  "rejected": true
+ },
+ {
+  "seed": 730060,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.7578125,
+  "ring_state": "stand",
+  "elev_true": 12.43803455691851,
+  "elev_fit": 12.826634887474306,
+  "vis_mean": 0.7466038465499878,
+  "restage": false,
+  "fob_mass_g": 53.490247278239394,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.20585939971335512,
+   0.026730982843907555
+  ],
+  "key_dist": 0.34290162116858786,
+  "axis_to_sight_deg": 51.16598392226251,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.1772389216076293,
+  "centre_err_mm": 3.2218850017169913,
+  "axis_err_deg": 0.39943684570057575,
+  "rms_px": 3.0209089355639915,
+  "desk_z_mm": 0.8924189590795315,
+  "coarse_to_fob_com_mm": 8.753289468644402,
+  "px_err": [
+   [
+    3.021164057968313,
+    1.4908909881766497,
+    0.9228667324624885,
+    2.5970788346473377
+   ],
+   [
+    2.4520401434073227,
+    3.435254951006806,
+    2.2949522737385686,
+    1.1321179085852526
+   ],
+   [
+    3.1587399220792025,
+    4.724403608850835,
+    3.891138707728253,
+    1.3542493297670013
+   ],
+   [
+    3.8939627336704747,
+    6.151454332020597,
+    1.7246005370144655,
+    2.650386510317544
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730061,
+  "rejected": true
+ },
+ {
+  "seed": 730062,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730063,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8984375,
+  "ring_state": "stand",
+  "elev_true": 10.695930587844124,
+  "elev_fit": 10.271360101908206,
+  "vis_mean": 0.8795218467712402,
+  "restage": false,
+  "fob_mass_g": 44.07342122250735,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.3047120498759371,
+   -0.030664957104621398
+  ],
+  "key_dist": 0.37700627675408555,
+  "axis_to_sight_deg": 28.263293122033687,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.594730391072306,
+  "centre_err_mm": 3.5847258696831057,
+  "axis_err_deg": 0.6334874941258816,
+  "rms_px": 1.4715622824026597,
+  "desk_z_mm": 0.32217967079174026,
+  "coarse_to_fob_com_mm": 7.454225596772837,
+  "px_err": [
+   [
+    2.4370482306632253,
+    4.140084749371031,
+    1.0142745136849376,
+    1.9395432653644566
+   ],
+   [
+    2.5654188584631648,
+    4.236058577173016,
+    0.6767280830568208,
+    0.9359368780285465
+   ],
+   [
+    2.4997363878664873,
+    1.8133504270548664,
+    0.8883323943494063,
+    1.978098319725593
+   ],
+   [
+    1.2080171588656756,
+    0.9314608503591407,
+    2.4079490476978758,
+    3.401716969389578
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5675,
+    5756,
+    11993,
+    11994,
+    12001,
+    12002,
+    12003,
+    12004,
+    12010,
+    12011,
+    12012,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12023,
+    12024,
+    12025,
+    12026,
+    12027,
+    12028,
+    12029,
+    12030,
+    12031,
+    12032,
+    12033,
+    12040,
+    12041,
+    12042,
+    12043,
+    12044,
+    12045,
+    12046,
+    12047,
+    12048,
+    12057,
+    12058,
+    12059,
+    12060,
+    12061,
+    12062,
+    12063,
+    12064,
+    12075,
+    12076,
+    12172,
+    12197,
+    12198,
+    12210,
+    12211,
+    12212,
+    12213,
+    12214,
+    12215,
+    12216,
+    12217,
+    12222,
+    12223,
+    12224,
+    12225,
+    12226,
+    12227,
+    12228,
+    12229,
+    12230,
+    12231,
+    12239,
+    12240,
+    12241,
+    12242,
+    12243,
+    12244,
+    12245,
+    12373,
+    12374,
+    12375,
+    12385,
+    12386,
+    12387,
+    12388,
+    12389,
+    12390,
+    12391,
+    12392,
+    12393,
+    12394,
+    12397,
+    12398,
+    12399,
+    12400,
+    12401,
+    12402,
+    12403,
+    12404,
+    12405,
+    12503,
+    12548,
+    12549,
+    12550,
+    12551,
+    12552,
+    12553,
+    12554,
+    12555,
+    12556,
+    12559,
+    12560,
+    12561,
+    12562,
+    12563,
+    12564,
+    12565,
+    12566,
+    12742,
+    12749,
+    12750,
+    12751,
+    12752,
+    12753,
+    12754,
+    12755,
+    12756,
+    12764,
+    12906,
+    12941,
+    12942,
+    12943,
+    12944,
+    12945,
+    12946,
+    12947,
+    12948,
+    12949,
+    12950,
+    12951,
+    12952,
+    12953,
+    13131,
+    13132,
+    13133,
+    13134,
+    13135,
+    13321
+   ],
+   "candidate": 11,
+   "rim_turn": [
+    -30,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730064,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.91015625,
+  "ring_state": "stand",
+  "elev_true": 12.403443610000409,
+  "elev_fit": 13.12882764591938,
+  "vis_mean": 0.6057970523834229,
+  "restage": false,
+  "fob_mass_g": 40.29594688836147,
+  "relook_elev": null,
+  "key_xy": [
+   0.3118475365042003,
+   -0.10494020500272859
+  ],
+  "key_dist": 0.3601975529155974,
+  "axis_to_sight_deg": 75.15956629436043,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.812999025851867,
+  "centre_err_mm": 1.9099838638978983,
+  "axis_err_deg": 1.0909273650173645,
+  "rms_px": 0.7438290018571476,
+  "desk_z_mm": 0.18945870189199468,
+  "coarse_to_fob_com_mm": 7.276590697115424,
+  "px_err": [
+   [
+    1.6540401737841268,
+    2.0313562673493073,
+    2.6176291281907376,
+    1.9443951318302557
+   ],
+   [
+    1.811145028907798,
+    0.623309605582194,
+    1.4106441039672901,
+    1.3328348143400446
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 6,
+   "rim_turn": [
+    0,
+    0,
+    -30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 5,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  }
+ },
+ {
+  "seed": 730065,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.87890625,
+  "ring_state": "stand",
+  "elev_true": 0.2100466650311757,
+  "elev_fit": 0.22029594986232942,
+  "vis_mean": 0.9638254642486572,
+  "restage": false,
+  "fob_mass_g": 44.25666003486247,
+  "relook_elev": null,
+  "key_xy": [
+   0.27268748359788686,
+   0.013052610378567746
+  ],
+  "key_dist": 0.31263576667519255,
+  "axis_to_sight_deg": 89.92191518080658,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.4028450801369114,
+  "centre_err_mm": 1.4038584972876484,
+  "axis_err_deg": 0.31361299769486856,
+  "rms_px": 0.6879456376880021,
+  "desk_z_mm": 1.4100129848406613,
+  "coarse_to_fob_com_mm": 8.409730138526742,
+  "px_err": [
+   [
+    0.8469587112967354,
+    2.050235141915006,
+    0.6351138250394949,
+    1.4827897492952093
+   ],
+   [
+    0.3586773765523344,
+    2.4648868754964006,
+    1.2587926253982316,
+    1.632683719703358
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730066,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.7734375,
+  "ring_state": "stand",
+  "elev_true": 11.862902588654254,
+  "elev_fit": 8.855071406716801,
+  "vis_mean": 0.9123130440711975,
+  "restage": false,
+  "fob_mass_g": 49.73283736693439,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.15122004845285578,
+   0.018896564518864217
+  ],
+  "key_dist": 0.23097264648895974,
+  "axis_to_sight_deg": 81.95353745893074,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.3363729822924766,
+  "centre_err_mm": 1.7881221720653093,
+  "axis_err_deg": 3.0469581717448584,
+  "rms_px": 2.6466679127337036,
+  "desk_z_mm": -0.5490688735116891,
+  "coarse_to_fob_com_mm": 6.8505558913731655,
+  "px_err": [
+   [
+    6.643623011981025,
+    5.028349574362641,
+    2.311508623861614,
+    1.8569344401059804
+   ],
+   [
+    5.028152326829364,
+    2.462591260393795,
+    0.662074328359328,
+    1.578280303130535
+   ],
+   [
+    5.970372026130578,
+    5.289645476373476,
+    1.0817479751802874,
+    6.052257783358851
+   ],
+   [
+    3.432662709570988,
+    5.913154999850363,
+    0.6265009017065584,
+    1.685829397216772
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "charuco_paper",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "charuco_paper",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730067,
+  "rejected": true
+ },
+ {
+  "seed": 730068,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8671875,
+  "ring_state": "stand",
+  "elev_true": 14.829658788215102,
+  "elev_fit": 14.815916095162336,
+  "vis_mean": 0.6682028770446777,
+  "restage": false,
+  "fob_mass_g": 40.738729651278646,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.23803620100441727,
+   0.01462263004404213
+  ],
+  "key_dist": 0.3602961510597043,
+  "axis_to_sight_deg": 78.2895039703743,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.8106165019502214,
+  "centre_err_mm": 2.8038426055579304,
+  "axis_err_deg": 0.5094464650930784,
+  "rms_px": 1.1153230091422648,
+  "desk_z_mm": 1.0298395061271077,
+  "coarse_to_fob_com_mm": 7.875372840094043,
+  "px_err": [
+   [
+    0.6645408697729708,
+    2.7498639897347297,
+    2.626303812535958,
+    1.984229801792238
+   ],
+   [
+    1.6129287575864744,
+    3.917935520239039,
+    1.2485671282998714,
+    1.6393169367757459
+   ],
+   [
+    2.2293331700401824,
+    1.9178938027510968,
+    1.6553410064577747,
+    1.6476694723334928
+   ],
+   [
+    2.3891621345170586,
+    0.9689457283106316,
+    2.1951065771003218,
+    1.0325282348645861
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 6,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0.67,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730069,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730070,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.91796875,
+  "ring_state": "stand",
+  "elev_true": 14.735689546533614,
+  "elev_fit": 10.543047467243605,
+  "vis_mean": 0.7427220940589905,
+  "restage": false,
+  "fob_mass_g": 52.06927207093479,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.20164192263099878,
+   -0.029007143145867293
+  ],
+  "key_dist": 0.2854626067461544,
+  "axis_to_sight_deg": 42.613947284148196,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.274026369557024,
+  "centre_err_mm": 1.6880739177776165,
+  "axis_err_deg": 4.24601997780454,
+  "rms_px": 1.9484226475515838,
+  "desk_z_mm": -0.5406323654333491,
+  "coarse_to_fob_com_mm": 5.789029859068547,
+  "px_err": [
+   [
+    4.176493599014572,
+    9.309815330732711,
+    8.535320154151327,
+    4.098479245351578
+   ],
+   [
+    4.773422609801979,
+    4.1193341650692865,
+    3.4880580003988846,
+    2.4089447642625887
+   ],
+   [
+    3.471815041176981,
+    7.418275216073207,
+    6.020412650122242,
+    3.688180749779802
+   ],
+   [
+    5.3069418453457535,
+    3.3419644458234026,
+    2.6596890595874205,
+    2.173656437516157
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 30,
+   "rim_turn": [
+    30,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth",
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [
+    "pen_green"
+   ],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0.33,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730071,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.875,
+  "ring_state": "stand",
+  "elev_true": 0.01260493663537876,
+  "elev_fit": 1.3768270555522473,
+  "vis_mean": 0.6522812843322754,
+  "restage": false,
+  "fob_mass_g": 46.61829279991425,
+  "relook_elev": null,
+  "key_xy": [
+   0.3307959711011272,
+   -0.0804789363766304
+  ],
+  "key_dist": 0.38954926530953216,
+  "axis_to_sight_deg": 59.5894092904961,
+  "ring_behind_fob": true,
+  "top_err_mm": 2.6298957812674946,
+  "centre_err_mm": 2.4135946479912764,
+  "axis_err_deg": 1.5144558241433264,
+  "rms_px": 0.5479582718297139,
+  "desk_z_mm": 0.1066278776286325,
+  "coarse_to_fob_com_mm": 8.561568509821921,
+  "px_err": [
+   [
+    0.648317349410544,
+    0.6123347230834189,
+    0.2704326917868975,
+    1.5988342627946073
+   ],
+   [
+    1.52411721535168,
+    1.9649077671316022,
+    1.7665109066328646,
+    1.1275672068264826
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5523,
+    11709,
+    11710,
+    11711,
+    11712,
+    11713,
+    11714,
+    11715,
+    11716,
+    11717,
+    11800,
+    11802,
+    11803,
+    11804,
+    11805,
+    11807,
+    11808,
+    11809,
+    11810,
+    11811,
+    11812,
+    11813,
+    11814,
+    11816,
+    11817,
+    11818,
+    11819,
+    11820,
+    11821,
+    11822,
+    11823,
+    11824,
+    11825,
+    11826,
+    11827,
+    11828,
+    11829,
+    11830,
+    11831,
+    11832,
+    11833,
+    11834,
+    11835,
+    11836,
+    11837,
+    11838,
+    11839,
+    11840,
+    11841,
+    11842,
+    11843,
+    11844,
+    11846,
+    11847,
+    11848,
+    11849,
+    11850,
+    11851,
+    11852,
+    11853,
+    11854,
+    11855,
+    11856,
+    11857,
+    11858,
+    11859,
+    11860,
+    11861,
+    11862,
+    11863,
+    11864,
+    11865,
+    11866,
+    11867,
+    11868,
+    11869,
+    11870,
+    11871,
+    11872,
+    11873,
+    11874,
+    11875,
+    11876,
+    11877,
+    11878,
+    11879,
+    11880,
+    11881,
+    11882,
+    11883,
+    11884,
+    11962,
+    11963,
+    11964,
+    11965,
+    11966,
+    11967,
+    11968,
+    11969,
+    11970,
+    11975,
+    11976,
+    11985,
+    11986,
+    11987,
+    11988,
+    11989,
+    11990,
+    11991,
+    11994,
+    11995,
+    11996,
+    11997,
+    11998,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007,
+    12015,
+    12016,
+    12017,
+    12018,
+    12019,
+    12020,
+    12021,
+    12022,
+    12027,
+    12028,
+    12029,
+    12030,
+    12031,
+    12032,
+    12033,
+    12034,
+    12035,
+    12036,
+    12037,
+    12038,
+    12039,
+    12040,
+    12041,
+    12042,
+    12043,
+    12044,
+    12045,
+    12046,
+    12047,
+    12048,
+    12049,
+    12050,
+    12051,
+    12052,
+    12053,
+    12054,
+    12055,
+    12056,
+    12057,
+    12058,
+    12059,
+    12060,
+    12061,
+    12062,
+    12063,
+    12064,
+    12065,
+    12066,
+    12067,
+    12068,
+    12069,
+    12070,
+    12071,
+    12072,
+    12073,
+    12074,
+    12076,
+    12077,
+    12078,
+    12079,
+    12080,
+    12081,
+    12082,
+    12083,
+    12084,
+    12175,
+    12176,
+    12177,
+    12178,
+    12179,
+    12184,
+    12185,
+    12186,
+    12187,
+    12188,
+    12189,
+    12190,
+    12191,
+    12192,
+    12193,
+    12194,
+    12195,
+    12196,
+    12197,
+    12208,
+    12253,
+    12254,
+    12264,
+    12265,
+    12266,
+    12267,
+    12268,
+    12269,
+    12270,
+    12271,
+    12272,
+    12273,
+    12277,
+    12278,
+    12279,
+    12280,
+    12281,
+    12282,
+    12283,
+    12284,
+    12285,
+    12286,
+    12287,
+    12288,
+    12289,
+    12290,
+    12291,
+    12390,
+    12391,
+    12392,
+    12393,
+    12394,
+    12395,
+    12396,
+    12397,
+    12405,
+    12406,
+    12407,
+    12408,
+    12409,
+    12410,
+    12411,
+    12412,
+    12413,
+    12414,
+    12415,
+    12416,
+    12417,
+    12418,
+    12425,
+    12426,
+    12427,
+    12428,
+    12429,
+    12430,
+    12431,
+    12432,
+    12606,
+    12607,
+    12608,
+    12609,
+    12610,
+    12611,
+    12612,
+    12613,
+    12614,
+    12615,
+    12616,
+    12617,
+    12618,
+    12619,
+    12628,
+    12629,
+    12630,
+    12631,
+    12632,
+    12633,
+    12634,
+    12635,
+    12636,
+    12637,
+    12638,
+    12639,
+    12640,
+    12641,
+    12642,
+    12643,
+    12644,
+    12645,
+    12646,
+    12647,
+    12648,
+    12800,
+    12801,
+    12802,
+    12803,
+    12804,
+    12805,
+    12817,
+    12818,
+    12819,
+    12820,
+    12821,
+    12822,
+    12823,
+    12824,
+    12825,
+    12826,
+    12827,
+    12828,
+    12829,
+    12830,
+    12831,
+    12832,
+    12833,
+    12834,
+    12835,
+    12840,
+    12841,
+    12842,
+    12843,
+    12844,
+    12845,
+    12846,
+    12847,
+    12848,
+    12849,
+    12850,
+    13008,
+    13009,
+    13010,
+    13011,
+    13012,
+    13013,
+    13014,
+    13015,
+    13016,
+    13030,
+    13031,
+    13032,
+    13033,
+    13034,
+    13035,
+    13036,
+    13037,
+    13038,
+    13039,
+    13040,
+    13041,
+    13042,
+    13043,
+    13044,
+    13045,
+    13046,
+    13047,
+    13048,
+    13051,
+    13052,
+    13202,
+    13203,
+    13204,
+    13205,
+    13206,
+    13207,
+    13210,
+    13211,
+    13212,
+    13223,
+    13224,
+    13225,
+    13226,
+    13227,
+    13228,
+    13229,
+    13230,
+    13231,
+    13232,
+    13233,
+    13234,
+    13235,
+    13236,
+    13237,
+    13394,
+    13395,
+    13396,
+    13397,
+    13398,
+    13412,
+    13413,
+    13414,
+    13415,
+    13416,
+    13417,
+    13418,
+    13419,
+    13420,
+    13421,
+    13581,
+    13582,
+    13583,
+    13584,
+    13599,
+    13600,
+    13601,
+    13602,
+    13603,
+    13604,
+    13756,
+    13757,
+    13780,
+    13781,
+    13782,
+    13783,
+    13784,
+    13785,
+    13786,
+    13787,
+    13788,
+    13789,
+    13938,
+    13939,
+    13940,
+    13941,
+    13942,
+    13943,
+    14097,
+    14098,
+    14099
+   ],
+   "candidate": 6,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  }
+ },
+ {
+  "seed": 730072,
+  "rejected": true
+ },
+ {
+  "seed": 730073,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730074,
+  "rejected": true
+ },
+ {
+  "seed": 730075,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.90625,
+  "ring_state": "stand",
+  "elev_true": 1.0727501178449217,
+  "elev_fit": 0.7877515498517983,
+  "vis_mean": 0.9630638360977173,
+  "restage": false,
+  "fob_mass_g": 38.66863651917506,
+  "relook_elev": null,
+  "key_xy": [
+   0.2951012745181298,
+   -0.018978914203783736
+  ],
+  "key_dist": 0.34165627504587187,
+  "axis_to_sight_deg": 7.662697695174947,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.1099946412259243,
+  "centre_err_mm": 2.1259831321655396,
+  "axis_err_deg": 0.4962952141890884,
+  "rms_px": 0.5367117210730384,
+  "desk_z_mm": -1.1953982145656308,
+  "coarse_to_fob_com_mm": 6.479824844005187,
+  "px_err": [
+   [
+    1.0982388907607399,
+    1.2335802441212056,
+    0.849915656917223,
+    0.6205111207981122
+   ],
+   [
+    1.0828903573520057,
+    1.142866371437372,
+    0.4948422074433976,
+    0.982397176789878
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5566,
+    5567,
+    5644,
+    12002,
+    12184
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730076,
+  "rejected": true
+ },
+ {
+  "seed": 730077,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.72265625,
+  "ring_state": "stand",
+  "elev_true": 0.8646203541199541,
+  "elev_fit": 0.9695031620130092,
+  "vis_mean": 0.9336205124855042,
+  "restage": false,
+  "fob_mass_g": 50.91822232530275,
+  "relook_elev": null,
+  "key_xy": [
+   0.2911835133819368,
+   0.004486542856332161
+  ],
+  "key_dist": 0.3674598402988124,
+  "axis_to_sight_deg": 1.231058091904946,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.4941796352753647,
+  "centre_err_mm": 3.4982093260752785,
+  "axis_err_deg": 0.8522456055078426,
+  "rms_px": 0.5311931849221132,
+  "desk_z_mm": 0.9734954703171046,
+  "coarse_to_fob_com_mm": 7.987573302685599,
+  "px_err": [
+   [
+    1.9622662946322,
+    1.4399934850128782,
+    1.429172174669396,
+    1.6796779652434413
+   ],
+   [
+    0.9776535327912119,
+    1.2156301433730505,
+    0.532585629351928,
+    0.583245979774666
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [],
+   "crowded": [
+    5706,
+    5782,
+    11834,
+    11835,
+    11911,
+    11912,
+    11913,
+    11914,
+    11915,
+    11916,
+    11917,
+    11918,
+    11919,
+    11920,
+    11921,
+    11922,
+    11998,
+    11999,
+    12000,
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007,
+    12008,
+    12009,
+    12010,
+    12011,
+    12012,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12019,
+    12020,
+    12021,
+    12022,
+    12023,
+    12024,
+    12025,
+    12026,
+    12027,
+    12028,
+    12029,
+    12030,
+    12031,
+    12032,
+    12033,
+    12034,
+    12035,
+    12036,
+    12037,
+    12038,
+    12039,
+    12040,
+    12041,
+    12042,
+    12043,
+    12044,
+    12045,
+    12046,
+    12047,
+    12048,
+    12126,
+    12127,
+    12128,
+    12129,
+    12130,
+    12131,
+    12134,
+    12135,
+    12136,
+    12137,
+    12138,
+    12139,
+    12140,
+    12141,
+    12142,
+    12143,
+    12144,
+    12147,
+    12148,
+    12149,
+    12151,
+    12152,
+    12153,
+    12154,
+    12155,
+    12156,
+    12157,
+    12158,
+    12159,
+    12160,
+    12161,
+    12162,
+    12163,
+    12164,
+    12165,
+    12166,
+    12167,
+    12168,
+    12169,
+    12170,
+    12171,
+    12172,
+    12173,
+    12174,
+    12175,
+    12176,
+    12177,
+    12178,
+    12179,
+    12180,
+    12181,
+    12182,
+    12183,
+    12184,
+    12185,
+    12186,
+    12187,
+    12188,
+    12189,
+    12190,
+    12191,
+    12192,
+    12193,
+    12194,
+    12195,
+    12196,
+    12197,
+    12198,
+    12199,
+    12200,
+    12201,
+    12202,
+    12203,
+    12204,
+    12205,
+    12206,
+    12207,
+    12208,
+    12209,
+    12210,
+    12211,
+    12212,
+    12213,
+    12214,
+    12215,
+    12217,
+    12218,
+    12219,
+    12220,
+    12221,
+    12222,
+    12223,
+    12224,
+    12225,
+    12226,
+    12227,
+    12228,
+    12229,
+    12230,
+    12231,
+    12232,
+    12233,
+    12234,
+    12235,
+    12236,
+    12237,
+    12238,
+    12239,
+    12240,
+    12241,
+    12242,
+    12243,
+    12244,
+    12245,
+    12246,
+    12247,
+    12248,
+    12249,
+    12250,
+    12251,
+    12252,
+    12253,
+    12254,
+    12255,
+    12256,
+    12257,
+    12258,
+    12355,
+    12356,
+    12357,
+    12358,
+    12359,
+    12369,
+    12370,
+    12371,
+    12372,
+    12373,
+    12386,
+    12387,
+    12428,
+    12429,
+    12430,
+    12431,
+    12440,
+    12441,
+    12442,
+    12443,
+    12444,
+    12445,
+    12446,
+    12447,
+    12448,
+    12449,
+    12450,
+    12451,
+    12452,
+    12453,
+    12454,
+    12455,
+    12456,
+    12457,
+    12458,
+    12459,
+    12460,
+    12461,
+    12462,
+    12463,
+    12464,
+    12465,
+    12466,
+    12467,
+    12468,
+    12469,
+    12470,
+    12471,
+    12472,
+    12473,
+    12474,
+    12475,
+    12476,
+    12477,
+    12639,
+    12648,
+    12649,
+    12650,
+    12651,
+    12652,
+    12653,
+    12654,
+    12655,
+    12656,
+    12657,
+    12658,
+    12659,
+    12660,
+    12661,
+    12662,
+    12663,
+    12664,
+    12665,
+    12666,
+    12667,
+    12668,
+    12669,
+    12670,
+    12671,
+    12672,
+    12673,
+    12674,
+    12675,
+    12676,
+    12677,
+    12678,
+    12679,
+    12680,
+    12681,
+    12682,
+    12683,
+    12684,
+    12843,
+    12844,
+    12850,
+    12851,
+    12852,
+    12853,
+    12854,
+    12855,
+    12856,
+    12857,
+    12858,
+    12859,
+    12860,
+    12861,
+    12862,
+    12863,
+    12864,
+    12865,
+    12866,
+    12867,
+    12868,
+    12869,
+    12870,
+    12871,
+    12872,
+    12873,
+    12874,
+    12875,
+    12876,
+    12877,
+    12878,
+    12879,
+    13047,
+    13048,
+    13049,
+    13050,
+    13051,
+    13052,
+    13053,
+    13054,
+    13055,
+    13056,
+    13057,
+    13058,
+    13059,
+    13060,
+    13061,
+    13062,
+    13063,
+    13064,
+    13065,
+    13066,
+    13067,
+    13068,
+    13069,
+    13070,
+    13071,
+    13072,
+    13073,
+    13074,
+    13075,
+    13076,
+    13077,
+    13078,
+    13079,
+    13080,
+    13081,
+    13239,
+    13240,
+    13241,
+    13242,
+    13243,
+    13244,
+    13245,
+    13246,
+    13247,
+    13248,
+    13249,
+    13250,
+    13251,
+    13252,
+    13253,
+    13254,
+    13255,
+    13256,
+    13257,
+    13258,
+    13259,
+    13260,
+    13261,
+    13262,
+    13263,
+    13264,
+    13432,
+    13433,
+    13434,
+    13435,
+    13436,
+    13437,
+    13438,
+    13439,
+    13440,
+    13441,
+    13442,
+    13443,
+    13444,
+    13445,
+    13446,
+    13447,
+    13448,
+    13449,
+    13450,
+    13451,
+    13452,
+    13453,
+    13454,
+    13455,
+    13456,
+    13457,
+    13458,
+    13614,
+    13615,
+    13616,
+    13617,
+    13618,
+    13619,
+    13620,
+    13621,
+    13622,
+    13623,
+    13624,
+    13625,
+    13626,
+    13627,
+    13628,
+    13629,
+    13630,
+    13631,
+    13632,
+    13633,
+    13634,
+    13635,
+    13636,
+    13792,
+    13793,
+    13794,
+    13795,
+    13796,
+    13797,
+    13798,
+    13799,
+    13800,
+    13801,
+    13802,
+    13803,
+    13804,
+    13805,
+    13806,
+    13807,
+    13808,
+    13809,
+    13810,
+    13811,
+    13812,
+    13813,
+    13962,
+    13963,
+    13964,
+    13965,
+    13966,
+    13967,
+    13968,
+    13969,
+    13970,
+    13974,
+    13975,
+    13976,
+    13977,
+    13978,
+    13979,
+    13980,
+    13981,
+    13982,
+    13983,
+    13984
+   ],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730078,
+  "rejected": true
+ },
+ {
+  "seed": 730079,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.8515625,
+  "ring_state": "stand",
+  "elev_true": 5.542973694169049,
+  "elev_fit": 5.928964933334264,
+  "vis_mean": 0.9525641202926636,
+  "restage": false,
+  "fob_mass_g": 51.74925947746416,
+  "relook_elev": null,
+  "key_xy": [
+   0.3136892840092826,
+   -0.08604405611880073
+  ],
+  "key_dist": 0.3358357342370043,
+  "axis_to_sight_deg": 18.493191004985253,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.9995674479204488,
+  "centre_err_mm": 2.075576586256067,
+  "axis_err_deg": 1.2014881054238808,
+  "rms_px": 0.7525252633935304,
+  "desk_z_mm": 0.7862307599019558,
+  "coarse_to_fob_com_mm": 7.884530469445867,
+  "px_err": [
+   [
+    1.1805663867801648,
+    1.4994558739451431,
+    1.8247299303069904,
+    1.7516409132847868
+   ],
+   [
+    2.0809958775134554,
+    1.1020295372502107,
+    1.502567820535242,
+    0.22765627213036108
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5460,
+    5539,
+    12336,
+    12337,
+    12338,
+    12533,
+    12534,
+    12535,
+    12560,
+    12561,
+    12562,
+    12563,
+    12741,
+    12742,
+    12743,
+    12744,
+    12745,
+    12746,
+    12775,
+    12776,
+    12943,
+    12944,
+    12945,
+    12946,
+    12947,
+    12948,
+    12949,
+    13138,
+    13139,
+    13140,
+    13141,
+    13142,
+    13143,
+    13144,
+    13325,
+    13326,
+    13327,
+    13328,
+    13329
+   ],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  }
+ },
+ {
+  "seed": 730080,
+  "rejected": true
+ },
+ {
+  "seed": 730081,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.73046875,
+  "ring_state": "stand",
+  "elev_true": 8.940418418908392,
+  "elev_fit": 5.368778891511408,
+  "vis_mean": 0.8302478194236755,
+  "restage": false,
+  "fob_mass_g": 40.106928695978134,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.18971886293080187,
+   0.03625187405255013
+  ],
+  "key_dist": 0.27725742529713915,
+  "axis_to_sight_deg": 34.338602645624036,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.3982567394574517,
+  "centre_err_mm": 2.0214551228825357,
+  "axis_err_deg": 4.509509482525606,
+  "rms_px": 2.8560529114169273,
+  "desk_z_mm": -1.5196316658915567,
+  "coarse_to_fob_com_mm": 11.536106041723027,
+  "px_err": [
+   [
+    1.2389246952469475,
+    0.9057835257165956,
+    1.4795920776110694,
+    1.4726963579403995
+   ],
+   [
+    4.499311675261706,
+    4.4584058459506135,
+    1.6048429865278446,
+    0.9775379976366723
+   ],
+   [
+    5.605143782263877,
+    4.455825255115611,
+    3.166556437784003,
+    3.386640598152632
+   ],
+   [
+    3.7352780878987955,
+    2.1219696818196008,
+    2.0280198610291236,
+    1.9565440450831284
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  }
+ },
+ {
+  "seed": 730082,
+  "rejected": true
+ },
+ {
+  "seed": 730083,
+  "rejected": true
+ },
+ {
+  "seed": 730084,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.89453125,
+  "ring_state": "stand",
+  "elev_true": 14.32388661937855,
+  "elev_fit": 15.132260605619559,
+  "vis_mean": 0.7522050738334656,
+  "restage": false,
+  "fob_mass_g": 47.26840435060853,
+  "relook_elev": null,
+  "key_xy": [
+   0.3059118300530693,
+   -0.12040210743200107
+  ],
+  "key_dist": 0.34656132526668937,
+  "axis_to_sight_deg": 65.8540566257497,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.2431942806669103,
+  "centre_err_mm": 1.4015043483906484,
+  "axis_err_deg": 0.8954787683786444,
+  "rms_px": 0.7605126290802339,
+  "desk_z_mm": 0.14055395388874678,
+  "coarse_to_fob_com_mm": 6.926764623194534,
+  "px_err": [
+   [
+    0.42017988476770324,
+    2.052859305388314,
+    0.8431217763443646,
+    0.8204088508239522
+   ],
+   [
+    0.7662142912259928,
+    2.1197098956724783,
+    0.7800200158709106,
+    0.7730265135294742
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 4,
+   "rim_turn": [
+    0,
+    0,
+    30
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 1,
+   "rim_turn": [
+    0,
+    0.67,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730085,
+  "rejected": true
+ },
+ {
+  "seed": 730086,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.890625,
+  "ring_state": "stand",
+  "elev_true": 0.014500506801940555,
+  "elev_fit": 0.6488383571650366,
+  "vis_mean": 0.71927809715271,
+  "restage": false,
+  "fob_mass_g": 35.0455732500908,
+  "relook_elev": null,
+  "key_xy": [
+   0.3262164183639494,
+   -0.1134220372826457
+  ],
+  "key_dist": 0.36615099895154846,
+  "axis_to_sight_deg": 65.06978455057104,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.1385656502755475,
+  "centre_err_mm": 3.2288733726703702,
+  "axis_err_deg": 0.7995640170852919,
+  "rms_px": 0.8848186659147026,
+  "desk_z_mm": -0.6759386358315798,
+  "coarse_to_fob_com_mm": 7.432788862677056,
+  "px_err": [
+   [
+    1.7862100736009539,
+    3.1937881425837653,
+    0.6605674336347068,
+    2.771293937203918
+   ],
+   [
+    2.159536627579349,
+    1.0168762245936238,
+    0.6749135013483172,
+    0.5017377624021504
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 3,
+   "rim_turn": [
+    0,
+    0,
+    -15
+   ]
+  }
+ },
+ {
+  "seed": 730087,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.61328125,
+  "ring_state": "stand",
+  "elev_true": 8.658600428071084,
+  "elev_fit": 9.063736496348069,
+  "vis_mean": 0.7962915301322937,
+  "restage": false,
+  "fob_mass_g": 48.59305288915712,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.31893418415962765,
+   -0.1327552771345847
+  ],
+  "key_dist": 0.31769193124364153,
+  "axis_to_sight_deg": 0.836390549546188,
+  "ring_behind_fob": false,
+  "top_err_mm": 2.322557331831552,
+  "centre_err_mm": 2.4081123179736377,
+  "axis_err_deg": 2.89205108397505,
+  "rms_px": 1.9843263424562232,
+  "desk_z_mm": 1.1025842636296412,
+  "coarse_to_fob_com_mm": 9.37293102964445,
+  "px_err": [
+   [
+    3.874998500911988,
+    2.437364378200635,
+    2.446013291041016,
+    5.1093128000501515
+   ],
+   [
+    4.031024141792816,
+    1.4835134585302254,
+    4.0632613015286845,
+    4.006385508431108
+   ],
+   [
+    5.2231886031043615,
+    3.537326335661577,
+    0.04018540194100488,
+    5.879501214653939
+   ],
+   [
+    2.6838068971427553,
+    4.773125942450498,
+    3.238015486404844,
+    3.060709976596077
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5391,
+    5471,
+    10580,
+    10581,
+    10583,
+    10685,
+    11461,
+    11542,
+    11543,
+    11544,
+    11547,
+    11550,
+    11652,
+    11653,
+    11654,
+    11655,
+    11657,
+    11663,
+    11674,
+    11675,
+    11842,
+    11843,
+    11844,
+    11852,
+    11853,
+    11854,
+    11855,
+    11856,
+    11857,
+    11867,
+    11868,
+    12055,
+    12056,
+    12057,
+    12058,
+    12059,
+    12066,
+    12067,
+    12068,
+    12069,
+    12070,
+    12071,
+    12072,
+    12073,
+    12085,
+    12086,
+    12270,
+    12274,
+    12275,
+    12276,
+    12277,
+    12278,
+    12279,
+    12280,
+    12281,
+    12282,
+    12283,
+    12284,
+    12303,
+    12304,
+    12476,
+    12477,
+    12478,
+    12479,
+    12480,
+    12481,
+    12482,
+    12483,
+    12484,
+    12496,
+    12497,
+    12498,
+    12499,
+    12500,
+    12501,
+    12502
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    -30,
+    1,
+    0
+   ]
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": false,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": -1,
+   "rim_turn": null
+  }
+ },
+ {
+  "seed": 730088,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730089,
+  "rejected": true
+ },
+ {
+  "seed": 730090,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.85546875,
+  "ring_state": "stand",
+  "elev_true": 2.287703907353907,
+  "elev_fit": 1.7059327377254734,
+  "vis_mean": 0.8021580576896667,
+  "restage": false,
+  "fob_mass_g": 50.21001066698468,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.32853214304882605,
+   -0.14582986508144125
+  ],
+  "key_dist": 0.3681727912998955,
+  "axis_to_sight_deg": 82.45974806384372,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.6408347296384755,
+  "centre_err_mm": 1.7281584974776412,
+  "axis_err_deg": 0.6023218179539105,
+  "rms_px": 0.8657530227974083,
+  "desk_z_mm": 2.395115544868676,
+  "coarse_to_fob_com_mm": 9.407778193961727,
+  "px_err": [
+   [
+    1.972443404756186,
+    0.7630532940963495,
+    2.14470937804173,
+    0.40327802224334736
+   ],
+   [
+    2.6121031359528986,
+    1.6866812412009846,
+    1.5121268835685768,
+    0.750267447413722
+   ],
+   [
+    1.4973617820390541,
+    0.5994951766121984,
+    1.5142171519411032,
+    0.6592990794039715
+   ],
+   [
+    0.48465668256038513,
+    1.0788031490040688,
+    0.7441194906458204,
+    0.5502860920943238
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730091,
+  "rejected": true
+ },
+ {
+  "seed": 730092,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.92578125,
+  "ring_state": "stand",
+  "elev_true": 13.387556753486244,
+  "elev_fit": 11.88509617967982,
+  "vis_mean": 0.8264291882514954,
+  "restage": false,
+  "fob_mass_g": 41.66643378432382,
+  "relook_elev": [
+   0.12,
+   65
+  ],
+  "key_xy": [
+   0.21262397502161018,
+   -0.024555556313299927
+  ],
+  "key_dist": 0.24230803907857823,
+  "axis_to_sight_deg": 85.27460874993746,
+  "ring_behind_fob": false,
+  "top_err_mm": 1.454762844194413,
+  "centre_err_mm": 1.2002953023321512,
+  "axis_err_deg": 1.5126919729991621,
+  "rms_px": 2.458685614908902,
+  "desk_z_mm": -0.674276798803061,
+  "coarse_to_fob_com_mm": 8.518874591439195,
+  "px_err": [
+   [
+    2.6425526206075522,
+    1.6353979448786593,
+    0.9858417356118712,
+    3.087062648645534
+   ],
+   [
+    3.7921048248755462,
+    2.6028272248258526,
+    2.672360275092463,
+    3.359908569395774
+   ],
+   [
+    5.0996341629225,
+    7.346730181814042,
+    2.1839142119825428,
+    2.094580861778489
+   ],
+   [
+    2.151141641336539,
+    4.72875226953816,
+    1.9542686779743363,
+    6.289193683675842
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730093,
+  "rejected": false,
+  "look_unreachable": true
+ },
+ {
+  "seed": 730094,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.9140625,
+  "ring_state": "stand",
+  "elev_true": 8.792619134518354,
+  "elev_fit": 8.479674919544895,
+  "vis_mean": 0.9349008798599243,
+  "restage": false,
+  "fob_mass_g": 49.89697886910419,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.3089535459856789,
+   -0.13851160637773538
+  ],
+  "key_dist": 0.32618825976919835,
+  "axis_to_sight_deg": 4.271943763007879,
+  "ring_behind_fob": true,
+  "top_err_mm": 3.064536206908303,
+  "centre_err_mm": 2.994470008150758,
+  "axis_err_deg": 1.8340176988972312,
+  "rms_px": 1.2651344636299633,
+  "desk_z_mm": -0.2944944886779542,
+  "coarse_to_fob_com_mm": 6.584870906044975,
+  "px_err": [
+   [
+    3.4289858835759994,
+    3.325889480933571,
+    2.004289067365914,
+    1.4327984962036358
+   ],
+   [
+    1.2217796352758161,
+    2.361216396105406,
+    1.3786538231512389,
+    2.2082581587855885
+   ],
+   [
+    2.0306251172811574,
+    3.8486916032654843,
+    1.0283764899480736,
+    1.385122834587183
+   ],
+   [
+    0.5195797079956106,
+    1.1838556262457944,
+    0.36290890301196377,
+    1.1354909423225188
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": false,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [],
+   "crowded": [],
+   "candidate": -1,
+   "rim_turn": null
+  },
+  "privileged": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    30,
+    1,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730095,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.63671875,
+  "ring_state": "stand",
+  "elev_true": 0.4013002561951272,
+  "elev_fit": 0.35069383263186815,
+  "vis_mean": 0.9548995494842529,
+  "restage": false,
+  "fob_mass_g": 43.41894273888199,
+  "relook_elev": [
+   0.15,
+   55
+  ],
+  "key_xy": [
+   0.19261837010237534,
+   0.0482252351164623
+  ],
+  "key_dist": 0.3191160818594002,
+  "axis_to_sight_deg": 20.11375169774269,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.0933991664843998,
+  "centre_err_mm": 0.9575703232079326,
+  "axis_err_deg": 0.8431016646799482,
+  "rms_px": 1.4602211547938893,
+  "desk_z_mm": 0.5064065491071493,
+  "coarse_to_fob_com_mm": 8.506865769912924,
+  "px_err": [
+   [
+    6.272454707826356,
+    2.04452121091828,
+    3.2389899221059197,
+    0.39791109091599663
+   ],
+   [
+    0.05669794166570539,
+    0.852418814252932,
+    1.448907800776616,
+    0.9402301633236931
+   ],
+   [
+    2.925073518678476,
+    2.3021415528868197,
+    1.0026906110664306,
+    1.6424818804428938
+   ],
+   [
+    0.4510831055919419,
+    1.940961188968134,
+    1.5014616423585616,
+    1.5176768166665198
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730096,
+  "rejected": false,
+  "look_elev": [
+   0.12,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.828125,
+  "ring_state": "stand",
+  "elev_true": 4.935750307732736,
+  "elev_fit": 3.6115870587460894,
+  "vis_mean": 0.8832221031188965,
+  "restage": false,
+  "fob_mass_g": 43.861668400219585,
+  "relook_elev": [
+   0.12,
+   55
+  ],
+  "key_xy": [
+   0.1885391125139867,
+   0.01567481559973431
+  ],
+  "key_dist": 0.32417508044608856,
+  "axis_to_sight_deg": 87.85367198397246,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.6262974356119257,
+  "centre_err_mm": 1.5352282375631523,
+  "axis_err_deg": 1.9554758239814058,
+  "rms_px": 1.367451518000231,
+  "desk_z_mm": 2.2269623459840444,
+  "coarse_to_fob_com_mm": 9.398922977546574,
+  "px_err": [
+   [
+    2.8095936137068285,
+    1.894500590228605,
+    3.4591870852893813,
+    2.418536380936818
+   ],
+   [
+    4.767123170569156,
+    2.0634228608377643,
+    2.2253754794577403,
+    1.179777666638819
+   ],
+   [
+    1.6578756265392285,
+    1.2511811419970518,
+    2.02163533468648,
+    1.8111862243974683
+   ],
+   [
+    1.678428309938675,
+    1.899618285444985,
+    0.1939836717049702,
+    0.9435690641280539
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 2,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "pen_blue",
+    "pen_gray",
+    "pen_green"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730097,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   55
+  ],
+  "truth_free": true,
+  "sam_score": 0.859375,
+  "ring_state": "stand",
+  "elev_true": 16.230463376869686,
+  "elev_fit": 15.810640881530247,
+  "vis_mean": 0.9219709038734436,
+  "restage": false,
+  "fob_mass_g": 52.50745051943738,
+  "relook_elev": null,
+  "key_xy": [
+   0.25834030044547085,
+   -0.06410502100500755
+  ],
+  "key_dist": 0.2679515727293408,
+  "axis_to_sight_deg": 23.484965520472322,
+  "ring_behind_fob": false,
+  "top_err_mm": 0.5780469275533433,
+  "centre_err_mm": 0.6263405045164305,
+  "axis_err_deg": 1.3620712102839334,
+  "rms_px": 0.8672044760127541,
+  "desk_z_mm": 0.9412139284845584,
+  "coarse_to_fob_com_mm": 8.3176654411301,
+  "px_err": [
+   [
+    1.3280419618579498,
+    1.4687596332070727,
+    0.41484774598200247,
+    0.9298731740687315
+   ],
+   [
+    0.19947141330628276,
+    1.3467125970880032,
+    1.866245998432929,
+    1.989661482507399
+   ]
+  ],
+  "perceived": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0.67,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0.67,
+    0
+   ]
+  }
+ },
+ {
+  "seed": 730098,
+  "rejected": false,
+  "look_elev": [
+   0.15,
+   45
+  ],
+  "truth_free": true,
+  "sam_score": 0.91015625,
+  "ring_state": "stand",
+  "elev_true": 3.1237446276587204,
+  "elev_fit": 2.37562913674045,
+  "vis_mean": 0.9595924615859985,
+  "restage": false,
+  "fob_mass_g": 44.33533121258479,
+  "relook_elev": null,
+  "key_xy": [
+   0.3260939785486586,
+   -0.06755783081102548
+  ],
+  "key_dist": 0.35408579682594854,
+  "axis_to_sight_deg": 18.307146912230454,
+  "ring_behind_fob": true,
+  "top_err_mm": 1.7872651087995644,
+  "centre_err_mm": 1.6918493760246396,
+  "axis_err_deg": 0.8076850043146322,
+  "rms_px": 0.4843250501674003,
+  "desk_z_mm": 1.3763945456320248,
+  "coarse_to_fob_com_mm": 8.47778011542124,
+  "px_err": [
+   [
+    1.134460269250595,
+    1.186735235059951,
+    0.5803215933696407,
+    0.6483373870660376
+   ],
+   [
+    0.857759594941727,
+    1.5746833256394535,
+    1.1880081408718033,
+    0.6702967828484651
+   ]
+  ],
+  "perceived": {
+   "success": false,
+   "success_top": false,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    5495,
+    5571,
+    11736,
+    11737,
+    11930,
+    11932,
+    11939,
+    11940,
+    12143,
+    12144,
+    12145,
+    12146,
+    12147,
+    12148,
+    12149,
+    12150,
+    12153,
+    12154,
+    12155,
+    12156,
+    12157,
+    12158,
+    12163,
+    12164,
+    12165,
+    12166,
+    12342,
+    12343,
+    12344,
+    12345,
+    12348,
+    12349,
+    12350,
+    12351,
+    12352,
+    12353,
+    12354,
+    12355,
+    12356,
+    12357,
+    12363,
+    12364,
+    12365,
+    12366,
+    12367,
+    12368,
+    12369,
+    12370,
+    12535,
+    12536,
+    12537,
+    12538,
+    12539,
+    12540,
+    12541,
+    12542,
+    12544,
+    12545,
+    12546,
+    12547,
+    12548,
+    12549,
+    12550,
+    12551,
+    12552,
+    12553,
+    12554,
+    12557,
+    12558,
+    12559,
+    12560,
+    12561,
+    12576,
+    12577,
+    12578,
+    12579,
+    12749,
+    12750,
+    12751,
+    12752,
+    12753,
+    12754,
+    12755,
+    12757,
+    12758,
+    12759,
+    12760,
+    12761,
+    12762,
+    12763,
+    12764,
+    12771,
+    12772,
+    12773,
+    12774,
+    12775,
+    12776,
+    12777,
+    12778,
+    12779,
+    12944,
+    12945,
+    12946,
+    12949,
+    12950,
+    12951,
+    12952,
+    12953,
+    12954,
+    12955,
+    12956,
+    12957,
+    12958,
+    12960,
+    12961,
+    12962,
+    12963,
+    12979,
+    12980,
+    12981,
+    12982,
+    12983,
+    13134,
+    13135,
+    13136,
+    13137,
+    13138,
+    13139,
+    13140,
+    13141,
+    13144,
+    13145,
+    13146,
+    13147,
+    13148,
+    13149,
+    13150,
+    13151,
+    13152,
+    13153,
+    13154,
+    13155,
+    13156,
+    13158,
+    13159,
+    13160,
+    13179,
+    13340,
+    13341,
+    13342,
+    13343,
+    13344,
+    13345,
+    13346,
+    13350,
+    13351,
+    13352,
+    13353,
+    13354,
+    13355,
+    13356,
+    13357,
+    13358,
+    13359,
+    13360,
+    13361,
+    13362,
+    13524,
+    13525,
+    13526,
+    13533,
+    13534,
+    13535,
+    13536,
+    13537,
+    13538,
+    13539,
+    13540,
+    13541,
+    13542,
+    13543,
+    13544,
+    13545,
+    13546,
+    13675,
+    13676,
+    13683,
+    13684,
+    13685,
+    13686,
+    13687,
+    13688,
+    13689,
+    13690,
+    13691,
+    13692,
+    13693,
+    13694,
+    13695,
+    13696,
+    13697,
+    13848,
+    13849,
+    13850,
+    13851,
+    13852,
+    13853,
+    13854,
+    13855,
+    13856,
+    13857,
+    13858,
+    13859,
+    13878,
+    13879,
+    13880,
+    13881,
+    14005,
+    14006,
+    14007,
+    14008,
+    14009,
+    14010,
+    14011,
+    14030,
+    14031,
+    14032,
+    14033,
+    14034,
+    14035,
+    14036,
+    14037
+   ],
+   "candidate": 6,
+   "rim_turn": [
+    30,
+    0,
+    0
+   ]
+  },
+  "privileged": {
+   "success": true,
+   "success_top": true,
+   "planned": true,
+   "abstain": false,
+   "finger_desk_steps": 0,
+   "robot_hit": [
+    "tumbler"
+   ],
+   "key_touched": [
+    "lens_cloth"
+   ],
+   "crowded": [
+    "tumbler"
+   ],
+   "candidate": 0,
+   "rim_turn": [
+    0,
+    0,
+    15
+   ]
+  }
+ },
+ {
+  "seed": 730099,
+  "rejected": true
+ }
+]
