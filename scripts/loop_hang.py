@@ -157,26 +157,37 @@ def plan_hang(m, d, arm, hook, P_hand, body_hand, lifts, ins=None, sign=None, ho
                 rise=rise, slide=slide, q_m=q_m, q_h=q_h, back=back)
 
 
+def carry(m, d, arm, q, plan, grip, lost):
+    """plan's lift, slide aside and carry to the insertion's start (replan_here's plans: the turn there), from
+    joint config q. lost collects the first phase after which the wire is off the TCP (diagnostic, truth)."""
+    check = lambda phase: lost or (wire_dist(m, d, arm.tcp()[0]) > 0.008 and lost.append(phase))
+    if len(plan["rise"]) > 1:
+        q = arm.move(plan["rise"], 1.5, grip)
+        arm.hold(q, 0.5, grip)
+    check("rise")
+    if plan["aside"]:
+        q = arm.move(plan["slide"], 1.5, grip)
+        check("aside")
+    if "turn" in plan:
+        q = arm.move(plan["turn"], 1.5, grip)
+    else:
+        q = arm.move(np.array([q, plan["q_m"], plan["q_h"]]), 6.0, grip)
+    check("carry")
+    return q
+
+
 def run_hang(m, d, arm, hook, q, plan, grip, hung_test=None, log=lambda s: None):
     """Run plan_hang's plan from joint config q (the held state it was planned from): lift, carry, thread the hook
     through the loop, let go, back out, home."""
     y = -0.016 - 0.043 * (hook - 1)
     hung_test = hung_test or (lambda m, d: hung(m, d, y, False))
-    o, k, Rh, way, rise, slide = plan["o"], plan["k"], plan["Rh"], plan["way"], plan["rise"], plan["slide"]
+    o, k, Rh, way = plan["o"], plan["k"], plan["Rh"], plan["way"]
     log(f"hang plan: axis sign {plan['sign']:+d}, {'slide aside, ' if plan['aside'] else ''}body "
         f"{plan['body_z'] * 1e3:.0f} mm below the pinch, near {plan['near']}")
     lost = []
     check = lambda phase: lost or (wire_dist(m, d, arm.tcp()[0]) > 0.008 and lost.append(phase))
-    if len(rise) > 1:
-        q = arm.move(rise, 1.5, grip)
-        arm.hold(q, 0.5, grip)
-    check("rise")
-    if plan["aside"]:
-        q = arm.move(slide, 1.5, grip)
-        check("aside")
     tcp_of = lambda pc: pc - Rh @ o
-    q = arm.move(np.array([q, plan["q_m"], plan["q_h"]]), 6.0, grip)
-    check("carry")
+    q = carry(m, d, arm, q, plan, grip, lost)
     p, R = arm.tcp()                                              # the loop in the hand now (diagnostic, truth)
     o_now, k_now, _ = loop_geometry(loop_in_hand(loop_points(m, d)[0], p, R))
     drift = (float(np.linalg.norm(o_now - o) * 1e3), float(np.degrees(np.arccos(min(1.0, abs(k_now @ k))))))
@@ -200,7 +211,7 @@ def run_hang(m, d, arm, hook, q, plan, grip, hung_test=None, log=lambda s: None)
     arm.hold(q, 3.0, OPEN)                                        # 5 s at home: hung, and threaded() (any loop pose)
     return {"carried": bool(carried), "placed": bool(placed), "after": bool(after), "after_thr": bool(thr),
             "home5": bool(hung_test(m, d)), "home5_thr": bool(threaded(m, d, hook)), "sign": plan["sign"],
-            "aside": plan["aside"], "rise": len(rise) > 1, "body_side_mm": round(float(plan["f"]) * 1e3, 1),
+            "aside": plan["aside"], "rise": len(plan["rise"]) > 1, "body_side_mm": round(float(plan["f"]) * 1e3, 1),
             "body_up": plan["up"], "lost": lost[0] if lost else None, "drift_mm_deg": [round(drift[0], 1), round(drift[1], 1)],
             "body_dz_mm": body_dz, "near": plan["near"], "body_below_mm": round(float(-plan["body_z"]) * 1e3, 1),
             "target_mm": (o * 1e3).round(1).tolist(), "loop_c": ring_frame(m, d)[0].round(4).tolist()}
@@ -215,11 +226,43 @@ def hang_held(m, d, arm, hook, q, P_hand, body_hand, desk_z, grip, hooks=None, h
     return run_hang(m, d, arm, hook, q, plan, grip, hung_test, log)
 
 
-def choose_insertion(m, d, arm, hook, P_hand, body_hand, lifts, scorer=None, n=48, seed=0, max_plans=24, hooks=None):
+def replan_here(m, d, arm, hook, q, P_hand, body_hand, ins=None, sign=None, hooks=None):
+    """plan_hang's plan for the loop as re-measured at the hook (inhand_fit.py), from joint config q where a carry
+    ended (at its insertion's start): the hand turns along a straight TCP line to this insertion's start, then
+    threads as run_hang. The turn may bring the arm near nothing it is not already near. Raises AssertionError
+    when this insertion is out of reach."""
+    ins = {**INSERT, **(ins or {})}
+    A, W_IN, n_hang = insertion(**ins)
+    delta = ins["delta"]
+    E, B = hook_ends(m, d, hook, hooks)
+    o, k, f, frames = hang_frames(P_hand, body_hand, A, n_hang, ins["shift"], ins["psi"])
+    frames = [(Rh, s) for Rh, s in frames if sign is None or s == sign]
+    way = [E - delta * A - 0.03 * W_IN - 0.04 * A, E - delta * A - 0.03 * W_IN, E - delta * A, B - delta * A + [0.002, 0, 0]]
+    u = loop_geometry(P_hand)[2]
+    p0, R0 = arm.pose(q)
+    here = arm.near([q])
+    for Rh, s in frames:
+        tcp = [p - Rh @ o for p in way]
+        try:
+            turn = arm.line(p0, R0, tcp[0], Rh, q)
+            assert arm.near(turn) <= here, "the turn comes near something"
+            qq = turn[-1]
+            for p_from, p_to in zip(tcp, tcp[1:]):
+                qq = arm.line(p_from, Rh, p_to, Rh, qq)[-1]
+            arm.line(tcp[-1], Rh, tcp[-1] - BACK * (Rh @ u), Rh, qq)
+        except AssertionError:
+            continue
+        return dict(ins=ins, o=o, k=k, f=f, way=way, near=len(here), up=0.0, body_z=(Rh @ body_hand)[2], sign=s,
+                    aside=False, Rh=Rh, rise=np.array([q]), slide=np.array([q]), turn=turn, q_h=turn[-1], back=Rh @ u)
+    raise AssertionError("no re-planned insertion in reach")
+
+
+def choose_insertion(m, d, arm, hook, P_hand, body_hand, lifts, scorer=None, n=48, seed=0, max_plans=24, hooks=None, q_here=None):
     """The insertion to run and its plan. Candidates: INSERT with each sign hang_frames allows, and n draws over
     RANGES with one of those signs. With the scorer (loop_insert_score.py): in its order of P(hang), planned in
     turn until one has a plan (at most max_plans). Without: INSERT as hang_held plans it (either sign), then the
-    draws as drawn (the fixed fallback). Returns (plan, info)."""
+    draws as drawn (the fixed fallback). q_here: plan with replan_here from there (at the hook) instead of
+    plan_hang (lifts unused). Returns (plan, info)."""
     signs = [s for _, s in hang_frames(P_hand, body_hand)[3]]
     rng = np.random.default_rng(seed)
     draws = [(draw(rng), int(rng.choice(signs))) for _ in range(n)]
@@ -233,7 +276,10 @@ def choose_insertion(m, d, arm, hook, P_hand, body_hand, lifts, scorer=None, n=4
     for rank, i in enumerate(order[:max_plans]):
         ins, s = cands[i]
         try:
-            plan = plan_hang(m, d, arm, hook, P_hand, body_hand, lifts, ins, sign=s, hooks=hooks)
+            if q_here is not None:
+                plan = replan_here(m, d, arm, hook, q_here, P_hand, body_hand, ins, sign=s, hooks=hooks)
+            else:
+                plan = plan_hang(m, d, arm, hook, P_hand, body_hand, lifts, ins, sign=s, hooks=hooks)
         except AssertionError:
             continue
         return plan, {"rank": rank, "p": round(float(p[i]), 3), "p_top": round(float(p[order[0]]), 3),
