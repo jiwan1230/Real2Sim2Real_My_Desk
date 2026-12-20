@@ -1,12 +1,15 @@
 """Pick and hang any loop object (loop_objects.py, LOOP_VARIANT): key_pick_eval's --loop pick (curve candidates,
 grasp scorer), then loop_hang.hang_held from the same held state in two branches:
 
-    A  the loop in the hand measured (simulator truth, after the lift)
+    A  the loop in the hand measured (simulator truth, after the lift), hang_key's insertion (loop_hang.INSERT)
     C  the loop curve the pick used, carried into the TCP frame where the fingers closed (no re-measurement)
+    F  as A, but when INSERT has no plan, the first of the random insertions that has (fixed order)
+    L  as A, the insertion the insertion scorer rates highest among those with a plan (--insert-scorer)
 
 Dropped scenes (ring "drop", place "wide"), hooks 1, 2, 4, 5, 6 by seed, the shelf where the map has it.
 Default: privileged pick (true curve and body points, no camera), to test the hang itself; --truth-free: SAM3
 "loop" masks and the fitted curve with hand-eye error (key_pick_eval.perceive), and branch C uses that curve.
+--branches picks the branches (default A,C).
 
     python loop_hang_eval.py --variant box_heavy --scenes 20 --workers 6 --out data/loops/hangL_box_heavy.json
 """
@@ -14,6 +17,7 @@ import argparse
 import json
 import multiprocessing as mp
 import os
+import pickle
 from multiprocessing import Pool
 
 import mujoco
@@ -26,6 +30,8 @@ import perception as pc
 from hang_test import loop_points, ring_frame
 
 HOOKS = (1, 2, 4, 5, 6)
+INS = {}                                                          # the insertion scorer, per worker
+BRANCHES = ["A", "C"]
 
 
 def episode(seed):
@@ -77,17 +83,24 @@ def _episode(seed):
     out["hook"] = hook
     state = np.zeros(mujoco.mj_stateSize(m, mujoco.mjtState.mjSTATE_INTEGRATION))
     mujoco.mj_getState(m, d, state, mujoco.mjtState.mjSTATE_INTEGRATION)
-    for name in ("A", "C"):
+    if "L" in BRANCHES and "scorer" not in INS:
+        INS["scorer"] = pickle.load(open(os.environ["INSERT_SCORER"], "rb"))
+    for name in BRANCHES:
         mujoco.mj_setState(m, d, state, mujoco.mjtState.mjSTATE_INTEGRATION)
         mujoco.mj_forward(m, d)
         arm.reset_counts()
-        if name == "A":
+        if name == "C":
+            P_hand, body_hand = lh.loop_in_hand(curve, p_c, R_c), R_c.T @ (body_w - p_c)
+        else:
             p, R = arm.tcp()
             P_hand, body_hand = lh.loop_in_hand(loop_points(m, d)[0], p, R), R.T @ (d.xipos[body] - p)
-        else:
-            P_hand, body_hand = lh.loop_in_hand(curve, p_c, R_c), R_c.T @ (body_w - p_c)
         try:
-            r = lh.hang_held(m, d, arm, hook, q, P_hand, body_hand, desk_z, pe.GRIP)
+            if name in ("A", "C"):
+                r = lh.hang_held(m, d, arm, hook, q, P_hand, body_hand, desk_z, pe.GRIP)
+            else:
+                lifts = lh.lift_paths(arm, q, desk_z)
+                plan, info = lh.choose_insertion(m, d, arm, hook, P_hand, body_hand, lifts, INS.get("scorer") if name == "L" else None, seed=seed)
+                r = {**lh.run_hang(m, d, arm, hook, q, plan, pe.GRIP), "choice": info}
         except (AssertionError, ValueError) as e:
             r = {"carried": False, "placed": False, "after": False, "plan_failed": str(e)[:80]}
         r["robot_hit"] = sorted(arm.robot_hit - {"hook_shelf"})
@@ -105,9 +118,14 @@ def main():
     ap.add_argument("--scenes", type=int, default=20)
     ap.add_argument("--seeds", type=int, nargs="*", default=None, help="these seeds instead of seed0 onwards")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--branches", default="A,C")
+    ap.add_argument("--insert-scorer", default="data/loops/insert_scorer.pkl")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    global BRANCHES
+    BRANCHES = a.branches.split(",")
     os.environ["LOOP_VARIANT"] = a.variant
+    os.environ["INSERT_SCORER"] = str(ks.ROOT / a.insert_scorer)
     sam = None
     if a.truth_free:
         sam = (f"/tmp/sam3_{os.getpid()}.sock", b"key-skill")
@@ -122,7 +140,7 @@ def main():
     run = [r for r in res if not r.get("rejected") and "error" not in r]
     picked = [r for r in run if r.get("picked")]
     line = f"{a.variant:20s} run {len(run)} (errors {sum('error' in r for r in res)}), picked {len(picked)}"
-    for b in ("A", "C"):
+    for b in BRANCHES:
         g = [r[b] for r in picked if b in r]
         line += f" | {b}: threaded {sum(x['carried'] for x in g)}, placed {sum(x['placed'] for x in g)}, hung 5 s {sum(x['after'] for x in g)}/{len(g)}" \
                 f", no plan {sum('plan_failed' in x for x in g)}"
