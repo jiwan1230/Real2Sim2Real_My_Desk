@@ -14,6 +14,7 @@ y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
     python real_pick.py --air-test                                # first: the streamed 6 cm line in the air
     python real_pick.py --tip 3                                   # pinch 3 mm nearer the fingertips (fingers stay higher)
     python real_pick.py --hook 3,4 --dry-hang ../real/pick/1221_1514   # hang plans for a recorded pick, no arm
+    python real_pick.py --hook-check 4,5,6                        # empty hand: the hook tips measured close up (clicks)
 """
 import argparse
 import json
@@ -43,6 +44,7 @@ REG = ROOT / "real/scene/1221b/base_in_desk.json"
 SCORER = ROOT / "data/loops/grasp_scorer_loop.pkl"
 INSERT_SCORER = ROOT / "data/loops/insert_scorer.pkl"   # loop_hang_eval branch K's (chain17: 33 of 89 picked hung)
 HOOK_TIPS = ROOT / "real/scene/1221b/hook_tips.json"   # hook_locate.py: the six tip ends in base_link
+HOOK_CLOSE = ROOT / "real/scene/1221b/hook_tips_close.json"   # --hook-check's close-up tips, used instead where present
 SAM = (("127.0.0.1", 47123), os.environ.get("REAL2SIM_SAM_KEY", "").encode())
 SPEED, SLOW = 15, 8                              # MOVE J speed (%): free moves, settling after a stream
 DESCEND_S, LIFT_S = 5.0, 4.0                     # the 6 cm descent and lift, each streamed as one motion (s)
@@ -69,6 +71,10 @@ HANG_DEG_S, THREAD_S = 8.0, 3.0                  # carry: mean speed of the fast
 HANG_TRIES = 50                                  # insertions planned in the scorer's order (all 2 + 48 candidates)
 CLOSED = 0.00075                                 # finger travel each side holding the key ring (jaw 1.4-1.5 mm)
 RETREAT = 0.06                                   # after backing out of the loop: this far straight back toward the robot
+HOOK_LOOKS = ((0.08, 0), (0.08, -15), (0.08, 15), (0.11, 0))   # hook check: TCP this far from the tip (m), gripper axis
+                                                 # deg down at it (look_poses; the camera sits ~9.5 cm behind the TCP)
+HOOK_BASELINE = 0.06                             # the two views' TCPs apart across the line of sight (m)
+GAP_MAX = 0.003                                  # the two clicked rays must pass this close to each other (m)
 LIMITS = np.array([(-150, 150), (0, 180), (-170, 0), (-100, 100), (-70, 70), (-120, 120)], float)   # encoder, deg
 
 
@@ -157,7 +163,11 @@ class Planner:
         self.Rb = d.xmat[bb].reshape(3, 3).copy()
         # the hooks: the measured tip ends, each with the sim's tip-to-bend vector; the shelf body (obstacles) moved by
         # the tips' mean offset from the sim's (2026-12-21: 14 mm up, the desk plane was extrapolated 0.7 m there)
-        E_real = np.array(json.load(open(HOOK_TIPS))["tips_base_m"]) @ self.Rb.T + self.base
+        tips = np.array(json.load(open(HOOK_TIPS))["tips_base_m"])
+        self.close = json.load(open(HOOK_CLOSE))["tips_base_m"] if HOOK_CLOSE.exists() else {}
+        for k, x in self.close.items():                         # --hook-check's measurements replace the far ones
+            tips[int(k) - 1] = x
+        E_real = tips @ self.Rb.T + self.base
         E_sim = np.array([d.geom_xpos[m.geom(f"hook_shelf/hook{k}_end").id] for k in range(1, 7)])
         self.hook_shift = (E_real - E_sim).mean(0)
         m.body_pos[m.body("hook_shelf").id] += self.hook_shift
@@ -165,6 +175,10 @@ class Planner:
         self.hooks = {k: (E_real[k - 1], E_real[k - 1] + lh.hook_ends(m, d, k)[1] - lh.hook_ends(m, d, k)[0]) for k in range(1, 7)}
         self.m, self.d = m, d
         self.arm = kpe.Arm(m, d)
+        # IK within the real encoder limits: the sim's joint 6 turns +-180 deg, the real one +-120 (2026-12-21: three
+        # of five grasps were planned past it and refused)
+        self.arm.lo = np.maximum(self.arm.lo, self.model_q(LIMITS[:, 0]))
+        self.arm.hi = np.minimum(self.arm.hi, self.model_q(LIMITS[:, 1]))
         self.obst = Obstacles(m, d)
         for k in range(1, 7):                                    # each hook's own points onto its measured tip
             self.obst.P[self.obst.label == k] += E_real[k - 1] - E_sim[k - 1] - self.hook_shift
@@ -257,6 +271,19 @@ class Planner:
                     n += k
                     what = what or ("D455" if g is None else self.m.body(self.m.geom_bodyid[g]).name)
         return n, what
+
+    def triangulate(self, obs):
+        """The point nearest the rays of the distorted pixels in obs [(camera, uv)], and each ray's distance from it."""
+        A, b, rays = np.zeros((3, 3)), np.zeros(3), []
+        for (_, R, t), uv in obs:
+            n = cv2.undistortPoints(np.asarray(uv, float).reshape(1, 1, 2), self.Km, self.dist).ravel()
+            v = R @ np.r_[n, 1.0]
+            v /= np.linalg.norm(v)
+            M = np.eye(3) - np.outer(v, v)
+            A, b = A + M, b + M @ t
+            rays.append((t, M))
+        X = np.linalg.solve(A, b)
+        return X, [float(np.linalg.norm(M @ (X - t))) for t, M in rays]
 
     def path_ok(self, path, need=LINK_CLEAR, fingers=True):
         worst = min((self.clearance(q, fingers) for q in path), key=lambda x: x[0])
@@ -387,14 +414,47 @@ def ask(prompt):
             return sys.stdin.readline().strip().lower()
 
 
+def click(img, guess, prompt, title="real pick"):
+    """A point clicked in the image window: a 960 x 540 window of img at full scale around guess (red cross), a left
+    click marks the point (green), Enter in the terminal returns it in image pixels; n + Enter returns None."""
+    h, w = img.shape[:2]
+    g = np.asarray(guess, float) if np.all(np.isfinite(guess)) else np.array([w / 2, h / 2])
+    x0, y0 = int(np.clip(g[0] - 480, 0, w - 960)), int(np.clip(g[1] - 270, 0, h - 540))
+    pt = []
+
+    def draw():
+        v = img[y0:y0 + 540, x0:x0 + 960].copy()
+        cv2.drawMarker(v, tuple(np.round(g - [x0, y0]).astype(int)), (0, 0, 255), cv2.MARKER_CROSS, 30, 1)
+        if pt:
+            cv2.drawMarker(v, pt[0], (0, 255, 0), cv2.MARKER_TILTED_CROSS, 22, 2)
+        cv2.imshow(title, v)
+
+    def on_mouse(ev, x, y, flags, _):
+        if ev == cv2.EVENT_LBUTTONDOWN:
+            pt[:] = [(x, y)]
+            draw()
+    draw()
+    cv2.setMouseCallback(title, on_mouse)
+    print(f"\n>>> {prompt} (창에서 클릭한 뒤 Enter, 건너뛰려면 n) ", end="", flush=True)
+    while True:
+        cv2.waitKey(30)
+        if select.select([sys.stdin], [], [], 0)[0]:
+            if sys.stdin.readline().strip().lower() == "n":
+                return None
+            if pt:
+                return np.array(pt[0], float) + [x0, y0]
+            print("창에서 먼저 클릭하세요. ", end="", flush=True)
+
+
 class Pick:
     def __init__(self, a):
         self.P, self.out = Planner(), Path(a.out)
         self.out.mkdir(parents=True, exist_ok=True)
-        self.dry, self.air = a.dry or a.dry_hang, a.air_test
+        self.dry, self.air = a.dry or bool(a.dry_hang), a.air_test
         self.hooks = [int(k) for k in a.hook.split(",")] if a.hook else []
         self.dry_dir = a.dry_hang
-        if not a.dry:
+        self.check = [int(k) for k in a.hook_check.split(",")] if a.hook_check else []
+        if not self.dry:                                         # --dry-hang too: no arm, camera or SAM3
             self.sam = pc.Sam3Client(*SAM)
             self.robot, self.cam = Robot(a.can), Camera()
         self.n = 0
@@ -750,6 +810,115 @@ class Pick:
             json.dump({"hook": hook, "info": info, "tried": tried, "legs": {n: np.asarray(p).tolist() for n, p in plan["legs"]}},
                       open(self.out / f"dryhang_{hook}.json", "w"))
 
+    # --- hook check: the hook tips measured close up, near the arm poses that hang --------------------------------
+    def route(self, q0, q1):
+        """A checked joint path from q0 to q1: straight, else over the midpoint lifted hang.LIFT; None if neither keeps
+        the desk, the shelf and partition (OBST_CLEAR) clear and the encoder limits."""
+        P = self.P
+        lerp = lambda a, b: [a + s * (b - a) for s in np.linspace(0, 1, 21)]
+        tries = [lerp(q0, q1)]
+        pm, Rm = P.arm.pose(0.5 * (q0 + q1))
+        q_m, ok = ks.ik(P.arm, pm + [0, 0, hang.LIFT], Rm, 0.5 * (q0 + q1))
+        if ok:
+            tries.append(lerp(q0, q_m)[:-1] + lerp(q_m, q1))
+        for path in tries:
+            if P.path_ok(path)[0] and not any(P.check_enc(q)[1] for q in path) and not P.hits(path, OBST_CLEAR)[0]:
+                return path
+        return None
+
+    def hook_views(self, hook, q):
+        """Two look poses at hook's mapped tip (ks.look_poses from the base's side, the first of HOOK_LOOKS with both
+        in reach and routes to them from q): ((dist, elev), [(q_look, path), ...]), or (None, None)."""
+        P = self.P
+        E = P.hooks[hook][0]
+        for dist, elev in HOOK_LOOKS:
+            looks = ks.solve_look(P.arm, ks.look_poses(E, P.base, HOOK_BASELINE, dist=dist, elev=np.radians(elev)),
+                                  [q, P.arm.home])
+            if looks is None:
+                continue
+            a = self.route(q, looks[0])
+            b = a and self.route(looks[0], looks[1])
+            if a and b:
+                return (dist, elev), [(looks[0], a), (looks[1], b)]
+        return None, None
+
+    def dry_hook_check(self, q_ov):
+        P = self.P
+        P.fingers(CLOSED)
+        q = q_ov
+        for hook in self.check:
+            look, views = self.hook_views(hook, q)
+            if views is None:
+                print(f"훅 {hook}: 닿는 확인 자세 없음")
+                continue
+            E = P.hooks[hook][0]
+            info = []
+            for q_look, path in views:
+                cam = P.camera(q_look)
+                info.append(f"카메라-훅 끝 {np.linalg.norm(cam[2] - E) * 100:.0f} cm, 픽셀 {P.project(cam, E)[0].round().astype(int)}, "
+                            f"J {np.round(P.enc_deg(q_look)).astype(int)}, 이동 {leg_secs('look', path):.1f}s")
+            print(f"훅 {hook}: TCP {look[0] * 100:.0f} cm, {look[1]}°: " + " | ".join(info))
+            q = views[-1][0]
+        print("overview 로 돌아가는 길", "있음" if self.route(q, q_ov) else "없음")
+
+    def hook_check(self, q_ov):
+        """Empty hand, fingers closed: for each --hook-check hook, two views of its tip from HOOK_BASELINE apart, the tip
+        clicked in each, the rays crossed; the measured tips against the map, saved to HOOK_CLOSE on a y."""
+        P = self.P
+        if ask(f"훅 확인 (빈 손): 그리퍼를 닫고 overview 로 간 뒤 훅 {self.check} 의 끝을 각각 두 곳에서 찍습니다. "
+               "사진마다 창에서 훅 끝(위로 꺾인 끝의 둥근 캡 중심)을 클릭합니다.") != "y":
+            return
+        self.robot.grip(0, secs=1.0)
+        P.fingers(CLOSED)
+        self.move(q_ov)
+        meas = {}
+        for hook in self.check:
+            look, views = self.hook_views(hook, self.now())
+            if views is None:
+                print(f"훅 {hook}: 닿는 확인 자세가 없습니다 (IK, 선반/벽 {OBST_CLEAR * 1e3:.0f} mm, 책상, 관절 한계).")
+                continue
+            if ask(f"훅 {hook}: 훅 끝에서 TCP {look[0] * 100:.0f} cm ({look[1]}° 아래로 봄) 인 두 자세로 갑니다 "
+                   f"(약 {sum(leg_secs('look', p) for _, p in views):.0f}초).") != "y":
+                continue
+            E = P.hooks[hook][0]
+            obs = []
+            for i, (q_look, path) in enumerate(views):
+                self.follow(path, leg_secs("look", path))
+                img, q, name = self.capture(f"hook{hook}_{i + 1}")
+                cam = P.camera(q)
+                uv = click(img, P.project(cam, E)[0], f"훅 {hook} 사진 {i + 1}/2: 빨간 + 는 지도의 훅 끝입니다. 실제 훅 끝을 클릭")
+                if uv is not None:
+                    obs.append((cam, uv, name, P.project(cam, E)[0]))
+            if len(obs) < 2:
+                print(f"훅 {hook}: 두 사진 모두 클릭해야 잴 수 있습니다.")
+                continue
+            X, gaps = P.triangulate([(c, uv) for c, uv, _, _ in obs])
+            d = X - E
+            px = [float(np.linalg.norm(uv - g)) for _, uv, _, g in obs]
+            print(f"훅 {hook}: 측정 끝 desk {np.round(X * 1e3).astype(int)} mm, 지도 대비 x {d[0] * 1e3:+.1f} (벽 쪽), "
+                  f"y {d[1] * 1e3:+.1f}, z {d[2] * 1e3:+.1f} mm; 광선 간격 {max(gaps) * 1e3:.1f} mm; 사진의 차이 "
+                  + "/".join(f"{x:.0f}" for x in px) + " px")
+            meas[hook] = dict(tip_desk_m=X.round(5).tolist(), tip_base_m=(P.Rb.T @ (X - P.base)).round(5).tolist(),
+                              map_desk_m=E.round(5).tolist(), gap_mm=round(max(gaps) * 1e3, 2),
+                              clicks={n: uv.round(1).tolist() for _, uv, n, _ in obs})
+        json.dump(meas, open(self.out / "hook_check.json", "w"), indent=1)
+        path = self.route(self.now(), q_ov)
+        if path is None:
+            print("overview 로 돌아가는 길이 검사를 통과하지 못했습니다. 팔은 이 자세에 있습니다.")
+        elif ask("overview 로 돌아갑니다.") == "y":
+            self.follow(path, leg_secs("back", path))
+        good = {k: v for k, v in meas.items() if v["gap_mm"] <= GAP_MAX * 1e3}
+        for k in set(meas) - set(good):
+            print(f"훅 {k}: 광선 간격 {meas[k]['gap_mm']} mm > {GAP_MAX * 1e3:.0f} mm 라 저장하지 않습니다 (클릭을 다시 확인).")
+        if good and ask(f"훅 {sorted(good)} 의 측정값을 앞으로 hang 계획에 씁니다 ({HOOK_CLOSE.name}).") == "y":
+            close = json.load(open(HOOK_CLOSE)) if HOOK_CLOSE.exists() else {"tips_base_m": {}, "runs": {}}
+            for k, v in good.items():
+                close["tips_base_m"][str(k)] = v["tip_base_m"]
+                close["runs"][str(k)] = str(self.out)
+            json.dump(close, open(HOOK_CLOSE, "w"), indent=1)
+            print("저장:", HOOK_CLOSE)
+        P.fingers(hang.OPEN)
+
     # --- the run ------------------------------------------------------------------------------------------------------
     def run(self):
         P = self.P
@@ -759,6 +928,8 @@ class Pick:
               f"관절(encoder) {np.round(P.enc_deg(q_ov), 1)}")
         if self.dry:
             self.q_dry = np.zeros(6)
+            if self.check:
+                return self.dry_hook_check(q_ov)
             return self.dry_hang(self.dry_dir, q_ov) if self.dry_dir else self.dry_run(q_ov, Z0)
         q_enc = self.robot.q()
         st = self.robot.status()
@@ -792,6 +963,9 @@ class Pick:
     def after_enable(self, q_ov):
         if self.air:
             self.air_test(q_ov)
+        if self.check:
+            self.hook_check(q_ov)
+            return self.finish()
         self.attempts(q_ov)
 
     def attempts(self, q_ov):
@@ -835,7 +1009,11 @@ class Pick:
                       open(self.out / f"fit_{self.n:02d}.json", "w"))
             g = self.grasp(F)
             if g is None:
-                print("집을 후보가 없습니다 (IK, 손가락-링 간섭, 책상 높이).")
+                out = (F["c"] - P.base)[:2] / np.linalg.norm((F["c"] - P.base)[:2])
+                facing = abs(F["n"][:2] @ out) / max(np.linalg.norm(F["n"][:2]), 1e-9) > 0.7
+                print("집을 후보가 없습니다 (IK, 손가락-링 간섭, 책상 높이)." + (
+                    " 링 면이 로봇을 정면으로 봅니다 (축이 베이스 쪽): 위에서 내려가는 자세가 닿지 않으니 키를 90° 돌려 "
+                    "링 면이 베이스 방향과 나란하게 놓아 주세요." if facing else ""))
                 continue
             self.draw_plan(views, g)
             json.dump({k: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else v) for k, v in g.items()},
@@ -865,6 +1043,9 @@ class Pick:
                 continue
             if ask("그리퍼를 열어 키를 내려놓습니다 (약 6 cm 높이).") == "y":
                 self.robot.grip(OPEN_UM)
+        self.finish()
+
+    def finish(self):
         if ask(f"영점 자세로 돌아갑니다 ({SPEED}%).") == "y":
             self.robot.grip(0, secs=0.8)
             self.move(self.P.model_q(np.zeros(6)))
@@ -921,6 +1102,7 @@ def main():
                     help="mm: plan the pinch this much nearer the fingertips (TCP is 5 mm in from the finger ends)")
     ap.add_argument("--hook", default="", help="hang a held key on the first of these hooks with a plan (e.g. 3,4)")
     ap.add_argument("--dry-hang", default="", help="a pick run folder: hang plans for its last fit and plan, no arm")
+    ap.add_argument("--hook-check", default="", help="empty hand: measure these hooks' tips close up (e.g. 4,5,6)")
     a = ap.parse_args()
     hang.TCP += a.tip / 1000
     pk = Pick(a)
