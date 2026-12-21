@@ -3,14 +3,17 @@ scorer) on the real PiPER. Wrist D455 turned 180 with the hand-eye of handeye_al
 its joint offsets); the base placed in the desk frame by scene_register.py (base_in_desk.json), so the planner's
 world is the real desk frame (desk top z = 0). The sim's top camera is replaced by one wrist overview image: SAM3
 "key fob" there, its pixels cut with the desk plane, gives the coarse key c0 and the key's points (fob features).
-There is no depth, so no obstacle map: the desk around the key must be clear. Every stage that moves the arm waits
-for y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
+There is no depth, so no obstacle map: the desk around the key must be clear. The hang is loop_hang_eval's branch K
+(the fitted loop carried in the hand, the insertion scorer's order) onto the measured hook tips (hook_locate.py),
+with the sim's shelf and partition moved there as the only obstacles. Every stage that moves the arm waits for
+y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
 
     ssh -N -L 47123:127.0.0.1:47123 airslab &                   # SAM3 (sam3_server.py running there)
     python real_pick.py --out ../real/pick/1221                   # real2sim venv
     python real_pick.py --dry                                     # plan check only: no arm, camera or SAM3
     python real_pick.py --air-test                                # first: the streamed 6 cm line in the air
     python real_pick.py --tip 3                                   # pinch 3 mm nearer the fingertips (fingers stay higher)
+    python real_pick.py --hook 3,4 --dry-hang ../real/pick/1221_1514   # hang plans for a recorded pick, no arm
 """
 import argparse
 import json
@@ -30,6 +33,7 @@ from scipy.spatial.transform import Rotation as Rot
 import key_pick_eval as kpe
 import key_skill as ks
 import loop_fit as lf
+import loop_hang as lh
 import perception as pc
 import piper_hang_demo as hang
 
@@ -37,6 +41,8 @@ ROOT = Path(__file__).resolve().parents[1]
 CAL = ROOT / "real/handeye/1221/handeye_all_fitJ.json"
 REG = ROOT / "real/scene/1221b/base_in_desk.json"
 SCORER = ROOT / "data/loops/grasp_scorer_loop.pkl"
+INSERT_SCORER = ROOT / "data/loops/insert_scorer.pkl"   # loop_hang_eval branch K's (chain17: 33 of 89 picked hung)
+HOOK_TIPS = ROOT / "real/scene/1221b/hook_tips.json"   # hook_locate.py: the six tip ends in base_link
 SAM = (("127.0.0.1", 47123), os.environ.get("REAL2SIM_SAM_KEY", "").encode())
 SPEED, SLOW = 15, 8                              # MOVE J speed (%): free moves, settling after a stream
 DESCEND_S, LIFT_S = 5.0, 4.0                     # the 6 cm descent and lift, each streamed as one motion (s)
@@ -56,14 +62,66 @@ RELOOK_PX = 0.0                                  # always two more views from hi
                                                  # (real/pick/1221_1514 fit_04: a flat ring fitted standing, 18 mm up)
 EMPTY_UM = 600                                   # a closed jaw narrower than this holds nothing (sim: 0.6 mm)
 D455_BOX = ((-0.075, 0.075), (-0.016, 0.016), (-0.028, 0.002))   # the housing in the colour camera's frame (m)
+OBST_CLEAR = 0.010                               # links and the D455 to the shelf, hooks and partition: free moves, carry
+THREAD_CLEAR = 0.004                             # the same while threading and backing out (the fingers may meet the
+                                                 # target hook, which goes through the loop they hold)
+HANG_DEG_S, THREAD_S = 8.0, 3.0                  # carry: mean speed of the fastest joint (deg/s); each threading leg (s)
+HANG_TRIES = 50                                  # insertions planned in the scorer's order (all 2 + 48 candidates)
+CLOSED = 0.00075                                 # finger travel each side holding the key ring (jaw 1.4-1.5 mm)
+RETREAT = 0.06                                   # after backing out of the loop: this far straight back toward the robot
 LIMITS = np.array([(-150, 150), (0, 180), (-170, 0), (-100, 100), (-70, 70), (-120, 120)], float)   # encoder, deg
 
 
-class NoObstacles:
-    """Arm.occ without depth: nothing but the desk (checked apart) near the arm."""
+class Obstacles:
+    """Arm.occ without depth: the hook shelf (moved to the measured hook tips) and the right partition's face, as
+    points (label: the hook's number for its own geoms, else 0); the desk is checked apart."""
 
-    def near(self, boxes, clear):
-        return np.zeros(0, int)
+    def __init__(self, m, d, step=0.004):
+        P, L = [], []
+        box, cyl = int(mujoco.mjtGeom.mjGEOM_BOX), int(mujoco.mjtGeom.mjGEOM_CYLINDER)
+        for g in range(m.ngeom):
+            root = m.body(m.body_rootid[m.geom_bodyid[g]]).name
+            if root not in ("hook_shelf", "right_partition") or m.geom_type[g] not in (box, cyl):
+                continue
+            h = m.geom_size[g] if m.geom_type[g] == box else m.geom_size[g][[0, 0, 1]]   # the tip ends: cylinders
+            ax = [np.arange(-a, a + 1e-9, min(step, a)) if a > 1e-4 else np.zeros(1) for a in h]
+            if root == "right_partition":                       # its face toward the robot, near the shelf
+                ax[0] = np.array([-h[0]])
+            G = np.stack(np.meshgrid(*ax, indexing="ij"), -1).reshape(-1, 3) @ d.geom_xmat[g].reshape(3, 3).T + d.geom_xpos[g]
+            if root == "right_partition":
+                G = G[(G[:, 1] > -0.40) & (G[:, 1] < 0.15) & (G[:, 2] > 0.10) & (G[:, 2] < 0.60)]
+            name = m.geom(g).name
+            k = int(name.split("/hook")[1][0]) if "/hook" in name else 0
+            P.append(G)
+            L.append(np.full(len(G), k))
+        self.P, self.label = np.vstack(P), np.concatenate(L)
+        self.lo, self.hi = self.P.min(0), self.P.max(0)
+
+    def near(self, boxes, clear, keep=None):
+        """Indices of the points (those in the mask keep, if given) within clear of any of boxes."""
+        boxes = [b for b in boxes if np.linalg.norm(np.maximum(np.maximum(self.lo - b[0], b[0] - self.hi), 0))
+                 < np.linalg.norm(b[2]) + clear]                 # the arm is mostly far from the shelf: skip the points
+        if not boxes:
+            return np.zeros(0, int)
+        idx = np.arange(len(self.P)) if keep is None else np.nonzero(keep)[0]
+        return idx[pc.points_near(self.P[idx], boxes, clear)]
+
+
+def leg_secs(name, path):
+    """How long a hang leg is streamed for: the threading, backing out and retreat at THREAD_S each, the rest at
+    HANG_DEG_S for the joint that moves most (at least 2 s)."""
+    if name.startswith(("thread", "back", "retreat")):
+        return THREAD_S
+    return max(2.0, np.degrees(np.abs(np.diff(path, axis=0)).sum(0)).max() / HANG_DEG_S)
+
+
+def load_pick(run_dir):
+    """A recorded pick's last fit and plan (fit_NN.json, plan_NN.json): (F, g, NN)."""
+    run_dir = Path(run_dir)
+    n = max(int(f.stem[5:]) for f in run_dir.glob("plan_*.json"))
+    F = {k: np.array(v) for k, v in json.load(open(run_dir / f"fit_{n:02d}.json")).items()}
+    g = {k: np.array(v) for k, v in json.load(open(run_dir / f"plan_{n:02d}.json")).items() if k in ("q_up", "down")}
+    return F, g, n
 
 
 def T(R, t):
@@ -95,11 +153,26 @@ class Planner:
         d.qpos[:6] = 0
         d.qpos[6], d.qpos[7] = hang.OPEN, -hang.OPEN
         mujoco.mj_forward(m, d)
-        self.m, self.d = m, d
-        self.arm = kpe.Arm(m, d)
-        self.arm.occ = NoObstacles()
         self.base = d.xpos[bb].copy()
         self.Rb = d.xmat[bb].reshape(3, 3).copy()
+        # the hooks: the measured tip ends, each with the sim's tip-to-bend vector; the shelf body (obstacles) moved by
+        # the tips' mean offset from the sim's (2026-12-21: 14 mm up, the desk plane was extrapolated 0.7 m there)
+        E_real = np.array(json.load(open(HOOK_TIPS))["tips_base_m"]) @ self.Rb.T + self.base
+        E_sim = np.array([d.geom_xpos[m.geom(f"hook_shelf/hook{k}_end").id] for k in range(1, 7)])
+        self.hook_shift = (E_real - E_sim).mean(0)
+        m.body_pos[m.body("hook_shelf").id] += self.hook_shift
+        mujoco.mj_forward(m, d)
+        self.hooks = {k: (E_real[k - 1], E_real[k - 1] + lh.hook_ends(m, d, k)[1] - lh.hook_ends(m, d, k)[0]) for k in range(1, 7)}
+        self.m, self.d = m, d
+        self.arm = kpe.Arm(m, d)
+        self.obst = Obstacles(m, d)
+        for k in range(1, 7):                                    # each hook's own points onto its measured tip
+            self.obst.P[self.obst.label == k] += E_real[k - 1] - E_sim[k - 1] - self.hook_shift
+        self.arm.occ = self.obst
+        boxes0 = self.arm.boxes
+        self.arm.boxes = lambda q=None, geoms=None: boxes0(q, geoms) + ([self.d455_box(self.d.qpos[:6] if q is None else q)]
+                                                                      if geoms is None else [])
+        self.ins_scorer = pickle.load(open(INSERT_SCORER, "rb"))
         self.l6 = m.body("piper/link6").id
         self.fing = set(self.arm.finger_geoms)
         kpe.W = dict(aperture=hang.OPEN, scorer=pickle.load(open(SCORER, "rb")), key_pts=None, loop=True)
@@ -113,6 +186,11 @@ class Planner:
 
     def set_q(self, q):
         self.d.qpos[:6] = q
+        mujoco.mj_forward(self.m, self.d)
+
+    def fingers(self, travel):
+        """Finger travel each side (m) for the boxes the checks use: hang.OPEN, or CLOSED on the key ring."""
+        self.d.qpos[6], self.d.qpos[7] = travel, -travel
         mujoco.mj_forward(self.m, self.d)
 
     def camera(self, q):
@@ -161,6 +239,24 @@ class Planner:
         if box[:, 2].min() < low:
             low, what = box[:, 2].min(), "D455"
         return low, what
+
+    def d455_box(self, q):
+        """The D455 housing as perception.geom_boxes' (centre, R, half sizes) at model joints q."""
+        _, R, t = self.camera(q)
+        lo, hi = np.array(D455_BOX).T
+        return t + R @ ((lo + hi) / 2), R, (hi - lo) / 2
+
+    def hits(self, path, clear, hook=None):
+        """Obstacle points within clear of the robot (links, fingers, D455) along a joint path, as (count, nearest
+        body); with hook=k the fingers may meet hook k's own points."""
+        n, what = 0, ""
+        for q in path:
+            for g, b in zip(self.arm.links + [None], self.arm.boxes(q)):
+                k = len(self.obst.near([b], clear, None if hook is None or g not in self.fing else self.obst.label != hook))
+                if k:
+                    n += k
+                    what = what or ("D455" if g is None else self.m.body(self.m.geom_bodyid[g]).name)
+        return n, what
 
     def path_ok(self, path, need=LINK_CLEAR, fingers=True):
         worst = min((self.clearance(q, fingers) for q in path), key=lambda x: x[0])
@@ -295,7 +391,9 @@ class Pick:
     def __init__(self, a):
         self.P, self.out = Planner(), Path(a.out)
         self.out.mkdir(parents=True, exist_ok=True)
-        self.dry, self.air = a.dry, a.air_test
+        self.dry, self.air = a.dry or a.dry_hang, a.air_test
+        self.hooks = [int(k) for k in a.hook.split(",")] if a.hook else []
+        self.dry_dir = a.dry_hang
         if not a.dry:
             self.sam = pc.Sam3Client(*SAM)
             self.robot, self.cam = Robot(a.can), Camera()
@@ -477,6 +575,181 @@ class Pick:
         cv2.imwrite(str(self.out / f"plan_{self.n:02d}.jpg"), img)
         show(img)
 
+    # --- step 4: hang (loop_hang_eval branch K) -------------------------------------------------------------------
+    def hang_plan(self, hook, F, g, body_w, q, q_ov):
+        """Branch K's insertion onto hook from model joints q (the pick lifted back to q_up): the fitted curve and the
+        body in the TCP frame where the fingers closed (as commanded), the scorer's candidates in its order until one
+        passes check_hang. Returns (plan with its legs, choice info, why each earlier candidate failed)."""
+        P = self.P
+        p_c, R_c = P.arm.pose(g["down"][-1])
+        P_hand, body_hand = lh.loop_in_hand(F["P"], p_c, R_c), R_c.T @ (body_w - p_c)
+        P.fingers(CLOSED)
+        P.set_q(q)
+        lifts = lh.lift_paths(P.arm, q, 0.0)
+        tried, plan_hang = [], lh.plan_hang
+
+        def checked(*args, **kw):                                 # choose_insertion's planner, the hard checks after it
+            try:
+                plan = plan_hang(*args, **kw)
+            except AssertionError:
+                tried.append("IK")
+                raise
+            why = self.check_hang(plan, hook, q_ov)
+            tried.append(why or "ok")
+            assert not why, why
+            return plan
+        lh.plan_hang = checked                                    # choose_insertion looks plan_hang up in its module
+        try:
+            plan, info = lh.choose_insertion(P.m, P.d, P.arm, hook, P_hand, body_hand, lifts, P.ins_scorer,
+                                             max_plans=HANG_TRIES, hooks=P.hooks[hook])
+        finally:
+            lh.plan_hang = plan_hang
+            P.fingers(hang.OPEN)
+        return plan, info, tried
+
+    def check_hang(self, plan, hook, q_ov):
+        """The hard checks on one plan_hang plan; its streamed legs into plan["legs"] (model joint paths): rise, slide
+        aside, carry (to the midpoint, on to the insertion's start), the three threading lines, the way back out of the
+        loop, straight back toward the robot, to the overview. "" if all pass, else why not."""
+        P, arm = self.P, self.P.arm
+        Rh, o = plan["Rh"], plan["o"]
+        tcp = [w - Rh @ o for w in plan["way"]]
+        lerp = lambda q0, q1: np.array([(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, 21)])
+        legs = [("rise", plan["rise"]), ("aside", plan["slide"]), ("to mid", lerp(plan["slide"][-1], plan["q_m"])),
+                ("to hook", lerp(plan["q_m"], plan["q_h"]))]
+        q = plan["q_h"]
+        for i, (a, b) in enumerate(zip(tcp, tcp[1:])):
+            legs.append((f"thread {i + 1}", arm.line(a, Rh, b, Rh, q)))
+            q = legs[-1][1][-1]
+        out = tcp[-1] - lh.BACK * plan["back"]
+        legs.append(("back out", arm.line(tcp[-1], Rh, out, Rh, q)))
+        try:
+            legs.append(("retreat", arm.line(out, Rh, out - [RETREAT, 0, 0], Rh, legs[-1][1][-1])))
+        except AssertionError:
+            return "retreat: IK"
+        legs.append(("to overview", lerp(legs[-1][1][-1], q_ov)))
+        plan["legs"] = legs = [(name, path) for name, path in legs if len(path) > 1]
+        try:
+            for name, path in legs:
+                P.fingers(hang.OPEN if name in ("back out", "retreat", "to overview") else CLOSED)
+                bad = sorted({j for q in path for j in P.check_enc(q)[1]})
+                if bad:
+                    return f"{name}: 한계 밖 관절 {bad}"
+                near = name.startswith(("thread", "back"))
+                clear = THREAD_CLEAR if near else OBST_CLEAR
+                n, what = P.hits(path, clear, hook if near else None)
+                if n:
+                    return f"{name}: {what} 가 선반/훅/벽 {clear * 1e3:.0f} mm 안"
+                ok, (low, what) = P.path_ok(path, need=0.004, fingers=False)
+                if not ok:
+                    return f"{name}: 책상 위 최저 {low * 1e3:.0f} mm ({what})"
+        finally:
+            P.fingers(CLOSED)
+        return ""
+
+    def draw_hang(self, img, cam, plan, F, g, hook, title):
+        """The measured hook tips (the target's tip-bend line in yellow), the planned way points and the loop as fitted,
+        carried rigidly in the hand to where the arm is now (green): the hook should go through it."""
+        P = self.P
+        p_c, R_c = P.arm.pose(g["down"][-1])
+        p, R = P.arm.pose(P.model_q(self.robot.q()))
+        loop = p + (F["P"] - p_c) @ R_c @ R.T
+        img = img.copy()
+        cv2.polylines(img, [P.project(cam, loop).round().astype(np.int32).reshape(-1, 1, 2)], True, (80, 255, 80), 2)
+        for k, (E, B) in P.hooks.items():
+            uv = P.project(cam, np.array([E, B])).round().astype(int)
+            cv2.line(img, tuple(uv[0]), tuple(uv[1]), (0, 255, 255) if k == hook else (160, 160, 160), 3 if k == hook else 1)
+        for w in P.project(cam, np.array(plan["way"])).round().astype(int):
+            cv2.drawMarker(img, tuple(w), (255, 0, 255), cv2.MARKER_CROSS, 16, 2)
+        cv2.putText(img, title, (20, 40), 0, 1.0, (255, 255, 255), 2)
+        return img
+
+    def hang(self, F, g, c0, q_ov):
+        """Hang the held key on the first of --hook with a plan: carry, thread, let go, back out, overview. False when it
+        did not let go at a hook (the arm back where the carry started, the key still held)."""
+        q = self.now()
+        for hook in self.hooks:
+            t = time.time()
+            try:
+                plan, info, tried = self.hang_plan(hook, F, g, c0, q, q_ov)
+            except AssertionError as e:
+                print(f"훅 {hook}: 계획 없음 ({e}, {time.time() - t:.0f} s)")
+                continue
+            break
+        else:
+            return False
+        legs = plan["legs"]
+        secs = {name: leg_secs(name, path) for name, path in legs}
+        print(f"훅 {hook}: scorer P(hang) {info['p']:.2f} ({info['rank'] + 1}번째 후보, 최고 {info['p_top']:.2f}), "
+              f"{'옆으로 비킨 뒤 ' if plan['aside'] else ''}구간 " + ", ".join(f"{n} {secs[n]:.1f}s" for n, _ in legs)
+              + f" ({time.time() - t:.0f} s 계획)")
+        json.dump({"hook": hook, "info": info, "tried": tried, "legs": {n: np.asarray(p).tolist() for n, p in legs}},
+                  open(self.out / f"hang_{self.n:02d}.json", "w"))
+        carry = [(n, p) for n, p in legs if n in ("rise", "aside", "to mid", "to hook")]
+        thread = [(n, p) for n, p in legs if n.startswith("thread")]
+        done = []
+
+        def undo():
+            print("되돌아갑니다 (같은 길을 거꾸로).")
+            for name, path in reversed(done):
+                self.follow(path[::-1], secs[name])
+
+        def run(part):
+            for name, path in part:
+                self.follow(path, secs[name])
+                done.append((name, path))
+
+        if ask(f"훅 {hook}: 키를 {lh.KEY_CLEAR * 100:.0f} cm 까지 들어 훅 앞 (끝에서 3 cm 바깥, 4 cm 아래) 으로 옮깁니다 "
+               f"(약 {sum(secs[n] for n, _ in carry):.0f}초).") != "y":
+            return False
+        run(carry)
+        img, _, name = self.capture("hook")
+        cam = self.P.camera(self.now())
+        view = self.draw_hang(img, cam, plan, F, g, hook, f"hook {hook}: insertion start")
+        cv2.imwrite(str(self.out / f"{name}_hang.jpg"), view)
+        show(view)
+        if ask(f"훅을 링에 끼웁니다 ({len(thread)}구간, 각 {THREAD_S:.0f}초). 초록 링 안으로 노란 훅이 지나가야 합니다.") != "y":
+            undo()
+            return False
+        run(thread)
+        img, _, name = self.capture("threaded")
+        view = self.draw_hang(img, self.P.camera(self.now()), plan, F, g, hook, f"hook {hook}: threaded")
+        cv2.imwrite(str(self.out / f"{name}_hang.jpg"), view)
+        show(view)
+        if ask(f"그리퍼를 열고 {lh.BACK * 100:.1f} cm 빼낸 뒤 {RETREAT * 100:.0f} cm 물러나 overview 로 갑니다.") != "y":
+            undo()
+            return False
+        self.robot.grip(OPEN_UM)
+        for name, path in [(n, p) for n, p in legs if n in ("back out", "retreat", "to overview")]:
+            self.follow(path, secs[name])
+            if name == "retreat":
+                img, _, shot = self.capture("hung")
+                show(img)
+        hung = ask("키가 훅에 걸려 있습니까? (기록만 합니다)") == "y"
+        json.dump({"hook": hook, "hung": hung, "info": info}, open(self.out / f"{shot}_result.json", "w"))
+        return True
+
+    def dry_hang(self, run_dir, q_ov):
+        """The hang plans for a recorded pick (its last fit_NN.json and plan_NN.json), from its q_up, for each --hook."""
+        F, g, n = load_pick(run_dir)
+        print(f"{Path(run_dir).name}: fit/plan {n:02d}, 링 중심 {np.round(F['c'] * 1e3).astype(int)} mm, 키 c0 "
+              f"{np.round(F['c0'] * 1e3).astype(int)} mm")
+        for hook in self.hooks:
+            t = time.time()
+            try:
+                plan, info, tried = self.hang_plan(hook, F, g, F["c0"], g["q_up"], q_ov)
+            except AssertionError as e:
+                print(f"훅 {hook}: 계획 없음 ({time.time() - t:.0f} s): {e}")
+                continue
+            secs = {name: leg_secs(name, path) for name, path in plan["legs"]}
+            fails = {w: tried.count(w) for w in dict.fromkeys(tried) if w != "ok"}
+            print(f"훅 {hook}: P(hang) {info['p']:.2f} ({info['rank'] + 1}번째 후보, 최고 {info['p_top']:.2f}), sign "
+                  f"{plan['sign']:+d}, aside {plan['aside']}, 몸통이 집은 곳 아래 {-plan['body_z'] * 1e3:.0f} mm, "
+                  f"계획 {time.time() - t:.0f} s; 탈락 {fails}")
+            print("   구간: " + ", ".join(f"{n} {s:.1f}s" for n, s in secs.items()))
+            json.dump({"hook": hook, "info": info, "tried": tried, "legs": {n: np.asarray(p).tolist() for n, p in plan["legs"]}},
+                      open(self.out / f"dryhang_{hook}.json", "w"))
+
     # --- the run ------------------------------------------------------------------------------------------------------
     def run(self):
         P = self.P
@@ -486,7 +759,7 @@ class Pick:
               f"관절(encoder) {np.round(P.enc_deg(q_ov), 1)}")
         if self.dry:
             self.q_dry = np.zeros(6)
-            return self.dry_run(q_ov, Z0)
+            return self.dry_hang(self.dry_dir, q_ov) if self.dry_dir else self.dry_run(q_ov, Z0)
         q_enc = self.robot.q()
         st = self.robot.status()
         print(f"현재 관절 {np.round(q_enc, 1)}, 상태 {st}")
@@ -497,8 +770,10 @@ class Pick:
             self.empty_um = 0
             return self.after_enable(q_ov)
         # as 05_go_zero_hold.py: leave teach mode only at the zero pose (J2, J3 +-5, J5 where it sags, others +-10)
-        if np.abs(q_enc[[1, 2]]).max() > 5 or np.abs(q_enc[[0, 3, 5]]).max() > 10 or not -5 < q_enc[4] < 35:
-            raise SystemExit("영점 자세가 아닙니다 (J2·J3 ±5°, J1·J4·J6 ±10°, J5 -5~35°). 손으로 영점에 옮긴 뒤 다시 실행하세요.")
+        # J1 carries no gravity load: 2026-12-21 a run left it at -12.7 after the disable
+        if (np.abs(q_enc[[1, 2]]).max() > 5 or abs(q_enc[0]) > 20 or np.abs(q_enc[[3, 5]]).max() > 10
+                or not -5 < q_enc[4] < 35):
+            raise SystemExit("영점 자세가 아닙니다 (J2·J3 ±5°, J1 ±20°, J4·J6 ±10°, J5 -5~35°). 손으로 영점에 옮긴 뒤 다시 실행하세요.")
         from_teach = st.ctrl_mode == 0x02
         if from_teach and st.teach_status not in (0x00, 0x02):
             raise SystemExit("티칭 모드입니다: 영점 자세에서 티칭 버튼을 짧게 눌러 끈 뒤(LED off) 다시 실행하세요.")
@@ -586,6 +861,8 @@ class Pick:
             img, _, name = self.capture("after")
             show(img)
             json.dump({"jaw_um": int(w), "held_by_jaw": bool(held)}, open(self.out / f"{name}_result.json", "w"))
+            if held and self.hooks and self.hang(F, g, c0, q_ov):
+                continue
             if ask("그리퍼를 열어 키를 내려놓습니다 (약 6 cm 높이).") == "y":
                 self.robot.grip(OPEN_UM)
         if ask(f"영점 자세로 돌아갑니다 ({SPEED}%).") == "y":
@@ -642,6 +919,8 @@ def main():
     ap.add_argument("--air-test", action="store_true", help="first the streamed 6 cm line in the air at the overview")
     ap.add_argument("--tip", type=float, default=0.0,
                     help="mm: plan the pinch this much nearer the fingertips (TCP is 5 mm in from the finger ends)")
+    ap.add_argument("--hook", default="", help="hang a held key on the first of these hooks with a plan (e.g. 3,4)")
+    ap.add_argument("--dry-hang", default="", help="a pick run folder: hang plans for its last fit and plan, no arm")
     a = ap.parse_args()
     hang.TCP += a.tip / 1000
     pk = Pick(a)
