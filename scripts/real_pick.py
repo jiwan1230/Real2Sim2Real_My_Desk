@@ -15,6 +15,7 @@ y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
     python real_pick.py --tip 3                                   # pinch 3 mm nearer the fingertips (fingers stay higher)
     python real_pick.py --hook 3,4 --dry-hang ../real/pick/1221_1514   # hang plans for a recorded pick, no arm
     python real_pick.py --hook-check 4,5,6                        # empty hand: the hook tips measured close up (clicks)
+    python real_pick.py --obj keychain                            # another key: SAM3 "keychain" in the overview
 """
 import argparse
 import json
@@ -49,12 +50,15 @@ SAM = (("127.0.0.1", 47123), os.environ.get("REAL2SIM_SAM_KEY", "").encode())
 SPEED, SLOW = 15, 8                              # MOVE J speed (%): free moves, settling after a stream
 DESCEND_S, LIFT_S = 5.0, 4.0                     # the 6 cm descent and lift, each streamed as one motion (s)
 STREAM_HZ, STREAM_SPEED = 100, 30                # targets per second while streaming, and MOVE J's speed cap then (%)
-LAG_DEG = 3.0                                    # a streamed joint this far behind its target stops the stream
+LAG_DEG, LAG_S = 3.0, 0.3                        # a streamed joint this far behind its target stops the stream, plus
+                                                 # LAG_S times the target's speed (1221_1746: 3 deg at ~15 deg/s)
 ZONE = (0.37, 20.0)                              # overview aim: this far from the base (m), this far right of its x (deg)
 OVERVIEWS = ((0.30, 70), (0.25, 60), (0.20, 50), (0.20, 40))   # overview TCP pose: distance (m), deg down (look_poses),
                                                  # the first in reach (2026-12-21: only (0.20, 50), camera 27 cm up)
 KEY_H, FOB_TOP = 0.006, 0.010                    # heights (m) the overview's key pixels are put at: c0, the key points
 REGION = (0.20, 0.45)                            # c0 must lie this far from the base (key_pick_eval: 0.2-0.45)
+REACH = (0.34, 0.45)                             # c0 the looks reach from the overview, m from the base (2026-12-21
+                                                 # grid: kpe.LOOKS from 0.34 m out at -10..70 deg; 0.45 is REGION's)
 FLOOR = 0.004                                    # fingers above the desk at the pinch (sim 0.002; +2 mm for desk error)
 LINK_CLEAR = 0.010                               # links and the D455 above the desk on free moves (m)
 NEAR_BASE = 0.07                                 # links within this of the base axis are not over the desk
@@ -165,8 +169,11 @@ class Planner:
         # the tips' mean offset from the sim's (2026-12-21: 14 mm up, the desk plane was extrapolated 0.7 m there)
         tips = np.array(json.load(open(HOOK_TIPS))["tips_base_m"])
         self.close = json.load(open(HOOK_CLOSE))["tips_base_m"] if HOOK_CLOSE.exists() else {}
-        for k, x in self.close.items():                         # --hook-check's measurements replace the far ones
-            tips[int(k) - 1] = x
+        if self.close:                                           # --hook-check's measurements replace the far ones; the
+            idx = [int(k) - 1 for k in self.close]               # rest move by their mean change (2026-12-21: hooks 3-6
+            moved = np.array([self.close[str(i + 1)] for i in idx])   # all 12-18 mm nearer the robot, 13-18 mm -y)
+            tips[[i for i in range(6) if i not in idx]] += (moved - tips[idx]).mean(0)
+            tips[idx] = moved
         E_real = tips @ self.Rb.T + self.base
         E_sim = np.array([d.geom_xpos[m.geom(f"hook_shelf/hook{k}_end").id] for k in range(1, 7)])
         self.hook_shift = (E_real - E_sim).mean(0)
@@ -342,7 +349,7 @@ class Robot:
         restarted every 6 mm, 2026-12-21: jerky). Holds where it is if a joint falls LAG_DEG behind."""
         path = np.asarray(path_deg, float)
         n = max(2, int(secs * rate))
-        t0 = time.time()
+        t0, prev = time.time(), path[0]
         for i in range(1, n + 1):
             s = i / n
             s = s ** 3 * (10 - 15 * s + 6 * s * s)
@@ -352,7 +359,9 @@ class Robot:
             self.p.MotionCtrl_2(0x01, 0x01, STREAM_SPEED, 0x00)
             self.p.JointCtrl(*[round(v * 1000) for v in tgt])
             q = self.q()
-            if np.abs(q - tgt).max() > LAG_DEG:
+            lag = np.abs(q - tgt) - LAG_S * np.abs(tgt - prev) * rate
+            prev = tgt
+            if lag.max() > LAG_DEG:
                 self.go(q, SLOW, tol=1.0)
                 raise RuntimeError(f"스트림 중단: 관절이 목표보다 {np.abs(q - tgt).max():.1f}° 뒤처짐 (현재 {np.round(q, 2)})")
             time.sleep(max(0.0, t0 + i / rate - time.time()))
@@ -454,6 +463,7 @@ class Pick:
         self.hooks = [int(k) for k in a.hook.split(",")] if a.hook else []
         self.dry_dir = a.dry_hang
         self.check = [int(k) for k in a.hook_check.split(",")] if a.hook_check else []
+        self.obj = a.obj
         if not self.dry:                                         # --dry-hang too: no arm, camera or SAM3
             self.sam = pc.Sam3Client(*SAM)
             self.robot, self.cam = Robot(a.can), Camera()
@@ -465,10 +475,18 @@ class Pick:
 
     def move(self, q, speed=SPEED, tol=0.4, need=LINK_CLEAR, fingers=True):
         q0 = self.now()
-        ok, (low, what) = self.P.path_ok(self.P.joint_path(q0, q), need, fingers)
+        path = self.P.joint_path(q0, q)
+        ok, (low, what) = self.P.path_ok(path, need, fingers)
         enc, bad = self.P.check_enc(q)
         if not ok or bad:
             raise RuntimeError(f"이동 거부: 책상 위 최저점 {low * 1e3:.0f} mm ({what}), 한계 밖 관절 {bad}")
+        n, near = self.P.hits(path, OBST_CLEAR)
+        if n:                                                     # near the shelf (a stopped hang or hook check)
+            path = self.route(q0, q)
+            if path is None:
+                raise RuntimeError(f"이동 거부: {near} 가 선반/훅/벽 {OBST_CLEAR * 1e3:.0f} mm 안을 지나고 돌아가는 길도 없습니다")
+            print(f"  {near} 가 선반 근처를 지나서 검사된 경로로 갑니다")
+            return self.follow(path, leg_secs("move", path))
         if self.dry:
             self.q_dry = q
             return q
@@ -538,12 +556,30 @@ class Pick:
                 return sol[0], Z0
         raise SystemExit("overview pose out of reach")
 
+    def reach_view(self, img, cam):
+        """img with the desk band the looks reach (REACH from the base) drawn as two green arcs."""
+        view = img.copy()
+        fwd = self.P.Rb[:, 0] * [1, 1, 0]
+        fwd /= np.linalg.norm(fwd)
+        right = np.cross(fwd, ks.Z)
+        a = np.radians(np.arange(-90, 91, 2))[:, None]
+        _, R, t = cam
+        for r in REACH:
+            pts = np.c_[(self.P.base[:2] + r * (np.cos(a) * fwd[:2] + np.sin(a) * right[:2])), np.full(len(a), KEY_H)]
+            v = (pts - t) @ R                                    # camera frame: only what lies in view (no wrap-around)
+            u = v[:, :2] / v[:, 2:] @ np.diag(self.P.Km[[0, 1], [0, 1]]) + self.P.Km[:2, 2]
+            ok = (v[:, 2] > 0) & (u[:, 0] > -100) & (u[:, 0] < img.shape[1] + 100) & (u[:, 1] > -100) & (u[:, 1] < img.shape[0] + 100)
+            if ok.sum() > 1:
+                cv2.polylines(view, [np.round(self.P.project(cam, pts[ok])).astype(np.int32)], False, (0, 200, 0), 3)
+        return view
+
     def coarse(self, img, q, name):
         cam = self.P.camera(q)
-        res = [r for r in self.sam(img[:, :, ::-1].copy(), kpe.KEY_TEXT, kpe.KEY_TH)
+        res = [r for r in self.sam(img[:, :, ::-1].copy(), self.obj, kpe.KEY_TH)
                if REGION[0] < np.linalg.norm(self.P.on_plane(cam, [[(r[2][0] + r[2][2]) / 2, (r[2][1] + r[2][3]) / 2]], KEY_H)[0, :2]
                                              - self.P.base[:2]) < REGION[1]]
         if not res:
+            show(self.reach_view(img, cam))
             return None
         mask, score, _ = res[0]
         v, u = np.nonzero(mask)
@@ -552,10 +588,10 @@ class Pick:
         top = self.P.on_plane(cam, sub, FOB_TOP)
         pts = np.vstack([top] + [np.c_[top[:, :2], np.full(len(top), z)] for z in np.arange(0.003, FOB_TOP, 0.003)])
         pts = (np.unique(np.floor(pts / 0.002).astype(np.int64), axis=0) + 0.5) * 0.002
-        view = tint(img, mask, (60, 200, 255))
+        view = tint(self.reach_view(img, cam), mask, (60, 200, 255))
         uv = self.P.project(cam, c0)[0]
         cv2.drawMarker(view, tuple(np.round(uv).astype(int)), (0, 0, 255), cv2.MARKER_CROSS, 30, 3)
-        cv2.putText(view, f'"{kpe.KEY_TEXT}" {score:.2f}  c0 {np.round(c0 * 1e3).astype(int)} mm', (20, 40), 0, 1.0, (255, 255, 255), 2)
+        cv2.putText(view, f'"{self.obj}" {score:.2f}  c0 {np.round(c0 * 1e3).astype(int)} mm', (20, 40), 0, 1.0, (255, 255, 255), 2)
         cv2.imwrite(str(self.out / f"{name}_key.jpg"), view)
         show(view)
         return c0, pts, float(score)
@@ -979,13 +1015,18 @@ class Pick:
             img, q, name = self.capture("overview")
             k = self.coarse(img, q, name)
             if k is None:
-                print("키를 못 찾았습니다 (SAM3 \"key fob\", 베이스에서 0.20-0.45 m). 키 위치를 바꾸고 다시 하세요.")
+                print(f"물체를 못 찾았습니다 (SAM3 \"{self.obj}\", 베이스에서 {REGION[0] * 100:.0f}-{REGION[1] * 100:.0f} cm). "
+                      f"창의 두 초록 호 사이 (베이스에서 {REACH[0] * 100:.0f}-{REACH[1] * 100:.0f} cm) 에 손가락에 가리지 않게 놓으세요.")
                 continue
             c0, kpe.W["key_pts"], score = k
             print(f"키 c0 {np.round(c0 * 1e3).astype(int)} mm, 베이스에서 {np.linalg.norm(c0[:2] - P.base[:2]) * 1e3:.0f} mm, SAM {score:.2f}")
             elev, looks = self.plan_looks(c0, kpe.LOOKS, q)
             if looks is None:
-                print("look 자세가 닿지 않습니다. 키를 베이스 쪽으로 옮기고 다시 하세요.")
+                dist = np.linalg.norm(c0[:2] - P.base[:2])
+                where = ("너무 가깝습니다: 바깥쪽으로" if dist < REACH[0] else "너무 멉니다: 베이스 쪽으로" if dist > REACH[1]
+                         else "조금")
+                print(f"look 자세가 닿지 않습니다. 베이스에서 {dist * 100:.0f} cm 로 {where} 옮겨 창의 두 초록 호 사이 "
+                      f"({REACH[0] * 100:.0f}-{REACH[1] * 100:.0f} cm) 에 놓으세요.")
                 continue
             dcam = [np.linalg.norm(P.camera(x)[2] - c0) for x in looks]
             if ask(f"look 2곳으로 갑니다 (TCP 가 키에서 {elev[0] * 100:.0f} cm, {elev[1]}° 아래; 카메라-키 "
@@ -1103,6 +1144,8 @@ def main():
     ap.add_argument("--hook", default="", help="hang a held key on the first of these hooks with a plan (e.g. 3,4)")
     ap.add_argument("--dry-hang", default="", help="a pick run folder: hang plans for its last fit and plan, no arm")
     ap.add_argument("--hook-check", default="", help="empty hand: measure these hooks' tips close up (e.g. 4,5,6)")
+    ap.add_argument("--obj", default=kpe.KEY_TEXT, help='SAM3 prompt for the object in the overview (1221_1836, a house '
+                    'key: "keychain" 0.44-0.91 where "key fob" gave 0.05-0.79)')
     a = ap.parse_args()
     hang.TCP += a.tip / 1000
     pk = Pick(a)
