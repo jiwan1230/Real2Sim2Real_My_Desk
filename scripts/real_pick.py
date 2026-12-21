@@ -5,8 +5,10 @@ world is the real desk frame (desk top z = 0). The sim's top camera is replaced 
 "key fob" there, its pixels cut with the desk plane, gives the coarse key c0 and the key's points (fob features).
 There is no depth, so no obstacle map: the desk around the key must be clear. The hang is loop_hang_eval's branch K
 (the fitted loop carried in the hand, the insertion scorer's order) onto the measured hook tips (hook_locate.py),
-with the sim's shelf and partition moved there as the only obstacles. Every stage that moves the arm waits for
-y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
+with the sim's shelf and partition moved there as the only obstacles; before threading, two wrist views with the
+hand turned as it threads, the tip clicked in each, move the threading onto the measured tip (the map from other arm
+poses was ~1 cm off there). Every stage that moves the arm waits for y + Enter; Ctrl+C stops sending commands (the
+arm holds its last target).
 
     ssh -N -L 47123:127.0.0.1:47123 airslab &                   # SAM3 (sam3_server.py running there)
     python real_pick.py --out ../real/pick/1221                   # real2sim venv
@@ -79,6 +81,17 @@ HOOK_LOOKS = ((0.08, 0), (0.08, -15), (0.08, 15), (0.11, 0))   # hook check: TCP
                                                  # deg down at it (look_poses; the camera sits ~9.5 cm behind the TCP)
 HOOK_BASELINE = 0.06                             # the two views' TCPs apart across the line of sight (m)
 GAP_MAX = 0.003                                  # the two clicked rays must pass this close to each other (m)
+PRE_X = (-0.06, -0.04, -0.02, 0.0, 0.02, 0.04, 0.06)   # pre-thread check: view TCPs from the insertion start, the hand
+PRE_Y = (0.0, 0.02, 0.03, 0.04, 0.05, 0.06)            # turned as it threads: along the image's x, its y (down: the tip rises in the
+PRE_BACK = (0.0, 0.03)                           # image, off the fingers; 1221_1855 try 1: hidden there) and toward the
+                                                 # robot (m); near the threading's joints (J5 is within 10 deg of -70)
+PRE_BASELINE = 0.04                              # the two views at least this far apart (m)
+FINGER_TOP = 480                                 # wrist images: the closed fingers' tips reach up to this row (px; the
+                                                 # sim's finger boxes project much smaller than the stock fingers)
+PRE_MARGIN = 60                                  # the mapped tip this far (px) above FINGER_TOP and from the ring and
+                                                 # the hanging body (the map was ~35 px off at 18 cm), 60 px inside
+                                                 # the image, in both views
+PRE_SHIFT_MAX = 0.025                            # a measured tip farther than this from the map is taken as a bad click
 LIMITS = np.array([(-150, 150), (0, 180), (-170, 0), (-100, 100), (-70, 70), (-120, 120)], float)   # encoder, deg
 
 
@@ -116,6 +129,9 @@ class Obstacles:
         idx = np.arange(len(self.P)) if keep is None else np.nonzero(keep)[0]
         return idx[pc.points_near(self.P[idx], boxes, clear)]
 
+    def shift(self, v):
+        self.P, self.lo, self.hi = self.P + v, self.lo + v, self.hi + v
+
 
 def leg_secs(name, path):
     """How long a hang leg is streamed for: the threading, backing out and retreat at THREAD_S each, the rest at
@@ -123,6 +139,10 @@ def leg_secs(name, path):
     if name.startswith(("thread", "back", "retreat")):
         return THREAD_S
     return max(2.0, np.degrees(np.abs(np.diff(path, axis=0)).sum(0)).max() / HANG_DEG_S)
+
+
+def lerp(q0, q1, n=21):
+    return np.array([(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, n)])
 
 
 def load_pick(run_dir):
@@ -707,24 +727,33 @@ class Pick:
         """The hard checks on one plan_hang plan; its streamed legs into plan["legs"] (model joint paths): rise, slide
         aside, carry (to the midpoint, on to the insertion's start), the three threading lines, the way back out of the
         loop, straight back toward the robot, to the overview. "" if all pass, else why not."""
-        P, arm = self.P, self.P.arm
         Rh, o = plan["Rh"], plan["o"]
-        tcp = [w - Rh @ o for w in plan["way"]]
-        lerp = lambda q0, q1: np.array([(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, 21)])
         legs = [("rise", plan["rise"]), ("aside", plan["slide"]), ("to mid", lerp(plan["slide"][-1], plan["q_m"])),
                 ("to hook", lerp(plan["q_m"], plan["q_h"]))]
-        q = plan["q_h"]
+        try:
+            legs += self.thread_legs([w - Rh @ o for w in plan["way"]], Rh, plan["back"], plan["q_h"])
+        except AssertionError:
+            return "threading or retreat: IK"
+        legs.append(("to overview", lerp(legs[-1][1][-1], q_ov)))
+        plan["legs"] = legs = [(name, path) for name, path in legs if len(path) > 1]
+        return self.check_legs(legs, hook)
+
+    def thread_legs(self, tcp, Rh, back, q):
+        """From model joints q at tcp[0]: the threading lines through the TCP way points, straight back out of the loop
+        (lh.BACK along back) and straight back toward the robot (RETREAT). An IK failure raises AssertionError."""
+        arm, legs = self.P.arm, []
         for i, (a, b) in enumerate(zip(tcp, tcp[1:])):
             legs.append((f"thread {i + 1}", arm.line(a, Rh, b, Rh, q)))
             q = legs[-1][1][-1]
-        out = tcp[-1] - lh.BACK * plan["back"]
+        out = tcp[-1] - lh.BACK * back
         legs.append(("back out", arm.line(tcp[-1], Rh, out, Rh, q)))
-        try:
-            legs.append(("retreat", arm.line(out, Rh, out - [RETREAT, 0, 0], Rh, legs[-1][1][-1])))
-        except AssertionError:
-            return "retreat: IK"
-        legs.append(("to overview", lerp(legs[-1][1][-1], q_ov)))
-        plan["legs"] = legs = [(name, path) for name, path in legs if len(path) > 1]
+        legs.append(("retreat", arm.line(out, Rh, out - [RETREAT, 0, 0], Rh, legs[-1][1][-1])))
+        return legs
+
+    def check_legs(self, legs, hook):
+        """The hard checks on hang legs: encoder limits; the shelf, hooks and partition (threading and backing out
+        THREAD_CLEAR, the fingers free to meet hook's own points; else OBST_CLEAR); the desk. "" or why not."""
+        P = self.P
         try:
             for name, path in legs:
                 P.fingers(hang.OPEN if name in ("back out", "retreat", "to overview") else CLOSED)
@@ -743,9 +772,10 @@ class Pick:
             P.fingers(CLOSED)
         return ""
 
-    def draw_hang(self, img, cam, plan, F, g, hook, title):
+    def draw_hang(self, img, cam, plan, F, g, hook, title, shift=np.zeros(3)):
         """The measured hook tips (the target's tip-bend line in yellow), the planned way points and the loop as fitted,
-        carried rigidly in the hand to where the arm is now (green): the hook should go through it."""
+        carried rigidly in the hand to where the arm is now (green): the hook should go through it. shift: the
+        pre-thread check's, onto the hooks and the way points."""
         P = self.P
         p_c, R_c = P.arm.pose(g["down"][-1])
         p, R = P.arm.pose(P.model_q(self.robot.q()))
@@ -753,12 +783,130 @@ class Pick:
         img = img.copy()
         cv2.polylines(img, [P.project(cam, loop).round().astype(np.int32).reshape(-1, 1, 2)], True, (80, 255, 80), 2)
         for k, (E, B) in P.hooks.items():
-            uv = P.project(cam, np.array([E, B])).round().astype(int)
+            uv = P.project(cam, np.array([E, B]) + shift).round().astype(int)
             cv2.line(img, tuple(uv[0]), tuple(uv[1]), (0, 255, 255) if k == hook else (160, 160, 160), 3 if k == hook else 1)
-        for w in P.project(cam, np.array(plan["way"])).round().astype(int):
+        for w in P.project(cam, np.array(plan["way"]) + shift).round().astype(int):
             cv2.drawMarker(img, tuple(w), (255, 0, 255), cv2.MARKER_CROSS, 16, 2)
         cv2.putText(img, title, (20, 40), 0, 1.0, (255, 255, 255), 2)
         return img
+
+    def prethread_views(self, plan, hook, F, g, body_w):
+        """Two views of hook's mapped tip with the hand turned as it threads (plan's Rh), near the insertion start (the
+        arm's model errors there are the threading's, unlike the front views of --hook-check: 1221_1855 hang photos
+        saw hooks 3-5 7-10 mm off that map). TCPs on the PRE_X x PRE_Y x PRE_BACK grid with IK and the tip in view
+        (tip_clear); of the pairs at least PRE_BASELINE apart, the least travel whose lines there pass the free-move
+        checks. [(q_view, path), (q_view, path)] or None."""
+        P, arm = self.P, self.P.arm
+        Rh, q_h = plan["Rh"], plan["q_h"]
+        start = arm.pose(q_h)[0]
+        Rc = P.camera(q_h)[1]                                    # stays: the camera turns with the hand, Rh is kept
+        E = P.hooks[hook][0]
+        p_c, R_c = arm.pose(g["down"][-1])
+        held = (lh.loop_in_hand(F["P"], p_c, R_c), np.clip(2 * np.linalg.norm(body_w - F["c"]), 0.03, 0.08))
+        P.fingers(CLOSED)
+        pts = []
+        for x in PRE_X:
+            for y in PRE_Y:
+                for back in PRE_BACK:
+                    o = x * Rc[:, 0] + y * Rc[:, 1] - [back, 0, 0]
+                    q, ok = arm.ik(start + o, Rh, q_h, check=False)
+                    if ok and not P.check_enc(q)[1] and self.tip_clear(q, E, held):
+                        pts.append(o)
+        pairs = sorted(((np.linalg.norm(a) + np.linalg.norm(b - a), i, j) for i, a in enumerate(pts) for j, b in enumerate(pts)
+                        if np.linalg.norm(b - a) >= PRE_BASELINE), key=lambda t: t[0])
+        for _, i, j in pairs[:12]:
+            try:
+                a = arm.line(start, Rh, start + pts[i], Rh, q_h)
+                b = arm.line(start + pts[i], Rh, start + pts[j], Rh, a[-1])
+            except AssertionError:
+                continue
+            if self.tip_clear(a[-1], E, held) and self.tip_clear(b[-1], E, held) and \
+                    not self.check_legs([("view 1", a), ("view 2", b)], hook):
+                return [(a[-1], a), (b[-1], b)]
+        return None
+
+    def tip_clear(self, q, E, held):
+        """At model joints q: point E in front of the camera, 60 px inside the image, PRE_MARGIN px above FINGER_TOP and
+        clear of what the hand holds: held = (the loop in the TCP frame, the body's length hanging below its lowest
+        point, as a 12 mm thick line)."""
+        P = self.P
+        cam = P.camera(q)
+        if (E - cam[2]) @ cam[1][:, 2] < 0.05:
+            return False
+        u, v = P.project(cam, E)[0]
+        w, h = P.cal["image"]
+        if not (60 < u < w - 60 and 60 < v < FINGER_TOP - PRE_MARGIN):
+            return False
+        p, R = P.arm.pose(q)
+        loop = p + held[0] @ R.T
+        hull = cv2.convexHull(P.project(cam, loop).astype(np.float32))
+        if cv2.pointPolygonTest(hull, (float(u), float(v)), True) > -PRE_MARGIN:
+            return False
+        body = loop[np.argmin(loop[:, 2])] - np.outer(np.linspace(0, held[1], 9), [0, 0, 1])
+        depth = (body - cam[2]) @ cam[1][:, 2]
+        r = P.Km[0, 0] * 0.012 / np.maximum(depth, 0.02)
+        return bool(np.all(np.linalg.norm(P.project(cam, body) - [u, v], axis=1) > r + PRE_MARGIN))
+
+    def shifted_legs(self, plan, hook, shift, q, q_ov):
+        """The threading moved by shift, from model joints q: straight to the moved insertion start, the threading
+        lines, back out, retreat, to the overview; checked with the shelf's points moved alike. (legs, "") or
+        (None, why)."""
+        P, arm = self.P, self.P.arm
+        Rh, o = plan["Rh"], plan["o"]
+        tcp = [w - Rh @ o + shift for w in plan["way"]]
+        P.obst.shift(shift)
+        try:
+            legs = [("to start", arm.line(arm.pose(q)[0], Rh, tcp[0], Rh, q))]
+            legs += self.thread_legs(tcp, Rh, plan["back"], legs[-1][1][-1])
+            legs.append(("to overview", lerp(legs[-1][1][-1], q_ov)))
+            why = self.check_legs(legs, hook)
+        except AssertionError:
+            why = "IK"
+        finally:
+            P.obst.shift(-shift)
+        return (None, why) if why else (legs, "")
+
+    def prethread(self, plan, hook, views, F, g, q_ov):
+        """The pre-thread check on the arm: to the two views, the tip clicked in each, the rays crossed. A good
+        measurement (both clicked, rays within GAP_MAX, under PRE_SHIFT_MAX from the map) with checked shifted_legs from
+        the second view: (shift, legs), the arm at the second view. Else (None, None), the arm back at the insertion
+        start."""
+        P = self.P
+        E = P.hooks[hook][0]
+        obs = []
+        for i, (q_view, path) in enumerate(views):
+            self.follow(path, leg_secs("view", path))
+            img, q, name = self.capture(f"prethread{i + 1}")
+            cam = P.camera(q)
+            view = self.draw_hang(img, cam, plan, F, g, hook, f"hook {hook}: pre-thread view {i + 1}/2")
+            cv2.imwrite(str(self.out / f"{name}_hang.jpg"), view)
+            uv = click(img, P.project(cam, E)[0], f"훅 {hook} 끼우기 전 {i + 1}/2: 빨간 + 는 지도의 훅 끝입니다. "
+                                                  "실제 훅 끝(위로 꺾인 끝의 둥근 캡 중심)을 클릭")
+            if uv is not None:
+                obs.append((cam, uv, name))
+        why = "두 사진 모두 클릭해야 잴 수 있습니다"
+        if len(obs) == 2:
+            X, gaps = P.triangulate([(c, uv) for c, uv, _ in obs])
+            shift = X - E
+            print(f"훅 {hook}: 끼우기 전 측정 끝 desk {np.round(X * 1e3).astype(int)} mm, 지도 대비 x {shift[0] * 1e3:+.1f} (벽 쪽), "
+                  f"y {shift[1] * 1e3:+.1f}, z {shift[2] * 1e3:+.1f} mm; 광선 간격 {max(gaps) * 1e3:.1f} mm")
+            json.dump(dict(hook=hook, tip_desk_m=X.round(5).tolist(), map_desk_m=E.round(5).tolist(),
+                           shift_mm=(shift * 1e3).round(1).tolist(), gap_mm=round(max(gaps) * 1e3, 2),
+                           clicks={n: uv.round(1).tolist() for _, uv, n in obs}),
+                      open(self.out / f"prethread_{self.n:02d}.json", "w"), indent=1)
+            if max(gaps) > GAP_MAX:
+                why = f"광선 간격 {max(gaps) * 1e3:.1f} mm > {GAP_MAX * 1e3:.0f} mm (클릭 확인)"
+            elif np.linalg.norm(shift) > PRE_SHIFT_MAX:
+                why = f"지도와 {np.linalg.norm(shift) * 1e3:.0f} mm 차이 > {PRE_SHIFT_MAX * 1e3:.0f} mm (클릭 확인)"
+            else:
+                legs, why = self.shifted_legs(plan, hook, shift, views[-1][0], q_ov)
+                if legs is not None:
+                    return shift, legs
+                why = f"옮긴 끼우기 경로가 검사를 통과하지 못했습니다 ({why})"
+        print(f"끼우기 전 측정을 쓰지 않습니다: {why}. 끼우기 시작점으로 돌아갑니다.")
+        for q_view, path in reversed(views):
+            self.follow(path[::-1], leg_secs("view", path))
+        return None, None
 
     def hang(self, F, g, c0, q_ov):
         """Hang the held key on the first of --hook with a plan: carry, thread, let go, back out, overview. False when it
@@ -781,6 +929,8 @@ class Pick:
               + f" ({time.time() - t:.0f} s 계획)")
         json.dump({"hook": hook, "info": info, "tried": tried, "legs": {n: np.asarray(p).tolist() for n, p in legs}},
                   open(self.out / f"hang_{self.n:02d}.json", "w"))
+        views = self.prethread_views(plan, hook, F, g, c0)
+        print(f"끼우기 전 확인 자세: {'있음' if views else '없음 (지도 그대로 끼웁니다)'}")
         carry = [(n, p) for n, p in legs if n in ("rise", "aside", "to mid", "to hook")]
         thread = [(n, p) for n, p in legs if n.startswith("thread")]
         done = []
@@ -804,25 +954,42 @@ class Pick:
         view = self.draw_hang(img, cam, plan, F, g, hook, f"hook {hook}: insertion start")
         cv2.imwrite(str(self.out / f"{name}_hang.jpg"), view)
         show(view)
-        if ask(f"훅을 링에 끼웁니다 ({len(thread)}구간, 각 {THREAD_S:.0f}초). 초록 링 안으로 노란 훅이 지나가야 합니다.") != "y":
+        tail = [(n, p) for n, p in legs if n in ("back out", "retreat", "to overview")]
+        shift = np.zeros(3)
+        if views is None:
+            print(f"끼우기 전 확인: 훅 끝이 손가락에 가리지 않는 자세가 없습니다 (IK, 선반/벽 {OBST_CLEAR * 1e3:.0f} mm, 관절 한계). "
+                  "지도 그대로 끼웁니다.")
+        elif ask(f"끼우기 전 확인: 끼울 때와 같은 손 방향으로 {PRE_BASELINE * 100:.0f} cm 떨어진 두 곳에서 훅 {hook} 끝을 찍습니다 "
+                 "(사진마다 창에서 훅 끝 클릭).") == "y":
+            s, moved = self.prethread(plan, hook, views, F, g, q_ov)
+            if moved is not None:
+                shift = s
+                done.extend((f"view {i + 1}", p) for i, (_, p) in enumerate(views))
+                thread = [(n, p) for n, p in moved if n == "to start" or n.startswith("thread")]
+                tail = [(n, p) for n, p in moved if n in ("back out", "retreat", "to overview")]
+        secs.update({n: leg_secs(n, p) for n, p in thread + tail + [(f"view {i + 1}", p) for i, (_, p) in enumerate(views or [])]})
+        moved_by = (f" 측정한 훅 끝으로 {np.linalg.norm(shift) * 1e3:.0f} mm 옮긴 경로." if shift.any() else "")
+        if ask(f"훅을 링에 끼웁니다 ({len(thread)}구간, 각 {THREAD_S:.0f}초).{moved_by} 초록 링 안으로 노란 훅이 지나가야 "
+               "합니다.") != "y":
             undo()
             return False
         run(thread)
         img, _, name = self.capture("threaded")
-        view = self.draw_hang(img, self.P.camera(self.now()), plan, F, g, hook, f"hook {hook}: threaded")
+        view = self.draw_hang(img, self.P.camera(self.now()), plan, F, g, hook, f"hook {hook}: threaded", shift)
         cv2.imwrite(str(self.out / f"{name}_hang.jpg"), view)
         show(view)
         if ask(f"그리퍼를 열고 {lh.BACK * 100:.1f} cm 빼낸 뒤 {RETREAT * 100:.0f} cm 물러나 overview 로 갑니다.") != "y":
             undo()
             return False
         self.robot.grip(OPEN_UM)
-        for name, path in [(n, p) for n, p in legs if n in ("back out", "retreat", "to overview")]:
+        for name, path in tail:
             self.follow(path, secs[name])
             if name == "retreat":
                 img, _, shot = self.capture("hung")
                 show(img)
         hung = ask("키가 훅에 걸려 있습니까? (기록만 합니다)") == "y"
-        json.dump({"hook": hook, "hung": hung, "info": info}, open(self.out / f"{shot}_result.json", "w"))
+        json.dump({"hook": hook, "hung": hung, "info": info, "shift_mm": (shift * 1e3).round(1).tolist()},
+                  open(self.out / f"{shot}_result.json", "w"))
         return True
 
     def dry_hang(self, run_dir, q_ov):
@@ -843,6 +1010,18 @@ class Pick:
                   f"{plan['sign']:+d}, aside {plan['aside']}, 몸통이 집은 곳 아래 {-plan['body_z'] * 1e3:.0f} mm, "
                   f"계획 {time.time() - t:.0f} s; 탈락 {fails}")
             print("   구간: " + ", ".join(f"{n} {s:.1f}s" for n, s in secs.items()))
+            views = self.prethread_views(plan, hook, F, g, F["c0"])
+            if views is None:
+                print("   끼우기 전 확인: 훅 끝이 손가락에 가리지 않는 자세 없음")
+            else:
+                E = self.P.hooks[hook][0]
+                print("   끼우기 전 확인: " + " | ".join(
+                    f"카메라-훅 끝 {np.linalg.norm(self.P.camera(q)[2] - E) * 100:.0f} cm, 픽셀 "
+                    f"{self.P.project(self.P.camera(q), E)[0].round().astype(int)}, J {np.round(self.P.enc_deg(q)).astype(int)}, "
+                    f"이동 {leg_secs('view', path):.1f}s" for q, path in views))
+                for sh in ((3, -9, -1), (0, 10, 0), (0, -15, 5)):   # 1221_1855's hang photos, and either side
+                    legs, why = self.shifted_legs(plan, hook, np.array(sh) / 1000, views[-1][0], q_ov)
+                    print(f"   {sh} mm 옮긴 끼우기: {'통과' if legs is not None else why}")
             json.dump({"hook": hook, "info": info, "tried": tried, "legs": {n: np.asarray(p).tolist() for n, p in plan["legs"]}},
                       open(self.out / f"dryhang_{hook}.json", "w"))
 
