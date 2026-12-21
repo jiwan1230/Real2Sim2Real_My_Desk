@@ -1,0 +1,657 @@
+"""The sim's truth-free car-key pick (key_pick_eval.py --loop: SAM3 masks, the wrist looks, the loop fit, the grasp
+scorer) on the real PiPER. Wrist D455 turned 180 with the hand-eye of handeye_all_fitJ.json (model q = encoder q +
+its joint offsets); the base placed in the desk frame by scene_register.py (base_in_desk.json), so the planner's
+world is the real desk frame (desk top z = 0). The sim's top camera is replaced by one wrist overview image: SAM3
+"key fob" there, its pixels cut with the desk plane, gives the coarse key c0 and the key's points (fob features).
+There is no depth, so no obstacle map: the desk around the key must be clear. Every stage that moves the arm waits
+for y + Enter; Ctrl+C stops sending commands (the arm holds its last target).
+
+    ssh -N -L 47123:127.0.0.1:47123 airslab &                   # SAM3 (sam3_server.py running there)
+    python real_pick.py --out ../real/pick/1221                   # real2sim venv
+    python real_pick.py --dry                                     # plan check only: no arm, camera or SAM3
+    python real_pick.py --air-test                                # first: the streamed 6 cm line in the air
+    python real_pick.py --tip 3                                   # pinch 3 mm nearer the fingertips (fingers stay higher)
+"""
+import argparse
+import json
+import os
+import pickle
+import select
+import sys
+import time
+from collections import deque
+from pathlib import Path
+
+import cv2
+import mujoco
+import numpy as np
+from scipy.spatial.transform import Rotation as Rot
+
+import key_pick_eval as kpe
+import key_skill as ks
+import loop_fit as lf
+import perception as pc
+import piper_hang_demo as hang
+
+ROOT = Path(__file__).resolve().parents[1]
+CAL = ROOT / "real/handeye/1221/handeye_all_fitJ.json"
+REG = ROOT / "real/scene/1221b/base_in_desk.json"
+SCORER = ROOT / "data/loops/grasp_scorer_loop.pkl"
+SAM = (("127.0.0.1", 47123), os.environ.get("REAL2SIM_SAM_KEY", "").encode())
+SPEED, SLOW = 15, 8                              # MOVE J speed (%): free moves, settling after a stream
+DESCEND_S, LIFT_S = 5.0, 4.0                     # the 6 cm descent and lift, each streamed as one motion (s)
+STREAM_HZ, STREAM_SPEED = 100, 30                # targets per second while streaming, and MOVE J's speed cap then (%)
+LAG_DEG = 3.0                                    # a streamed joint this far behind its target stops the stream
+ZONE = (0.37, 20.0)                              # overview aim: this far from the base (m), this far right of its x (deg)
+OVERVIEWS = ((0.30, 70), (0.25, 60), (0.20, 50), (0.20, 40))   # overview TCP pose: distance (m), deg down (look_poses),
+                                                 # the first in reach (2026-12-21: only (0.20, 50), camera 27 cm up)
+KEY_H, FOB_TOP = 0.006, 0.010                    # heights (m) the overview's key pixels are put at: c0, the key points
+REGION = (0.20, 0.45)                            # c0 must lie this far from the base (key_pick_eval: 0.2-0.45)
+FLOOR = 0.004                                    # fingers above the desk at the pinch (sim 0.002; +2 mm for desk error)
+LINK_CLEAR = 0.010                               # links and the D455 above the desk on free moves (m)
+NEAR_BASE = 0.07                                 # links within this of the base axis are not over the desk
+OPEN_UM, EFFORT = 2 * round(hang.OPEN * 1e6), 1500   # gripper width when open (0.001 mm), squeeze (0.001 N m)
+RELOOK_PX = 0.0                                  # always two more views from higher up (sim: RMS > 3 px): at 45 deg
+                                                 # down a flat ring and one standing to face the camera look alike
+                                                 # (real/pick/1221_1514 fit_04: a flat ring fitted standing, 18 mm up)
+EMPTY_UM = 600                                   # a closed jaw narrower than this holds nothing (sim: 0.6 mm)
+D455_BOX = ((-0.075, 0.075), (-0.016, 0.016), (-0.028, 0.002))   # the housing in the colour camera's frame (m)
+LIMITS = np.array([(-150, 150), (0, 180), (-170, 0), (-100, 100), (-70, 70), (-120, 120)], float)   # encoder, deg
+
+
+class NoObstacles:
+    """Arm.occ without depth: nothing but the desk (checked apart) near the arm."""
+
+    def near(self, boxes, clear):
+        return np.zeros(0, int)
+
+
+def T(R, t):
+    M = np.eye(4)
+    M[:3, :3], M[:3, 3] = R, t
+    return M
+
+
+class Planner:
+    """The sim's PiPER (piper_hang_demo spec) with its mount moved so base_link sits where the real base is."""
+
+    def __init__(self):
+        self.cal = json.load(open(CAL))
+        self.Km, self.dist = np.array(self.cal["K"]), np.array(self.cal["dist"])
+        self.K4 = np.array([self.Km[0, 0], self.Km[1, 1], self.Km[0, 2], self.Km[1, 2]])
+        self.dq = np.array(self.cal["joint_offsets_deg"])
+        self.l6_cam = np.array(self.cal["l6_cam"])
+        reg = json.load(open(REG))
+        m = hang.make_spec(ROOT / "sim/desk_v1.xml").compile()
+        d = mujoco.MjData(m)
+        mujoco.mj_resetDataKeyframe(m, d, 0)
+        mujoco.mj_forward(m, d)
+        mt, bb = m.body("piper_mount").id, m.body("piper/base_link").id
+        T_wm = T(d.xmat[mt].reshape(3, 3), d.xpos[mt])
+        T_wb = T(d.xmat[bb].reshape(3, 3), d.xpos[bb])
+        T_new = T(np.array(reg["R_desk_base"]), reg["base_in_desk_m"]) @ np.linalg.inv(T_wb) @ T_wm
+        m.body_pos[mt] = T_new[:3, 3]
+        m.body_quat[mt] = Rot.from_matrix(T_new[:3, :3]).as_quat()[[3, 0, 1, 2]]
+        d.qpos[:6] = 0
+        d.qpos[6], d.qpos[7] = hang.OPEN, -hang.OPEN
+        mujoco.mj_forward(m, d)
+        self.m, self.d = m, d
+        self.arm = kpe.Arm(m, d)
+        self.arm.occ = NoObstacles()
+        self.base = d.xpos[bb].copy()
+        self.Rb = d.xmat[bb].reshape(3, 3).copy()
+        self.l6 = m.body("piper/link6").id
+        self.fing = set(self.arm.finger_geoms)
+        kpe.W = dict(aperture=hang.OPEN, scorer=pickle.load(open(SCORER, "rb")), key_pts=None, loop=True)
+        kpe.FLOOR = FLOOR
+
+    def model_q(self, enc_deg):
+        return np.radians(np.asarray(enc_deg) + self.dq)
+
+    def enc_deg(self, q):
+        return np.degrees(q) - self.dq
+
+    def set_q(self, q):
+        self.d.qpos[:6] = q
+        mujoco.mj_forward(self.m, self.d)
+
+    def camera(self, q):
+        """key_skill.camera's (K, R, centre) of the real D455 at model joints q."""
+        k = self.arm.k
+        k.qpos[:6] = q
+        mujoco.mj_kinematics(self.m, k)
+        C = T(k.xmat[self.l6].reshape(3, 3), k.xpos[self.l6]) @ self.l6_cam
+        return self.K4, C[:3, :3].copy(), C[:3, 3].copy()
+
+    def undistort(self, uv):
+        return cv2.undistortPoints(np.asarray(uv, float).reshape(-1, 1, 2), self.Km, self.dist, P=self.Km).reshape(-1, 2)
+
+    def project(self, cam, P):
+        """Distorted pixels of world points P (for overlays)."""
+        _, R, t = cam
+        return cv2.projectPoints(np.atleast_2d(P).astype(float), cv2.Rodrigues(R.T)[0], -R.T @ t, self.Km, self.dist)[0].reshape(-1, 2)
+
+    def on_plane(self, cam, uv, z):
+        """World points where the rays of distorted pixels uv meet the horizontal plane at height z."""
+        _, R, t = cam
+        n = cv2.undistortPoints(np.asarray(uv, float).reshape(-1, 1, 2), self.Km, self.dist).reshape(-1, 2)
+        v = np.c_[n, np.ones(len(n))] @ R.T
+        return t + v * ((z - t[2]) / v[:, 2])[:, None]
+
+    def zone(self):
+        fwd = self.Rb[:, 0] * [1, 1, 0]
+        fwd /= np.linalg.norm(fwd)
+        right = np.cross(fwd, ks.Z)
+        a = np.radians(ZONE[1])
+        return np.r_[(self.base + ZONE[0] * (np.cos(a) * fwd + np.sin(a) * right))[:2], 0.0]
+
+    def clearance(self, q, fingers=True):
+        """Lowest point over the desk at model joints q (m): the moving links' boxes farther than NEAR_BASE from the base
+        axis (fingers too unless fingers=False) and the D455 housing; and which."""
+        low, what = np.inf, ""
+        for g, (c, R, h) in zip(self.arm.links, self.arm.boxes(q)):
+            if not fingers and g in self.fing:
+                continue
+            corners = c + (np.array(np.meshgrid(*[[-1, 1]] * 3)).reshape(3, -1).T * h) @ R.T
+            corners = corners[np.linalg.norm((corners - self.base)[:, :2], axis=1) > NEAR_BASE]
+            if len(corners) and corners[:, 2].min() < low:
+                low, what = corners[:, 2].min(), self.m.body(self.m.geom_bodyid[g]).name
+        _, R, t = self.camera(q)
+        box = np.array(np.meshgrid(*D455_BOX)).reshape(3, -1).T @ R.T + t
+        if box[:, 2].min() < low:
+            low, what = box[:, 2].min(), "D455"
+        return low, what
+
+    def path_ok(self, path, need=LINK_CLEAR, fingers=True):
+        worst = min((self.clearance(q, fingers) for q in path), key=lambda x: x[0])
+        return worst[0] >= need, worst
+
+    def joint_path(self, q0, q1, n=25):
+        return [q0 + s * (q1 - q0) for s in np.linspace(0, 1, n)]
+
+    def check_enc(self, q):
+        e = self.enc_deg(q)
+        bad = [i + 1 for i in range(6) if not LIMITS[i, 0] - 0.5 <= e[i] <= LIMITS[i, 1] + 0.5]
+        return np.clip(e, LIMITS[:, 0], LIMITS[:, 1]), bad
+
+
+class Robot:
+    """piper_sdk V3 over CAN: joint moves (MOVE J, position-speed mode) and the gripper's width."""
+
+    def __init__(self, can="can0"):
+        sys.path.append(os.path.expanduser("~/.local/lib/python3.10/site-packages"))   # piper_sdk, python-can
+        from piper_sdk import C_PiperInterface_V3
+        self.p = C_PiperInterface_V3(can_name=can)
+        self.p.ConnectPort()
+        time.sleep(1.0)
+        if self.p.GetCanFps() < 1:
+            raise SystemExit("CAN 피드백이 없습니다: can0 이 켜져 있고 팔 전원이 들어와 있는지 확인하세요.")
+
+    def q(self):
+        j = self.p.GetArmJointMsgs().joint_state
+        return np.array([getattr(j, f"joint_{i}") for i in range(1, 7)]) / 1000
+
+    def status(self):
+        return self.p.GetArmStatus().arm_status
+
+    def width_um(self):
+        return self.p.GetArmGripperMsgs().gripper_state.grippers_angle
+
+    def enable(self):
+        t0 = time.time()
+        while not self.p.EnablePiper():
+            if time.time() - t0 > 5:
+                raise SystemExit("5초 안에 enable 되지 않았습니다 (티칭 모드, 비상정지, 오류 상태 확인).")
+            time.sleep(0.01)
+        self.p.GripperCtrl(0, 1000, 0x02, 0)
+        self.p.GripperCtrl(0, 1000, 0x01, 0)
+
+    def grip(self, width_um, effort=EFFORT, secs=1.2):
+        t_end = time.time() + secs
+        while time.time() < t_end:
+            self.p.GripperCtrl(int(width_um), int(effort), 0x01, 0)
+            time.sleep(0.01)
+        return self.width_um()
+
+    def stream(self, path_deg, secs, rate=STREAM_HZ):
+        """Follow the encoder joint path path_deg (N x 6, deg) in secs as one motion: the target slides along it on a
+        min-jerk time profile and is sent at rate Hz, so the arm tracks a moving target (go() per waypoint stopped and
+        restarted every 6 mm, 2026-12-21: jerky). Holds where it is if a joint falls LAG_DEG behind."""
+        path = np.asarray(path_deg, float)
+        n = max(2, int(secs * rate))
+        t0 = time.time()
+        for i in range(1, n + 1):
+            s = i / n
+            s = s ** 3 * (10 - 15 * s + 6 * s * s)
+            x = s * (len(path) - 1)
+            j = min(int(x), len(path) - 2)
+            tgt = path[j] + (x - j) * (path[j + 1] - path[j])
+            self.p.MotionCtrl_2(0x01, 0x01, STREAM_SPEED, 0x00)
+            self.p.JointCtrl(*[round(v * 1000) for v in tgt])
+            q = self.q()
+            if np.abs(q - tgt).max() > LAG_DEG:
+                self.go(q, SLOW, tol=1.0)
+                raise RuntimeError(f"스트림 중단: 관절이 목표보다 {np.abs(q - tgt).max():.1f}° 뒤처짐 (현재 {np.round(q, 2)})")
+            time.sleep(max(0.0, t0 + i / rate - time.time()))
+        return self.go(path[-1], SLOW, tol=0.3)
+
+    def go(self, enc_deg, speed, tol=0.4, timeout=25.0):
+        """Command encoder joints (deg) until all are within tol and still for 0.3 s; the reached joints."""
+        tgt = [round(v * 1000) for v in enc_deg]
+        t0, hist = time.time(), deque()
+        while True:
+            self.p.MotionCtrl_2(0x01, 0x01, int(speed), 0x00)
+            self.p.JointCtrl(*tgt)
+            time.sleep(0.01)
+            q, now = self.q(), time.time()
+            hist.append((now, q))
+            while now - hist[0][0] > 0.3:
+                hist.popleft()
+            if (np.abs(q - enc_deg).max() < tol and now - hist[0][0] > 0.25
+                    and np.ptp(np.array([h[1] for h in hist]), axis=0).max() < 0.05):
+                return q
+            if now - t0 > timeout:
+                raise RuntimeError(f"{timeout:.0f}초 안에 도달하지 못했습니다: 목표 {np.round(enc_deg, 2)}, 현재 {np.round(q, 2)}, "
+                                   f"상태 {self.status()}")
+
+
+class Camera:
+    def __init__(self):
+        from wrist_preview import colour_device
+        self.cap = colour_device()
+        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        for _ in range(10):
+            self.cap.read()
+
+    def grab(self, flush=6):
+        for _ in range(flush):
+            self.cap.grab()
+        ok, im = self.cap.retrieve()
+        assert ok, "no colour frame"
+        return cv2.rotate(im, cv2.ROTATE_180)
+
+
+def tint(img, mask, col):
+    out = img.copy()
+    out[mask] = (0.5 * out[mask] + 0.5 * np.array(col)).astype(np.uint8)
+    return out
+
+
+def show(img, title="real pick"):
+    cv2.imshow(title, cv2.resize(img, (960, 540)))
+    cv2.waitKey(1)
+
+
+def ask(prompt):
+    """y + Enter in the terminal; the image window stays live meanwhile."""
+    print(f"\n>>> {prompt} [y/N] ", end="", flush=True)
+    while True:
+        cv2.waitKey(50)
+        if select.select([sys.stdin], [], [], 0)[0]:
+            return sys.stdin.readline().strip().lower()
+
+
+class Pick:
+    def __init__(self, a):
+        self.P, self.out = Planner(), Path(a.out)
+        self.out.mkdir(parents=True, exist_ok=True)
+        self.dry, self.air = a.dry, a.air_test
+        if not a.dry:
+            self.sam = pc.Sam3Client(*SAM)
+            self.robot, self.cam = Robot(a.can), Camera()
+        self.n = 0
+
+    # --- arm moves (model joints), each path checked against the desk first --------------------------------------
+    def now(self):
+        return self.P.model_q(self.robot.q()) if not self.dry else self.q_dry
+
+    def move(self, q, speed=SPEED, tol=0.4, need=LINK_CLEAR, fingers=True):
+        q0 = self.now()
+        ok, (low, what) = self.P.path_ok(self.P.joint_path(q0, q), need, fingers)
+        enc, bad = self.P.check_enc(q)
+        if not ok or bad:
+            raise RuntimeError(f"이동 거부: 책상 위 최저점 {low * 1e3:.0f} mm ({what}), 한계 밖 관절 {bad}")
+        if self.dry:
+            self.q_dry = q
+            return q
+        return self.P.model_q(self.robot.go(enc, speed, tol))
+
+    def follow(self, path, secs):
+        """Stream a model joint path (the descent or the lift) after checking every point: links and the D455 above the
+        desk (fingers apart), encoder limits, and that the arm is at its start."""
+        path = [np.asarray(q) for q in path]
+        ok, (low, what) = self.P.path_ok(path, need=0.004, fingers=False)
+        encs = [self.P.check_enc(q) for q in path]
+        bad = sorted({j for _, b in encs for j in b})
+        off = np.degrees(np.abs(self.now() - path[0]).max())
+        if not ok or bad or off > 1.0:
+            raise RuntimeError(f"이동 거부: 책상 위 최저점 {low * 1e3:.0f} mm ({what}), 한계 밖 관절 {bad}, 시작점과 {off:.1f}° 차이")
+        if self.dry:
+            self.q_dry = path[-1]
+            return path[-1]
+        return self.P.model_q(self.robot.stream([e for e, _ in encs], secs))
+
+    def air_test(self, q_ov):
+        """The streamed descent and lift on a straight 6 cm vertical line in the air at the overview pose."""
+        if ask(f"공중 테스트: overview 자세에서 6 cm 를 {DESCEND_S:.0f}초에 내려갔다가 {LIFT_S:.0f}초에 올라옵니다.") != "y":
+            return
+        self.move(q_ov)
+        p, R = self.P.arm.pose(q_ov)
+        line = self.P.arm.line(p, R, p - [0, 0, 0.06], R, q_ov)
+        t = time.time()
+        self.follow(line, DESCEND_S)
+        print(f"  내려감 {time.time() - t:.1f} s")
+        time.sleep(1.0)
+        t = time.time()
+        self.follow(line[::-1], LIFT_S)
+        print(f"  올라옴 {time.time() - t:.1f} s")
+
+    def capture(self, tag):
+        for attempt in range(5):                                  # 1221_1514: a frame right after go() saw the arm settle
+            hist, t0 = deque(), time.time()
+            while time.time() - t0 < 3.0:                         # still for 0.5 s (joints within 0.03 deg)
+                hist.append((time.time(), self.robot.q()))
+                while hist[-1][0] - hist[0][0] > 0.5:
+                    hist.popleft()
+                if hist[-1][0] - hist[0][0] > 0.45 and np.ptp(np.array([h[1] for h in hist]), axis=0).max() < 0.03:
+                    break
+                time.sleep(0.02)
+            q_enc = self.robot.q()
+            img = self.cam.grab()
+            q2 = self.robot.q()
+            if np.abs(q2 - q_enc).max() < 0.1:
+                break
+            print(f"  사진 중 팔이 {np.abs(q2 - q_enc).max():.2f}° 움직여서 다시 찍습니다", flush=True)
+        else:
+            raise RuntimeError("팔이 멈추지 않아 사진을 못 찍었습니다")
+        name = f"{self.n:02d}_{tag}"
+        self.n += 1
+        cv2.imwrite(str(self.out / f"{name}.png"), img)
+        json.dump({"q_deg": q2.round(3).tolist(), "time": time.time()}, open(self.out / f"{name}.json", "w"))
+        return img, self.P.model_q(q2), name
+
+    # --- step 1: overview -> coarse key, key points ---------------------------------------------------------------
+    def overview_q(self):
+        Z0 = self.P.zone()
+        for dist, elev in OVERVIEWS:
+            pose = ks.look_poses(Z0, self.P.base, 0.0, dist=dist, elev=np.radians(elev))[0]
+            sol = ks.solve_look(self.P.arm, [pose], [np.zeros(6), self.P.arm.home], restarts=16)
+            if sol is not None and not self.P.check_enc(sol[0])[1] and self.P.path_ok(self.P.joint_path(np.zeros(6), sol[0]))[0]:
+                return sol[0], Z0
+        raise SystemExit("overview pose out of reach")
+
+    def coarse(self, img, q, name):
+        cam = self.P.camera(q)
+        res = [r for r in self.sam(img[:, :, ::-1].copy(), kpe.KEY_TEXT, kpe.KEY_TH)
+               if REGION[0] < np.linalg.norm(self.P.on_plane(cam, [[(r[2][0] + r[2][2]) / 2, (r[2][1] + r[2][3]) / 2]], KEY_H)[0, :2]
+                                             - self.P.base[:2]) < REGION[1]]
+        if not res:
+            return None
+        mask, score, _ = res[0]
+        v, u = np.nonzero(mask)
+        c0 = self.P.on_plane(cam, np.c_[u, v], KEY_H).mean(0)
+        sub = np.c_[u, v][::3]
+        top = self.P.on_plane(cam, sub, FOB_TOP)
+        pts = np.vstack([top] + [np.c_[top[:, :2], np.full(len(top), z)] for z in np.arange(0.003, FOB_TOP, 0.003)])
+        pts = (np.unique(np.floor(pts / 0.002).astype(np.int64), axis=0) + 0.5) * 0.002
+        view = tint(img, mask, (60, 200, 255))
+        uv = self.P.project(cam, c0)[0]
+        cv2.drawMarker(view, tuple(np.round(uv).astype(int)), (0, 0, 255), cv2.MARKER_CROSS, 30, 3)
+        cv2.putText(view, f'"{kpe.KEY_TEXT}" {score:.2f}  c0 {np.round(c0 * 1e3).astype(int)} mm', (20, 40), 0, 1.0, (255, 255, 255), 2)
+        cv2.imwrite(str(self.out / f"{name}_key.jpg"), view)
+        show(view)
+        return c0, pts, float(score)
+
+    # --- step 2: wrist looks -> loop curve --------------------------------------------------------------------------
+    def plan_looks(self, c0, options, q):
+        for dist, elev in options:
+            poses = ks.look_poses(c0, self.P.base, kpe.BASELINE, dist=dist, elev=np.radians(elev))
+            looks = ks.solve_look(self.P.arm, poses, [q, self.P.arm.home])
+            if looks is None:
+                continue
+            path = sum([self.P.joint_path(a, b) for a, b in zip([q] + looks[:-1], looks)], [])
+            if self.P.path_ok(path)[0] and not self.P.check_enc(looks[0])[1] and not self.P.check_enc(looks[1])[1]:
+                return (dist, elev), looks
+        return None, None
+
+    def look(self, looks, c0, obs, views):
+        for q_look in looks:
+            self.move(q_look)
+            if self.dry:
+                continue
+            img, q, name = self.capture("look")
+            cam = self.P.camera(q)
+            inst = self.sam(img[:, :, ::-1].copy(), kpe.LOOP_TEXT, kpe.LOOP_TH)
+            uv = np.zeros((0, 2))
+            if inst:
+                v, u = np.nonzero(inst[0][0])
+                uv = np.c_[u, v][np.random.default_rng(0).permutation(len(u))[:400]].astype(float)
+            obs.append((cam, self.P.undistort(uv) if len(uv) else uv))
+            views.append((img, cam, inst[0][0] if inst else None, name, inst[0][1] if inst else 0.0))
+            print(f"  {name}: SAM3 \"loop\" {len(inst)}개, 최고 {views[-1][4]:.2f}, 픽셀 {len(uv)}", flush=True)
+
+    def fit(self, obs, c0):
+        seen = [o for o in obs if len(o[1]) >= 5]
+        if len(seen) < 2:
+            return None
+        return lf.fit_loop(seen, c0)
+
+    def draw_fit(self, views, F, c0):
+        tiles = []
+        for img, cam, mask, name, score in views:
+            view = tint(img, mask, (255, 80, 80)) if mask is not None else img.copy()
+            if F is not None:
+                uv = self.P.project(cam, F["P"]).round().astype(np.int32)
+                cv2.polylines(view, [uv.reshape(-1, 1, 2)], True, (80, 255, 80), 2)
+            cv2.drawMarker(view, tuple(np.round(self.P.project(cam, c0)[0]).astype(int)), (0, 0, 255), cv2.MARKER_CROSS, 24, 2)
+            cv2.putText(view, f"{name}  SAM {score:.2f}", (20, 40), 0, 1.0, (255, 255, 255), 2)
+            tiles.append(cv2.resize(view, (640, 360)))
+        while len(tiles) % 2:
+            tiles.append(np.zeros_like(tiles[0]))
+        grid = np.vstack([np.hstack(tiles[i:i + 2]) for i in range(0, len(tiles), 2)])
+        cv2.imwrite(str(self.out / f"fit_{self.n:02d}.jpg"), grid)
+        show(grid)
+
+    # --- step 3: grasp ------------------------------------------------------------------------------------------------
+    def grasp(self, F, desk_z=0.0):
+        q = self.now()
+        self.P.set_q(q)
+        plan = kpe.choose(self.P.arm, F["c"], F["n"], q, desk_z, fob="seen", curve=F["P"])
+        if plan is None:
+            return None
+        q_up, down = plan
+        ok, (low, what) = self.P.path_ok(down, need=0.004, fingers=False)
+        return dict(q_up=q_up, down=down, score=self.P.arm.score, rim_turn=self.P.arm.rim_turn, cand=self.P.arm.candidate,
+                    ok=ok, low=low, what=what, floor=self.P.arm.finger_floor(down[-1]))
+
+    def draw_plan(self, views, g):
+        img, cam = views[-1][0].copy(), views[-1][1]
+        tcp = np.array([self.P.arm.pose(q)[0] for q in g["down"]])
+        uv = self.P.project(cam, tcp).round().astype(np.int32)
+        cv2.polylines(img, [uv.reshape(-1, 1, 2)], False, (0, 255, 255), 2)
+        for c, R, h in self.P.arm.boxes(g["down"][-1], self.P.arm.finger_geoms):
+            corners = c + (np.array(np.meshgrid(*[[-1, 1]] * 3)).reshape(3, -1).T * h) @ R.T
+            hull = cv2.convexHull(self.P.project(cam, corners).astype(np.float32)).round().astype(np.int32)
+            cv2.polylines(img, [hull], True, (255, 0, 255), 2)
+        cv2.putText(img, f"score {g['score']:.2f}  rim/turn/tilt {g['rim_turn']}", (20, 40), 0, 1.0, (255, 255, 255), 2)
+        cv2.imwrite(str(self.out / f"plan_{self.n:02d}.jpg"), img)
+        show(img)
+
+    # --- the run ------------------------------------------------------------------------------------------------------
+    def run(self):
+        P = self.P
+        q_ov, Z0 = self.overview_q()
+        cam = P.camera(q_ov)
+        print(f"overview: 목표 {np.round(Z0 * 1e3).astype(int)} mm (desk), 카메라 높이 {cam[2][2] * 1e3:.0f} mm, "
+              f"관절(encoder) {np.round(P.enc_deg(q_ov), 1)}")
+        if self.dry:
+            self.q_dry = np.zeros(6)
+            return self.dry_run(q_ov, Z0)
+        q_enc = self.robot.q()
+        st = self.robot.status()
+        print(f"현재 관절 {np.round(q_enc, 1)}, 상태 {st}")
+        if st.ctrl_mode == 0x01 and all(self.robot.p.GetArmEnableStatus()):   # left enabled by an earlier run
+            if ask("팔이 이미 enable 되어 있습니다 (CAN 제어). 이 자세에서 이어서 합니다.") != "y":
+                return
+            self.robot.grip(OPEN_UM)
+            self.empty_um = 0
+            return self.after_enable(q_ov)
+        # as 05_go_zero_hold.py: leave teach mode only at the zero pose (J2, J3 +-5, J5 where it sags, others +-10)
+        if np.abs(q_enc[[1, 2]]).max() > 5 or np.abs(q_enc[[0, 3, 5]]).max() > 10 or not -5 < q_enc[4] < 35:
+            raise SystemExit("영점 자세가 아닙니다 (J2·J3 ±5°, J1·J4·J6 ±10°, J5 -5~35°). 손으로 영점에 옮긴 뒤 다시 실행하세요.")
+        from_teach = st.ctrl_mode == 0x02
+        if from_teach and st.teach_status not in (0x00, 0x02):
+            raise SystemExit("티칭 모드입니다: 영점 자세에서 티칭 버튼을 짧게 눌러 끈 뒤(LED off) 다시 실행하세요.")
+        if ask(f"{'티칭 모드를 해제하고 ' if from_teach else ''}팔을 enable 합니다 (그리퍼를 한 번 닫았다가 20 mm 로 엶). "
+               "팔 주변이 비어 있고 전원을 바로 뽑을 수 있습니까?") != "y":
+            return
+        if from_teach:
+            while self.robot.p.DisablePiper():
+                time.sleep(0.01)
+            time.sleep(0.5)
+        self.robot.enable()
+        self.empty_um = self.robot.grip(0, secs=1.5)
+        print(f"빈 그리퍼를 닫은 폭 {self.empty_um / 1000:.2f} mm, 연 폭 {self.robot.grip(OPEN_UM) / 1000:.1f} mm")
+        self.after_enable(q_ov)
+
+    def after_enable(self, q_ov):
+        if self.air:
+            self.air_test(q_ov)
+        self.attempts(q_ov)
+
+    def attempts(self, q_ov):
+        """Overview -> looks -> fit -> grasp, again until the overview gate is declined; then home and disable. Any
+        other declined gate goes back to the overview gate."""
+        P = self.P
+        while True:
+            if ask(f"overview 자세로 갑니다 ({SPEED}%).") != "y":
+                break
+            self.move(q_ov)
+            img, q, name = self.capture("overview")
+            k = self.coarse(img, q, name)
+            if k is None:
+                print("키를 못 찾았습니다 (SAM3 \"key fob\", 베이스에서 0.20-0.45 m). 키 위치를 바꾸고 다시 하세요.")
+                continue
+            c0, kpe.W["key_pts"], score = k
+            print(f"키 c0 {np.round(c0 * 1e3).astype(int)} mm, 베이스에서 {np.linalg.norm(c0[:2] - P.base[:2]) * 1e3:.0f} mm, SAM {score:.2f}")
+            elev, looks = self.plan_looks(c0, kpe.LOOKS, q)
+            if looks is None:
+                print("look 자세가 닿지 않습니다. 키를 베이스 쪽으로 옮기고 다시 하세요.")
+                continue
+            dcam = [np.linalg.norm(P.camera(x)[2] - c0) for x in looks]
+            if ask(f"look 2곳으로 갑니다 (TCP 가 키에서 {elev[0] * 100:.0f} cm, {elev[1]}° 아래; 카메라-키 "
+                   f"{dcam[0] * 100:.0f}/{dcam[1] * 100:.0f} cm).") != "y":
+                continue
+            obs, views = [], []
+            self.look(looks, c0, obs, views)
+            F = self.fit(obs, c0)
+            if F is not None and F["rms_px"] > RELOOK_PX:
+                elev2, more = self.plan_looks(c0, [o for o in kpe.LOOKS if o[0] <= elev[0] and o[1] > elev[1]], self.now())
+                if more is not None and ask(f"fit RMS {F['rms_px']:.1f} px: 위에서 2장 더 봅니다 {elev2}.") == "y":
+                    self.look(more, c0, obs, views)
+                    F = self.fit(obs, c0)
+            self.draw_fit(views, F, c0)
+            if F is None or F["rms_px"] > kpe.LOOP_ABSTAIN_PX:
+                print(f"링 fit 실패 (RMS {None if F is None else round(F['rms_px'], 1)} px): 포기합니다.")
+                continue
+            elev_deg = np.degrees(np.arcsin(min(1.0, abs(F["n"][2]))))
+            print(f"링 fit: 중심 {np.round(F['c'] * 1e3).astype(int)} mm, 축 기울기 {elev_deg:.0f}°, RMS {F['rms_px']:.2f} px")
+            json.dump({"c0": c0.tolist(), "c": F["c"].tolist(), "n": F["n"].tolist(), "P": F["P"].tolist(), "rms_px": F["rms_px"]},
+                      open(self.out / f"fit_{self.n:02d}.json", "w"))
+            g = self.grasp(F)
+            if g is None:
+                print("집을 후보가 없습니다 (IK, 손가락-링 간섭, 책상 높이).")
+                continue
+            self.draw_plan(views, g)
+            json.dump({k: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else v) for k, v in g.items()},
+                      open(self.out / f"plan_{self.n:02d}.json", "w"), default=str)
+            print(f"grasp: scorer {g['score']:.2f}, rim/turn/tilt {g['rim_turn']}, 손가락 최저 {g['floor'] * 1e3:.1f} mm, "
+                  f"내려가는 길 최저 {g['low'] * 1e3:.0f} mm ({g['what']})")
+            if not g["ok"]:
+                print("내려가는 길에서 팔이나 카메라가 책상에 너무 가깝습니다: 포기합니다.")
+                continue
+            if ask("집기 위 6 cm 지점으로 갑니다.") != "y":
+                continue
+            self.move(g["q_up"])
+            if ask(f"6 cm 를 {DESCEND_S:.0f}초에 이어서 내려가 그리퍼를 닫고 {LIFT_S:.0f}초에 올라옵니다.") != "y":
+                continue
+            self.follow(g["down"], DESCEND_S)
+            w = self.robot.grip(0, secs=1.5)
+            print(f"닫음: 그리퍼 폭 {w / 1000:.2f} mm")
+            self.follow(g["down"][::-1], LIFT_S)
+            time.sleep(1.0)
+            w = self.robot.width_um()
+            held = w > self.empty_um + EMPTY_UM
+            print(f"들어올림: 그리퍼 폭 {w / 1000:.2f} mm -> {'잡고 있음' if held else '빈 손'}")
+            img, _, name = self.capture("after")
+            show(img)
+            json.dump({"jaw_um": int(w), "held_by_jaw": bool(held)}, open(self.out / f"{name}_result.json", "w"))
+            if ask("그리퍼를 열어 키를 내려놓습니다 (약 6 cm 높이).") == "y":
+                self.robot.grip(OPEN_UM)
+        if ask(f"영점 자세로 돌아갑니다 ({SPEED}%).") == "y":
+            self.robot.grip(0, secs=0.8)
+            self.move(self.P.model_q(np.zeros(6)))
+            if ask("모터를 disable 합니다 (J5 가 자중으로 처집니다).") == "y":
+                while self.robot.p.DisablePiper():
+                    time.sleep(0.01)
+                print("disable 완료")
+
+    def dry_run(self, q_ov, Z0):
+        P = self.P
+        ok, worst = P.path_ok(P.joint_path(np.zeros(6), q_ov))
+        print(f"영점 -> overview: 책상 위 최저 {worst[0] * 1e3:.0f} mm ({worst[1]}), 통과 {ok}")
+        cam = P.camera(q_ov)
+        uv, depth = ks.project(cam, Z0)
+        print(f"overview 에서 목표점 픽셀 {uv[0].round()}, 거리 {depth[0] * 100:.0f} cm")
+        foot = P.on_plane(cam, [[0, 0], [1279, 0], [1279, 719], [0, 719]], 0.0)
+        print("overview 시야 (책상 위, desk mm):", np.round(foot[:, :2] * 1e3).astype(int).tolist())
+        self.q_dry = q_ov
+        rng = np.random.default_rng(1)
+        for trial in range(3):                                    # synthetic rings around the zone
+            c0 = Z0 + np.r_[rng.uniform(-0.06, 0.06, 2), KEY_H]
+            elev, looks = self.plan_looks(c0, kpe.LOOKS, q_ov)
+            if looks is None:
+                print(f"trial {trial}: c0 {np.round(c0 * 1e3).astype(int)} look 불가")
+                continue
+            dcam = [np.linalg.norm(P.camera(x)[2] - c0) * 100 for x in looks]
+            ang = rng.uniform(0, np.pi)
+            tilt = np.radians(rng.choice([20, 45, 70]))
+            n = np.r_[np.cos(tilt) * np.cos(ang), np.cos(tilt) * np.sin(ang), np.sin(tilt)]
+            c = c0 + np.r_[0, 0, 0.01]
+            th = np.linspace(0, 2 * np.pi, 96, endpoint=False)
+            b1 = np.cross(n, ks.Z if abs(n[2]) < 0.9 else [1, 0, 0])
+            b1 /= np.linalg.norm(b1)
+            b2 = np.cross(n, b1)
+            curve = c + 0.012 * (np.outer(np.cos(th), b1) + np.outer(np.sin(th), b2))
+            kpe.W["key_pts"] = c0 + rng.normal(0, 0.008, (200, 3)) * [1, 1, 0.3] - [0.02, 0, 0]
+            self.q_dry = looks[-1]
+            t0 = time.time()
+            g = self.grasp(dict(c=c, n=n, P=curve))
+            msg = "후보 없음" if g is None else (f"score {g['score']:.2f} rim/turn/tilt {g['rim_turn']} 손가락 최저 "
+                                              f"{g['floor'] * 1e3:.1f} mm, 내려가는 길 최저 {g['low'] * 1e3:.0f} mm ({g['what']}) ok {g['ok']}")
+            print(f"trial {trial}: c0 {np.round(c0 * 1e3).astype(int)}, look {elev}, 카메라-키 {dcam[0]:.0f}/{dcam[1]:.0f} cm, "
+                  f"링 기울기 {np.degrees(tilt):.0f}°: {msg} ({time.time() - t0:.1f} s)")
+            self.q_dry = q_ov
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(ROOT / "real/pick" / time.strftime("%m%d_%H%M")))
+    ap.add_argument("--can", default="can0")
+    ap.add_argument("--dry", action="store_true", help="plan checks only: no arm, camera or SAM3")
+    ap.add_argument("--air-test", action="store_true", help="first the streamed 6 cm line in the air at the overview")
+    ap.add_argument("--tip", type=float, default=0.0,
+                    help="mm: plan the pinch this much nearer the fingertips (TCP is 5 mm in from the finger ends)")
+    a = ap.parse_args()
+    hang.TCP += a.tip / 1000
+    pk = Pick(a)
+    try:
+        pk.run()
+    except KeyboardInterrupt:
+        print("\n중단: 명령 전송을 멈췄습니다. 팔은 마지막 목표 자세를 유지합니다 (전원을 끄기 전에 팔을 받치세요).")
+    except (RuntimeError, AssertionError) as e:
+        print(f"\n멈춤: {e}\n팔은 마지막 목표 자세를 유지합니다. 다시 실행하면 이 자세에서 이어서 합니다.")
+
+
+if __name__ == "__main__":
+    main()
