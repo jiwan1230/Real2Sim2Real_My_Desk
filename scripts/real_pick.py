@@ -48,6 +48,7 @@ import loop_fit as lf
 import loop_hang as lh
 import perception as pc
 import piper_hang_demo as hang
+import tip_pinch_bench as tpb
 
 ROOT = Path(__file__).resolve().parents[1]
 CAL = ROOT / "real/handeye/1221/handeye_all_fitJ.json"
@@ -100,6 +101,12 @@ FLAT_WIRE, FLAT_COILS, FLAT_BODY_HZ = 0.0006, 2, 0.004   # the key ring as the s
                                                  # ruled out fitting the key's own numbers)
 FLAT_TRIES = 300                                 # candidates tried in the scorer's order
 FLAT_LIFT = 0.06                                 # straight up after the squeeze (m)
+TIP_SCORER = tpb.SCORER                          # no standing-ring plan: tip_pinch_bench's pinch across the ring's faces
+                                                 # at any rim point, the hand tilted up to 50 deg (sim held-out: first
+                                                 # pick held 0.90; as this fallback, plans 0.77 -> 0.96 and the perp key
+                                                 # held 0.55 -> 0.92; real fits 20 -> 25 of 26 planned, 2026-12-22)
+TIP_EFFORT = 500                                 # its squeeze: 5 N, as the bench ran it
+TIP_LIFT = 0.06                                  # straight up after the squeeze (m; the bench lifts straight up)
 REAL_TIP = 0.135                                 # link6 z of the real finger ends: the model's finger boxes end there
                                                  # and project onto the real tips in the wrist photos (1222_1357
                                                  # 01_look, v 483 vs 482 px); the bench's 140 mm was the mesh's
@@ -528,6 +535,8 @@ class Pick:
         self.check = [int(k) for k in a.hook_check.split(",")] if a.hook_check else []
         self.obj = a.obj
         self.flat_clf = pickle.load(open(FLAT_SCORER, "rb"))
+        self.tip_clf = pickle.load(open(TIP_SCORER, "rb"))
+        self.grasp_mode = a.grasp
         self.touch_dir = a.touch
         self.dz = (a.dz / 1000 if a.dz is not None
                    else json.load(open(DESK_TOUCH))["dz_m"] if DESK_TOUCH.exists() and not a.touch else 0.0)
@@ -799,15 +808,39 @@ class Pick:
                         cand=int(k), ok=ok, low=low, what=what, floor=float(f["low_z"]), ring_r=R, g=g, dz=self.dz)
         return None
 
+    def tip_grasp(self, F, c0):
+        """No standing-ring plan: tip_pinch_bench.plan_real on this planner (dz, encoder limits, the key's points),
+        the scorer's order, the first the arm reaches; then TIP_LIFT straight up (else back along the approach).
+        None otherwise (why: self.tip_why)."""
+        q = self.now()
+        tpb._W.update(pk=self, rp=sys.modules[__name__], q_ov=q)
+        g = tpb.plan_real(F, c0, kpe.W.get("key_pts"), self.tip_clf)
+        self.tip_why = tpb._W["why"]
+        if g is None:
+            return None
+        P, arm = self.P, self.P.arm
+        p, R = arm.pose(g["down"][-1])
+        try:
+            lift = arm.line(p, R, p + [0, 0, TIP_LIFT], R, g["down"][-1])
+            if any(P.check_enc(x)[1] for x in lift) or not P.path_ok(list(lift), need=0.004, fingers=False)[0]:
+                raise AssertionError("lift")
+        except AssertionError:
+            lift = g["down"][::-1]
+        ok, (low, what) = P.path_ok(list(g["down"]), need=0.004, fingers=False)
+        g.update(lift=lift, ok=ok, low=low, what=what)
+        return g
+
     def draw_plan(self, views, g):
         img, cam = views[-1][0].copy(), views[-1][1]
         tcp = np.array([self.P.arm.pose(q)[0] for q in g["down"]])
         uv = self.P.project(cam, tcp).round().astype(np.int32)
         cv2.polylines(img, [uv.reshape(-1, 1, 2)], False, (0, 255, 255), 2)
+        self.P.fingers(g.get("open_um", OPEN_UM) / 2e6)          # the fingers as open as they will come down
         for c, R, h in self.P.arm.boxes(g["down"][-1], self.P.arm.finger_geoms):
             corners = c + (np.array(np.meshgrid(*[[-1, 1]] * 3)).reshape(3, -1).T * h) @ R.T
             hull = cv2.convexHull(self.P.project(cam, corners).astype(np.float32)).round().astype(np.int32)
             cv2.polylines(img, [hull], True, (255, 0, 255), 2)
+        self.P.fingers(hang.OPEN)
         cv2.putText(img, f"score {g['score']:.2f}  rim/turn/tilt {g['rim_turn']}", (20, 40), 0, 1.0, (255, 255, 255), 2)
         cv2.imwrite(str(self.out / f"plan_{self.n:02d}.jpg"), img)
         show(img)
@@ -1440,12 +1473,18 @@ class Pick:
             print(f"링 모양: 링 면이 책상에서 {up_deg:.0f}° 서 있음 -> "
                   + (f"누운 링 (≤ {90 - FLAT_ELEV:.0f}°): 모서리 먼저 집기 ({FLAT_F:.0f} N)" if elev_deg >= FLAT_ELEV
                      else f"선/기운 링 (> {90 - FLAT_ELEV:.0f}°): 링 위에서 양면 집기"))
-            if elev_deg >= FLAT_ELEV:
+            if self.grasp_mode == "tip":
+                print("  --grasp tip: 모서리 먼저/양면 집기를 건너뛰고 tip pinch 로 찾습니다")
+            elif elev_deg >= FLAT_ELEV:
                 g = self.flat_grasp(F, c0)
                 if g is None:
                     print(f"  모서리 먼저 집기 후보 없음 {dict(self.flat_why)}: 양면 집기로 찾습니다")
-            if g is None:
+            if g is None and self.grasp_mode != "tip":
                 g = self.grasp(F)
+            if g is None:
+                g = self.tip_grasp(F, c0)
+                print(("  " if self.grasp_mode == "tip" else "  양면 집기 후보 없음 -> ") + "손을 기울여 링 옆을 끝으로 집기 (tip pinch, sim 학습): "
+                      + (g["rim_turn"] if g else f"후보 없음 {dict(self.tip_why)}"))
             if g is not None and self.dz:
                 print(f"  팔이 모델보다 {self.dz * 1e3:.1f} mm 낮게 가므로 (desk touch) 그만큼 올린 손으로 찾은 계획입니다.")
             if g is None:
@@ -1458,7 +1497,7 @@ class Pick:
             self.draw_plan(views, g)
             json.dump({k: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else v) for k, v in g.items()},
                       open(self.out / f"plan_{self.n:02d}.json", "w"), default=str)
-            print(f"grasp{' (누운 링, 모서리 먼저)' if g.get('flat') else ''}: scorer {g['score']:.2f}, {g['rim_turn']}, "
+            print(f"grasp{' (누운 링, 모서리 먼저)' if g.get('flat') else ' (tip pinch)' if g.get('tip') else ''}: scorer {g['score']:.2f}, {g['rim_turn']}, "
                   f"손가락 최저 {g['floor'] * 1e3:.1f} mm, 내려가는 길 최저 {g['low'] * 1e3:.0f} mm ({g['what']})")
             if not g["ok"]:
                 print("내려가는 길에서 팔이나 카메라가 책상에 너무 가깝습니다: 포기합니다.")
@@ -1466,20 +1505,21 @@ class Pick:
             if ask("집기 위 6 cm 지점으로 갑니다.") != "y":
                 continue
             self.move(g["q_up"])
-            flat = bool(g.get("flat"))
-            if flat:
+            flat, tip = bool(g.get("flat")), bool(g.get("tip"))
+            if flat or tip:
                 print(f"그리퍼를 {g['open_um'] / 1000:.0f} mm 로 맞춥니다 (bench 의 손가락 간격).")
                 self.robot.grip(g["open_um"])
             if ask(f"6 cm 를 {DESCEND_S:.0f}초에 이어서 내려가 그리퍼를 닫고"
-                   + (f" (effort {FLAT_EFFORT / 1000:.1f} N·m, 약 {FLAT_F:.0f} N) {FLAT_LIFT * 100:.0f} cm 곧게" if flat else "")
+                   + (f" (effort {FLAT_EFFORT / 1000:.1f} N·m, 약 {FLAT_F:.0f} N) {FLAT_LIFT * 100:.0f} cm 곧게" if flat else
+                      f" (effort {TIP_EFFORT / 1000:.1f} N·m, 약 5 N) {TIP_LIFT * 100:.0f} cm 곧게" if tip else "")
                    + f" {LIFT_S:.0f}초에 올라옵니다.") != "y":
-                if flat:
+                if flat or tip:
                     self.robot.grip(OPEN_UM)
                 continue
             self.follow(g["down"], DESCEND_S)
-            w = self.robot.grip(0, effort=FLAT_EFFORT if flat else EFFORT, secs=1.5)
+            w = self.robot.grip(0, effort=FLAT_EFFORT if flat else TIP_EFFORT if tip else EFFORT, secs=1.5)
             print(f"닫음: 그리퍼 폭 {w / 1000:.2f} mm")
-            self.follow(g["lift"] if flat else g["down"][::-1], LIFT_S)
+            self.follow(g["lift"] if flat or tip else g["down"][::-1], LIFT_S)
             time.sleep(1.0)
             w = self.robot.width_um()
             held = w > self.empty_um + EMPTY_UM
@@ -1552,6 +1592,8 @@ def main():
     ap.add_argument("--air-test", action="store_true", help="first the streamed 6 cm line in the air at the overview")
     ap.add_argument("--tip", type=float, default=0.0,
                     help="mm: plan the pinch this much nearer the fingertips (TCP is 5 mm in from the finger ends)")
+    ap.add_argument("--grasp", choices=("auto", "tip"), default="auto",
+                    help="auto: corner-first (flat ring), else across, else the tip pinch; tip: the tip pinch only")
     ap.add_argument("--hook", default="", help="hang a held key on the first of these hooks with a plan (e.g. 3,4)")
     ap.add_argument("--dry-hang", default="", help="a pick run folder: hang plans for its last fit and plan, no arm")
     ap.add_argument("--hook-check", default="", help="empty hand: measure these hooks' tips close up (e.g. 4,5,6)")

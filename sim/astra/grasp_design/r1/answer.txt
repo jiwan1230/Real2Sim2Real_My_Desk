@@ -1,0 +1,277 @@
+## 1. Why the tip pinch fails on the real robot
+
+**My first change would be to increase the opening from 8 to 16–20 mm. My second would be to increase the pinch depth to 5–7 mm.** I would keep the existing across pinch as the preferred method for standing rings.
+
+I ran a small additional MuJoCo experiment using your existing bench. I selected 32 candidates from 18 simulated scenes resembling your two failed standing-ring grasps, with phi 0°, psi −50°, e +6 mm and ring tilt above 75°. All 32 originally succeeded.
+
+I replayed them with deliberate positioning errors along the closing axis, in both directions.
+
+With the fingers mechanically coupled in simulation, the results were:
+
+| Opening | Depth | Position error | Held |
+|---|---|---|---:|
+| 8 mm | Original | None | 32/32 |
+| 8 mm | Original | ±3 mm | 46/64 |
+| 8 mm | 6 mm | ±3 mm | 48/64 |
+| 16 mm | Original | ±3 mm | 63/64 |
+
+With the original uncoupled simulation and ±4 mm error, the difference was even larger. The 8 mm opening held 13/64 and the 16 mm opening held 63/64.
+
+This is a targeted sensitivity experiment on previously successful simulated candidates. It does not establish the real success rate. However, it gives a strong reason to test opening independently of depth.
+
+My ranking of the likely causes is:
+
+1. **Insufficient opening combined with relative positioning error.** An 8 mm gap gives only 4 mm on either side. Subtract the wire radius, or the thickness of two coils, and the useful positioning tolerance is approximately 2–3.4 mm. Your perception and execution errors can consume that entire allowance.
+
+2. **Premature contact during descent.** A finger that lands on the wire can push the ring sideways, rotate it down or move the entire key before the closing command. The subsequent closure is empty even if the original planned pinch point was correct.
+
+3. **Shallow depth and real finger geometry.** At d = 1.5 mm, a 1 mm rounded edge and a 1 mm positioning error can remove essentially all useful flat-pad engagement. At d = 4.5 mm this explanation becomes less convincing by itself.
+
+4. **Oblique approach and off-centre placement.** I reconstructed your two failed standing plans from the saved fits. The absolute dot products between approach direction and wire tangent were 0.81 and 0.92. Both approaches ran largely along the wire. Both also placed the target 6 mm off the pad centre. This makes incidental contact and sliding particularly important.
+
+5. **Friction, compliance and actuator modelling.** Your bench uses independent finger actuators by default (`COUPLED=False`), finger friction 1.0 and `condim=4`. The latter permits torsional friction, which can substantially stabilize simulated grasps according to the [MuJoCo contact documentation](https://mujoco.readthedocs.io/en/stable/computation.html). The real pad's local friction and contact patch need measurement.
+
+The tip bench also generates its training candidates from the exact simulated circle. It does not introduce the perception errors used in your other noisy pinch experiments.
+
+One important diagnostic limitation is that `real_pick.py` saves the jaw width **after lifting**. The three empty results were all 0.3 mm. They could represent missed grasps or grasps that slipped during lift. The current saved results cannot distinguish them.
+
+## 2. Will the ring stand up when squeezed?
+
+Your hypothesis is mechanically plausible for a partially raised ring. I would develop this grasp family. I would not assume that squeezing any accessible wire segment will automatically stand the ring up.
+
+Take a side view of a tilted ring, looking along its upper wire tangent.
+
+Suppose the right finger contacts the high part first and pushes left. If the lower part of the ring is supported by the desk or the fob, this produces a moment that can rotate the ring upright.
+
+The essential quantity is approximately
+
+\[
+\tau_{\mathrm{align}}=F_{\mathrm{contact}}h
+\]
+
+where \(h\) is the perpendicular distance between the applied force line and the effective resisting contact or pivot.
+
+A 2 N contact with a 6 mm lever arm produces 12 N·mm of torque. That is significant at this scale.
+
+The wire does not specifically need to be above the centre of mass. It needs a useful moment arm relative to the opposing contact.
+
+Three mechanisms can help.
+
+- The desk or attachment provides a temporary pivot while the first finger rotates the ring.
+- The two pads contact different parts of the tilted arc at different heights, producing an aligning couple.
+- After capture, gravity acting on the suspended fob rotates the ring about the captured wire during lift.
+
+The third mechanism may be especially useful. You do not necessarily need to finish alignment before lifting.
+
+There are several failure modes.
+
+**Ring tilt.** Define tilt as 0° lying flat and 90° standing. A 40–60° ring has considerable vertical separation between its upper and lower portions. A nearly flat ring has little available lever arm and very little space underneath the wire. Horizontal squeezing tends to translate it across the desk.
+
+**Closing-axis yaw.** Ideally, the horizontal closing axis is parallel to the horizontal projection of the ring normal. Then squeezing tends to correct the inclination. Increasing yaw introduces sideways motion and rotation about the vertical axis. At large yaw, the fingers can squeeze the ring across its diameter or eject it sideways.
+
+**Friction.** Some slip is desirable during alignment. Excessive friction can lock the first contact and drag the ring with the finger. Insufficient friction loses the key during lift. This suggests a light initial squeeze followed by a stronger holding squeeze.
+
+**Fob constraint.** A moderately restrained fob can provide an excellent pivot. A completely free fob may slide away. A ring trapped underneath a heavy fob or tightly constrained in its attachment hole may be unable to rotate at all.
+
+**Rotation about the wire.** Pinching a single cylindrical segment still leaves considerable rotational freedom about its tangent. The key may rise successfully while its ring settles into an unexpected orientation. This matters enormously for hanging.
+
+## 3. Proposed centre grasp
+
+I would implement a third family, C, specifically designed around capturing an elevated arc and allowing alignment during closure and lift.
+
+| Parameter | Initial value | Simulation range |
+|---|---:|---:|
+| Rim location from highest point | 0° | ±15°, ±30°, ±45° |
+| Approach from vertical | 0° | 0–40° |
+| Closing-axis yaw from projected ring normal | 0° | 0°, ±15°, ±30°, ±45° |
+| Closing-axis elevation from horizontal | 0° | 0°, ±10°, ±20° |
+| Wire depth from finger ends | 6 mm | 3, 5, 7, 9, 11 mm |
+| Offset across pad width | 0 mm | 0, ±3, ±6 mm |
+| Total opening | 20 mm | 12, 16, 20, 24, 28 mm |
+| Initial squeeze | 5 N | 3, 5, 8 N |
+| Holding squeeze | 10 N | 5, 10, 15 N |
+
+Construct the approach perpendicular to the closing axis, starting with the most downward feasible direction. Then rotate about the closing axis for IK alternatives.
+
+I would prioritize four geometric rules.
+
+1. Select the highest accessible arc away from the attachment and fob.
+2. Keep the wire near the middle of the pad width, preferably within ±3 mm.
+3. Keep the lowest finger corner at least 4 mm above the predicted desk for initial real experiments, accounting for the corrected arm height.
+4. Check the complete open-finger descent against the ring and fob, including positioning uncertainty.
+
+There is an additional improvement worth implementing for tilted rings.
+
+**Centre the open jaws around the portion of the arc that will enter the pads.** Centring them around a single wire point can place another portion of the same arc directly underneath a descending finger.
+
+For a vertical approach and horizontally closing jaws, the approximate horizontal span of an inclined segment extending through depth \(d\) is \(d\cot\beta\), where \(\beta\) is ring tilt.
+
+At 40° tilt and 6 mm depth, that is already 7.2 mm before adding wire thickness and positioning uncertainty. This explains why deeper grasps often need wider openings.
+
+My initial motion sequence would be:
+
+- Descend with a 20 mm opening.
+- Close at approximately 5 N.
+- Pause for 0.3 seconds.
+- Lift vertically 8–12 mm, allowing the ring and fob to settle.
+- Increase holding force to approximately 10 N.
+- Complete the lift.
+
+Test whether the PiPER can increase effort while maintaining closure without briefly releasing pressure.
+
+## 4. How much hole must remain for hanging?
+
+For a 5 mm hook with a bounded 3 mm relative positioning error, the minimum free diameter is
+
+\[
+D_{\min}=5+2(3)=11\ \mathrm{mm}.
+\]
+
+I would require **13 mm of usable free diameter**, allowing an additional 1 mm radial margin. Measure the actual maximum cap diameter and substitute it if larger.
+
+This assumes the 3 mm is the combined relative error at insertion. If it is a one-standard-deviation estimate, or if the ring pose has its own additional uncertainty, 13 mm may be insufficient.
+
+For a simple upright ring captured at its top, the approximate exposed hole height is
+
+\[
+H_{\mathrm{free}}=2R-r_{\mathrm{wire}}-d.
+\]
+
+For a representative 11 mm radius and 0.8 mm wire radius:
+
+| Depth | Exposed hole height |
+|---:|---:|
+| 2 mm | 19.2 mm |
+| 5 mm | 16.2 mm |
+| 7 mm | 14.2 mm |
+| 9 mm | 12.2 mm |
+| 11 mm | 10.2 mm |
+
+For your smallest ring, R = 10 mm, even 7 mm depth leaves only about 12.2 mm.
+
+This is why I favour **5–7 mm as the initial depth range**. Moving the wire all the way to the longitudinal centre of the pad could easily sacrifice too much hole.
+
+In simulation, measure the actual geometry after lifting.
+
+1. Recover the settled ring centre and normal in the gripper frame.
+2. Project the ring's inner boundary, fingers and fob along the intended hook insertion direction.
+3. Calculate the largest circle that lies inside the opening and outside all projected obstacles. A 0.25 mm raster and distance transform are sufficient for an initial implementation.
+4. Record its diameter and centre. Use that centre as an insertion candidate.
+5. Verify the complete swept volume of the bent hook, including its cap, throughout threading and withdrawal.
+
+The last step catches interference which a projected circle cannot detect.
+
+There is also a serious issue in your existing hanging planner. `real_pick.py:hang_plan()` transforms the original fitted ring into the commanded closing frame and carries that geometry forward.
+
+**A self-aligning grasp explicitly violates this assumption.**
+
+For your successful second attempt, rotation through 25° about the captured wire could move the centre by approximately
+
+\[
+2(11)\sin(12.5^\circ)=4.8\ \mathrm{mm}.
+\]
+
+That is enough to ruin threading despite accurate hook localization.
+
+Image 2 shows severe visual occlusion. It does not establish that the physical hole was blocked. I would investigate post-grasp ring pose error before attributing this particular failure to excessive depth.
+
+## 5. When to switch grasp methods
+
+I would start with the following policy. These thresholds are engineering hypotheses to test.
+
+| Ring tilt above desk | Preferred strategy |
+|---|---|
+| 70–90° | A first, then C if IK fails |
+| 50–70° | Evaluate both A and C |
+| 30–50° | C first, with explicit alignment checks |
+| 15–30° | C only where an elevated arc is accessible, otherwise corner-first or reposition |
+| 0–15° | Dedicated flat-ring skill or reposition |
+
+Even for a standing ring facing the robot, C could help by allowing moderate closing-axis yaw and a different approach while preserving depth.
+
+Ultimately I would eliminate the hard switch. Generate candidates from A and C and rank them by
+
+\[
+P(\mathrm{pick,\ retain,\ thread,\ release\ successfully}).
+\]
+
+Include tilt, available wire height, fob interference, closing-axis yaw, predicted positioning tolerance, exposed hole and joint-limit margin.
+
+A ring's accessible wire height can be more informative than its tilt. A 25° ring resting on a thick fob may be easier than a 40° ring partly trapped underneath one.
+
+For the simulation comparison, use 10° tilt bins, separating robot-facing and sideways rings. Compare end-to-end success on identical scenes with confidence intervals computed over scenes.
+
+## 6. Simulation experiment plan
+
+I would do this in three stages.
+
+**Stage 1 — Reproduce the real failures.**
+
+Reconstruct the four saved plans and use 250 perturbations per plan. Compare the original configuration, wider opening, deeper placement, and both changes together. This gives 4,000 trials.
+
+Randomize the following.
+
+| Variable | Initial test range |
+|---|---|
+| Ring centre error | 1–3 mm, with tails to 5 mm |
+| Ring normal error | 5–10°, tails to 15° |
+| Radius error | ±0.5–1 mm |
+| Residual arm height error | ±2 mm |
+| Horizontal arm error | ±1–3 mm |
+| Finger end position | ±1–2 mm |
+| Inner edge rounding | 0–2 mm |
+| Pad sliding friction | 0.3–1.2 |
+| Torsional friction length | 0–0.5 mm |
+| Jaw centring error | ±0.5–1 mm |
+| Actual closing force | 60–120% of nominal |
+
+Keep systematic calibration errors constant across groups of trials. Otherwise the simulator may underestimate repeated failures at the same wrist orientation.
+
+Include the real one-motor coupling, measured closing speed and realistic pad compliance. Compare `condim=3` and `condim=4`. Check contact penetration and timestep sensitivity.
+
+**Stage 2 — Compare grasp families.**
+
+Use approximately 1,000 settled scenes, stratified by tilt, facing direction and attachment type. Sample around 24 feasible candidates per scene with four perturbations each. This gives approximately 96,000 trials.
+
+Include A, B, widened B and C. Include realistic split-ring geometry, fob masses, attachment clearance, desk friction and constrained rotation.
+
+Record more than the final held flag.
+
+- Contact during descent and displacement before closure.
+- First and second finger contact times.
+- Whether the wire is captured between both inner pad surfaces.
+- Jaw width before lifting and after lifting.
+- Ring rotation during closure and lift.
+- Ring-centre translation in the hand.
+- Minimum exposed hole diameter.
+- Fob clearance and actual threading success.
+- IK and joint-limit failures.
+
+The current `key_pinch_bench.execute()` considers a grasp held when the body is raised and at least one finger-ring contact exists. That is a reasonable pickup metric, but insufficient for selecting hanging grasps.
+
+**Stage 3 — Evaluate the complete policy.**
+
+Use 500 new scenes and ten randomized executions per selected grasp. Include the actual hook geometry, carry trajectory, hook-localization error and the release.
+
+Compare the existing hang planner using the original fitted circle against a planner given the true post-lift circle. That comparison will quantify the value of measuring or predicting ring realignment.
+
+## 7. First real-robot experiment
+
+I would start with a standing ring in a reachable pose where the existing across grasp already works. Keep the rim location, orientation, force and object placement as consistent as possible.
+
+Run five repetitions of each condition.
+
+| Test | Opening | Depth | Force |
+|---|---:|---:|---:|
+| B baseline | 8 mm | 3 mm | 5 N |
+| Wider only | 20 mm | 3 mm | 5 N |
+| Deeper only | 8 mm | 6 mm | 5 N |
+| Wider and deeper | 20 mm | 6 mm | 5 N |
+
+Use an external side-view camera close enough to resolve the wire and fingertips. Record jaw width continuously through closure and lift. Use reduced-speed operation, keep people outside the moving arm's workspace, retain emergency-stop access and begin with a short lift and no hook motion, consistent with [robot testing safety guidance](https://www.osha.gov/otm/section-4-safety-hazards/chapter-4).
+
+Then repeat the best configuration with a ring tilted approximately 45°, using horizontal closing and 0° yaw. Observe whether the ring rotates during closure, during lift, or simply translates away.
+
+My expectation is that the wider opening will recover a substantial fraction of standing-ring failures. Moderate depth should improve retention and tilted-ring capture. The harder remaining problem will probably be obtaining a predictable ring pose after alignment.
+
+**The design objective I would pursue is a 20 mm opening, approximately 6 mm engagement, centred pad contact, and at least 13 mm of measured usable hole after lifting.** I would validate that combination before training another grasp scorer.
