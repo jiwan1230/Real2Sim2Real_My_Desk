@@ -92,6 +92,7 @@ def serve_sam3(address, authkey, ready):
     """One SAM3 model for several processes: a local-socket server (multiprocessing.connection), one thread per
     client, model calls one at a time. Target of a multiprocessing.Process; sets `ready` once listening."""
     import threading
+    import multiprocessing as mp
     from multiprocessing.connection import Listener
     sam, lock = Sam3(), threading.Lock()
 
@@ -99,15 +100,22 @@ def serve_sam3(address, authkey, ready):
         while True:
             try:
                 rgb, text, th = conn.recv()
-            except EOFError:
+            except (EOFError, OSError):
                 return
             with lock:
                 res = sam(rgb, text, th)
-            conn.send([(np.packbits(mk), mk.shape, s, b) for mk, s, b in res])
+            try:
+                conn.send([(np.packbits(mk), mk.shape, s, b) for mk, s, b in res])
+            except OSError:
+                return
     with Listener(address, authkey=authkey) as lis:
         ready.set()
         while True:
-            threading.Thread(target=handle, args=(lis.accept(),), daemon=True).start()
+            try:                                                 # 12-22: a bare connect to the port (a port check) ended
+                conn = lis.accept()                              # the challenge with EOF and killed the server
+            except (OSError, EOFError, mp.AuthenticationError):
+                continue
+            threading.Thread(target=handle, args=(conn,), daemon=True).start()
 
 
 class Sam3Client:
