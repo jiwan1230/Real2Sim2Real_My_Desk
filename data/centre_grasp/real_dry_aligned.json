@@ -1,0 +1,1721 @@
+[
+ {
+  "fit": "1221_1514/fit_04",
+  "up": 84.7,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 10.1,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 1.3,
+   "why": null,
+   "turn": "theta 0 psi -15 depth 5 mm",
+   "floor": 18.6,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    106.7,
+    182.8,
+    30.2
+   ],
+   "stood_n": [
+    -0.6,
+    -0.76,
+    -0.26
+   ],
+   "body": [
+    113.0,
+    190.8,
+    -7.5
+   ],
+   "lift_pts": 30
+  }
+ },
+ {
+  "fit": "1221_1514/fit_07",
+  "up": 64.4,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2772,
+  "across": {
+   "ok": true,
+   "secs": 17.4,
+   "why": null,
+   "turn": [
+    -14,
+    1,
+    0
+   ],
+   "floor": 14.2,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 15.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    152.8,
+    163.7,
+    28.2
+   ],
+   "stood_n": [
+    -0.97,
+    0.25,
+    -0.0
+   ],
+   "body": [
+    153.0,
+    164.5,
+    10.4
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1530/fit_03",
+  "up": 79.8,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2616,
+  "across": {
+   "ok": true,
+   "secs": 21.9,
+   "why": null,
+   "turn": [
+    1,
+    0,
+    30
+   ],
+   "floor": 6.1,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": false,
+   "secs": 7.1,
+   "why": {
+    "reach ik": 26,
+    "key": 9,
+    "pose/floor": 49,
+    "ring px off": 268
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1221_1530/fit_07",
+  "up": 84.7,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 9.7,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 2.5,
+   "why": null,
+   "turn": "theta -40 psi 0 depth 5 mm",
+   "floor": 17.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    164.5,
+    145.6,
+    29.9
+   ],
+   "stood_n": [
+    -0.88,
+    -0.47,
+    0.0
+   ],
+   "body": [
+    162.9,
+    148.6,
+    -4.1
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1530/fit_12",
+  "up": 80.4,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2036,
+  "across": {
+   "ok": true,
+   "secs": 17.2,
+   "why": null,
+   "turn": [
+    -19,
+    0,
+    0
+   ],
+   "floor": 14.6,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 17.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    134.2,
+    164.0,
+    28.3
+   ],
+   "stood_n": [
+    -0.92,
+    0.4,
+    0.0
+   ],
+   "body": [
+    135.6,
+    167.2,
+    -40.1
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1701/fit_05",
+  "up": 77.1,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 30.1,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 1.1,
+   "why": null,
+   "turn": "theta 0 psi -15 depth 5 mm",
+   "floor": 18.9,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    103.9,
+    211.7,
+    31.2
+   ],
+   "stood_n": [
+    -0.5,
+    -0.83,
+    -0.26
+   ],
+   "body": [
+    108.8,
+    220.0,
+    -4.7
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1701/fit_10",
+  "up": 58.4,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 2592,
+  "across": {
+   "ok": true,
+   "secs": 22.1,
+   "why": null,
+   "turn": [
+    23,
+    1,
+    0
+   ],
+   "floor": 13.9,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 15.6,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    143.4,
+    220.4,
+    29.6
+   ],
+   "stood_n": [
+    -0.9,
+    0.44,
+    0.0
+   ],
+   "body": [
+    144.1,
+    221.8,
+    -7.2
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1707/fit_05",
+  "up": 86.5,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 11.8,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.3,
+   "why": null,
+   "turn": "theta 0 psi 15 depth 5 mm",
+   "floor": 16.8,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    116.8,
+    170.9,
+    29.4
+   ],
+   "stood_n": [
+    0.45,
+    0.86,
+    0.26
+   ],
+   "body": [
+    120.6,
+    178.1,
+    -0.9
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1707/fit_11",
+  "up": 87.9,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2496,
+  "across": {
+   "ok": true,
+   "secs": 8.9,
+   "why": null,
+   "turn": [
+    1,
+    0,
+    15
+   ],
+   "floor": 15.9,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 15.7,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    118.6,
+    173.7,
+    25.6
+   ],
+   "stood_n": [
+    -0.99,
+    -0.14,
+    -0.0
+   ],
+   "body": [
+    118.3,
+    175.9,
+    -18.2
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1710/fit_03",
+  "up": 87.9,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2324,
+  "across": {
+   "ok": true,
+   "secs": 8.1,
+   "why": null,
+   "turn": [
+    27,
+    0,
+    0
+   ],
+   "floor": 13.8,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 15.6,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    95.6,
+    88.1,
+    25.2
+   ],
+   "stood_n": [
+    -0.96,
+    0.27,
+    0.0
+   ],
+   "body": [
+    96.1,
+    90.0,
+    -14.6
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1723/fit_03",
+  "up": 89.8,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2372,
+  "across": {
+   "ok": true,
+   "secs": 9.2,
+   "why": null,
+   "turn": [
+    26,
+    0,
+    0
+   ],
+   "floor": 16.5,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 18.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    94.6,
+    85.9,
+    28.3
+   ],
+   "stood_n": [
+    -0.97,
+    0.23,
+    -0.0
+   ],
+   "body": [
+    95.1,
+    88.1,
+    -16.3
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1727/fit_08",
+  "up": 82.4,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 12.1,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 1.1,
+   "why": null,
+   "turn": "theta 0 psi -15 depth 5 mm",
+   "floor": 14.1,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    74.9,
+    146.9,
+    26.5
+   ],
+   "stood_n": [
+    -0.01,
+    -0.97,
+    -0.26
+   ],
+   "body": [
+    75.1,
+    158.0,
+    -14.9
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1727/fit_13",
+  "up": 85.1,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 0,
+  "across": {
+   "ok": true,
+   "secs": 9.0,
+   "why": null,
+   "turn": [
+    1,
+    0,
+    15
+   ],
+   "floor": 15.5,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 15.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    102.3,
+    139.8,
+    25.2
+   ],
+   "stood_n": [
+    -0.97,
+    -0.25,
+    -0.0
+   ],
+   "body": [
+    101.7,
+    142.0,
+    -19.0
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1855/fit_04",
+  "up": 23.7,
+  "order": [
+   "flat",
+   "across",
+   "centre"
+  ],
+  "pick": "flat",
+  "keypts": 0,
+  "flat": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta 120 level alpha -15 s_c -8 dr -1.0 depth -0.5",
+   "floor": 4.7,
+   "edge": null,
+   "path_ok": true
+  },
+  "across": {
+   "ok": false,
+   "secs": 28.1,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": false,
+   "secs": 1.1,
+   "why": {
+    "reach ik": 4,
+    "pose/floor": 80
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1221_1855/fit_07",
+  "up": 85.8,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 1484,
+  "across": {
+   "ok": true,
+   "secs": 9.8,
+   "why": null,
+   "turn": [
+    22,
+    0,
+    0
+   ],
+   "floor": 14.4,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 16.5,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    93.5,
+    104.5,
+    26.2
+   ],
+   "stood_n": [
+    -1.0,
+    -0.09,
+    -0.0
+   ],
+   "body": [
+    93.4,
+    106.2,
+    -6.0
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1855/fit_18",
+  "up": 87.6,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 1932,
+  "across": {
+   "ok": true,
+   "secs": 9.7,
+   "why": null,
+   "turn": [
+    21,
+    0,
+    0
+   ],
+   "floor": 15.8,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 18.1,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    78.1,
+    159.6,
+    28.7
+   ],
+   "stood_n": [
+    -0.99,
+    -0.16,
+    -0.0
+   ],
+   "body": [
+    77.8,
+    161.3,
+    -4.6
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1855/fit_27",
+  "up": 88.5,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 1828,
+  "across": {
+   "ok": true,
+   "secs": 9.0,
+   "why": null,
+   "turn": [
+    -1,
+    0,
+    15
+   ],
+   "floor": 19.3,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 17.6,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    112.8,
+    130.9,
+    27.4
+   ],
+   "stood_n": [
+    -1.0,
+    -0.08,
+    -0.0
+   ],
+   "body": [
+    112.7,
+    132.9,
+    -10.9
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1928/fit_04",
+  "up": 70.0,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2236,
+  "across": {
+   "ok": true,
+   "secs": 24.2,
+   "why": null,
+   "turn": [
+    -18,
+    0.67,
+    0
+   ],
+   "floor": 13.0,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 15.7,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    114.3,
+    174.9,
+    27.4
+   ],
+   "stood_n": [
+    -1.0,
+    -0.09,
+    -0.0
+   ],
+   "body": [
+    114.1,
+    176.8,
+    -12.6
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1928/fit_15",
+  "up": 86.7,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2124,
+  "across": {
+   "ok": true,
+   "secs": 8.1,
+   "why": null,
+   "turn": [
+    0,
+    0,
+    15
+   ],
+   "floor": 18.7,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 18.3,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    88.5,
+    168.7,
+    27.8
+   ],
+   "stood_n": [
+    -0.91,
+    -0.42,
+    -0.0
+   ],
+   "body": [
+    87.8,
+    170.3,
+    -6.0
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1221_1936/fit_08",
+  "up": 86.0,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2060,
+  "across": {
+   "ok": true,
+   "secs": 8.9,
+   "why": null,
+   "turn": [
+    23,
+    0,
+    0
+   ],
+   "floor": 12.9,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 16.0,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    50.9,
+    196.8,
+    26.8
+   ],
+   "stood_n": [
+    -0.99,
+    0.14,
+    0.0
+   ],
+   "body": [
+    51.2,
+    198.8,
+    -12.2
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1357/fit_05",
+  "up": 36.5,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 2068,
+  "across": {
+   "ok": true,
+   "secs": 12.1,
+   "why": null,
+   "turn": [
+    0,
+    0.67,
+    0
+   ],
+   "floor": 5.1,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.3,
+   "why": null,
+   "turn": "theta 0 psi 15 depth 5 mm",
+   "floor": 6.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    13.9,
+    170.7,
+    16.9
+   ],
+   "stood_n": [
+    -0.02,
+    0.97,
+    0.26
+   ],
+   "body": [
+    13.8,
+    179.4,
+    -15.7
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1357/fit_09",
+  "up": 49.7,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "across",
+  "keypts": 1820,
+  "across": {
+   "ok": true,
+   "secs": 22.6,
+   "why": null,
+   "turn": [
+    -23,
+    1,
+    0
+   ],
+   "floor": 5.4,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": false,
+   "secs": 3.6,
+   "why": {
+    "reach ik": 13,
+    "key": 4,
+    "pose/floor": 67,
+    "ring px off": 392
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1222_1423/fit_06",
+  "up": 31.2,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": null,
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 8.6,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": false,
+   "secs": 1.1,
+   "why": {
+    "reach ik": 4,
+    "pose/floor": 80
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1222_1423/fit_14",
+  "up": 24.8,
+  "order": [
+   "flat",
+   "across",
+   "centre"
+  ],
+  "pick": "flat",
+  "keypts": 0,
+  "flat": {
+   "ok": true,
+   "secs": 3.7,
+   "why": null,
+   "turn": "theta 240 level alpha -15 s_c -6 dr -1.0 depth -0.5",
+   "floor": 8.6,
+   "edge": null,
+   "path_ok": true
+  },
+  "across": {
+   "ok": false,
+   "secs": 22.0,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 2.3,
+   "why": null,
+   "turn": "theta 20 psi 15 depth 3 mm",
+   "floor": 4.4,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    56.9,
+    195.4,
+    15.2
+   ],
+   "stood_n": [
+    -0.69,
+    -0.67,
+    -0.26
+   ],
+   "body": [
+    62.9,
+    202.3,
+    -19.4
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1423/fit_17",
+  "up": 77.3,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2068,
+  "across": {
+   "ok": true,
+   "secs": 25.2,
+   "why": null,
+   "turn": [
+    19,
+    1,
+    0
+   ],
+   "floor": 15.8,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 16.9,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    67.3,
+    175.3,
+    28.2
+   ],
+   "stood_n": [
+    -0.91,
+    -0.42,
+    -0.0
+   ],
+   "body": [
+    66.5,
+    177.0,
+    -8.6
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1423/fit_22",
+  "up": 89.1,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 1952,
+  "across": {
+   "ok": true,
+   "secs": 9.0,
+   "why": null,
+   "turn": [
+    0,
+    0,
+    15
+   ],
+   "floor": 14.8,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 14.0,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    75.4,
+    179.5,
+    23.3
+   ],
+   "stood_n": [
+    -0.99,
+    -0.15,
+    -0.0
+   ],
+   "body": [
+    75.1,
+    181.5,
+    -15.5
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1638/fit_05",
+  "up": 33.4,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": false,
+   "secs": 20.8,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 5.3,
+   "why": null,
+   "turn": "theta 40 psi 0 depth 3 mm",
+   "floor": 7.9,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    27.4,
+    205.4,
+    15.9
+   ],
+   "stood_n": [
+    -0.89,
+    -0.46,
+    -0.0
+   ],
+   "body": [
+    26.5,
+    207.2,
+    -20.7
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1638/fit_10",
+  "up": 40.5,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": true,
+   "secs": 23.7,
+   "why": null,
+   "turn": [
+    -21,
+    1,
+    0
+   ],
+   "floor": 9.5,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 10.1,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    63.2,
+    186.3,
+    19.0
+   ],
+   "stood_n": [
+    -0.98,
+    0.17,
+    0.0
+   ],
+   "body": [
+    63.4,
+    187.5,
+    -18.6
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1638/fit_21",
+  "up": 43.2,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 0,
+  "across": {
+   "ok": true,
+   "secs": 21.6,
+   "why": null,
+   "turn": [
+    26,
+    1,
+    0
+   ],
+   "floor": 5.2,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 6.2,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    68.6,
+    193.5,
+    15.7
+   ],
+   "stood_n": [
+    -0.92,
+    -0.39,
+    -0.0
+   ],
+   "body": [
+    68.1,
+    194.8,
+    -23.5
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1638/fit_29",
+  "up": 86.3,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 0,
+  "across": {
+   "ok": true,
+   "secs": 7.9,
+   "why": null,
+   "turn": [
+    -23,
+    0,
+    0
+   ],
+   "floor": 13.9,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 16.4,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    83.4,
+    169.3,
+    26.8
+   ],
+   "stood_n": [
+    -0.89,
+    -0.46,
+    -0.0
+   ],
+   "body": [
+    82.7,
+    170.8,
+    -5.3
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1638/fit_37",
+  "up": 89.5,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 0,
+  "across": {
+   "ok": true,
+   "secs": 8.8,
+   "why": null,
+   "turn": [
+    29,
+    0,
+    0
+   ],
+   "floor": 13.5,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.8,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 16.3,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    72.1,
+    193.8,
+    26.9
+   ],
+   "stood_n": [
+    -1.0,
+    0.05,
+    -0.0
+   ],
+   "body": [
+    72.2,
+    195.8,
+    -11.2
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1940/fit_05",
+  "up": 37.8,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 1984,
+  "across": {
+   "ok": true,
+   "secs": 23.1,
+   "why": null,
+   "turn": [
+    22,
+    1,
+    0
+   ],
+   "floor": 5.8,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.7,
+   "why": null,
+   "turn": "theta 20 psi 0 depth 5 mm",
+   "floor": 6.5,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    67.2,
+    199.8,
+    15.8
+   ],
+   "stood_n": [
+    -0.97,
+    -0.25,
+    -0.0
+   ],
+   "body": [
+    67.0,
+    200.8,
+    -16.4
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1940/fit_08",
+  "up": 88.4,
+  "order": [
+   "across",
+   "centre"
+  ],
+  "pick": "across",
+  "keypts": 2068,
+  "across": {
+   "ok": true,
+   "secs": 8.8,
+   "why": null,
+   "turn": [
+    21,
+    0,
+    0
+   ],
+   "floor": 17.0,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 18.7,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    82.6,
+    180.3,
+    29.1
+   ],
+   "stood_n": [
+    -1.0,
+    -0.1,
+    -0.0
+   ],
+   "body": [
+    82.4,
+    182.3,
+    -9.2
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_1940/fit_14",
+  "up": 25.8,
+  "order": [
+   "flat",
+   "across",
+   "centre"
+  ],
+  "pick": "flat",
+  "keypts": 2252,
+  "flat": {
+   "ok": true,
+   "secs": 16.4,
+   "why": null,
+   "turn": "theta 150 level alpha 45 s_c -6 dr -1.0 depth -0.5",
+   "floor": 5.3,
+   "edge": null,
+   "path_ok": true
+  },
+  "across": {
+   "ok": false,
+   "secs": 19.1,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": false,
+   "secs": 1.3,
+   "why": {
+    "reach ik": 5,
+    "pose/floor": 79,
+    "ring px off": 364
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1222_1940/fit_19",
+  "up": 39.1,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "across",
+  "keypts": 2184,
+  "across": {
+   "ok": true,
+   "secs": 23.8,
+   "why": null,
+   "turn": [
+    -25,
+    1,
+    0
+   ],
+   "floor": 7.7,
+   "edge": null,
+   "path_ok": true
+  },
+  "centre": {
+   "ok": false,
+   "secs": 7.1,
+   "why": {
+    "reach ik": 26,
+    "key": 8,
+    "pose/floor": 50,
+    "ring px off": 432
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1222_2007/fit_05",
+  "up": 35.2,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": null,
+  "keypts": 2108,
+  "across": {
+   "ok": false,
+   "secs": 22.3,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": false,
+   "secs": 7.9,
+   "why": {
+    "reach ik": 30,
+    "key": 4,
+    "pose/floor": 50,
+    "ring px off": 508
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ },
+ {
+  "fit": "1222_2011/fit_05",
+  "up": 35.3,
+  "order": [
+   "centre",
+   "across"
+  ],
+  "pick": "centre",
+  "keypts": 2056,
+  "across": {
+   "ok": false,
+   "secs": 23.7,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": true,
+   "secs": 0.9,
+   "why": null,
+   "turn": "theta -20 psi 0 depth 5 mm",
+   "floor": 8.3,
+   "edge": 0.0,
+   "path_ok": true,
+   "stood_c": [
+    50.9,
+    203.2,
+    17.0
+   ],
+   "stood_n": [
+    -1.0,
+    0.06,
+    0.0
+   ],
+   "body": [
+    51.0,
+    204.1,
+    -14.1
+   ],
+   "lift_pts": 31
+  }
+ },
+ {
+  "fit": "1222_2011/fit_11",
+  "up": 25.8,
+  "order": [
+   "flat",
+   "across",
+   "centre"
+  ],
+  "pick": "flat",
+  "keypts": 864,
+  "flat": {
+   "ok": true,
+   "secs": 40.0,
+   "why": null,
+   "turn": "theta 150 level alpha -45 s_c -6 dr -1.0 depth -0.5",
+   "floor": 4.5,
+   "edge": null,
+   "path_ok": true
+  },
+  "across": {
+   "ok": false,
+   "secs": 20.9,
+   "why": {},
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  },
+  "centre": {
+   "ok": false,
+   "secs": 4.6,
+   "why": {
+    "reach ik": 17,
+    "pose/floor": 63,
+    "ring": 4,
+    "ring px off": 356
+   },
+   "turn": null,
+   "floor": null,
+   "edge": null,
+   "path_ok": null
+  }
+ }
+]

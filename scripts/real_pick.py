@@ -26,9 +26,10 @@ lifted straight up so the ring turns about the wire and stands between the pads;
 keys orders the candidates. The standing-ring pinch is the fallback when none of them passes.
 
 A ring face less than CENTRE_UP (60 deg) up gets centre_grasp_bench.py's centre grasp first (2026-12-22, the user's
-idea after the tip pinch closed on nothing on the real arm): the ring's top between the pads' middles, closed
-horizontally, and the closing fingers stand the ring up; the hang then takes the ring as standing between the pads
-(stood), not where it was fitted. Rings standing higher take the across pinch first, the centre grasp after it.
+idea after the tip pinch closed on nothing on the real arm): the ring's top between the pads' middles, the finger
+ends' edges along the wire (the user again after 1222_2011), and the closing fingers stand the ring up; the hang then
+takes the ring as standing between the pads (stood), not where it was fitted. Rings standing higher take the across
+pinch first, the centre grasp after it.
 
     python real_pick.py --obj keychain --tip 3 --grasp centre     # the centre grasp only (first real test: lift, no hook)
 """
@@ -863,11 +864,13 @@ class Pick:
         return None if g is None else self.straight_lift(g, TIP_LIFT)
 
     def centre_grasp(self, F, c0):
-        """centre_grasp_bench.plan_real on this planner: the ring's top between the pads' middles, the closing axis
-        horizontal along the ring axis's level part (up to 20 deg off), the approach leaning 15-45 deg toward the base,
-        20 mm open, the wire 5 mm (else 3 mm) inside the finger ends; the closing fingers stand a tilted ring up; the
-        key's overview points less the ring's own (off_ring) as obstacles. Then CENTRE_LIFT straight up (else back along
-        the approach). None otherwise (why: self.centre_why)."""
+        """centre_grasp_bench.plan_real on this planner: a wire point near the ring's top (theta 0, +-20, +-40, +-60 deg)
+        between the pads' middles, the finger ends' edges along the wire there (1222_2011: edges 22 deg off the wire
+        put a corner on the ring first and pushed the key away), the approach the steepest down square to the wire,
+        rolled 0-45 deg about it; 20 mm open, the wire 5 mm (else 3 mm) inside the finger ends; the closing fingers
+        stand a tilted ring up. The key's overview points less the ring's own (off_ring) as obstacles, and the open
+        fingers clear of the rest of the fitted ring. Then CENTRE_LIFT straight up (else back along the approach). None
+        otherwise (why: self.centre_why)."""
         q = self.now()
         tpb._W.update(pk=self, rp=sys.modules[__name__], q_ov=q)
         key = kpe.W.get("key_pts")
@@ -906,8 +909,9 @@ class Pick:
         key's body below it, as far from the ring's centre as the fit had it."""
         p, Rt = self.P.arm.pose(g["down"][-1])
         tip = REAL_TIP - hang.TCP
-        curve, c, nrm = cgb.stood_ring(p, Rt, g["depth"], g["ring_r"], tip)
-        u = (c - (p + (tip - g["depth"] - cgb.STOOD_IN) * Rt[:, 2])) / g["ring_r"]
+        grav, stood_in = (cgb.GRAV_A, cgb.STOOD_IN_A) if g.get("aligned") else (cgb.GRAV, cgb.STOOD_IN)
+        curve, c, nrm = cgb.stood_ring(p, Rt, g["depth"], g["ring_r"], tip, grav=grav, stood_in=stood_in)
+        u = (c - (p + (tip - g["depth"] - stood_in) * Rt[:, 2])) / g["ring_r"]
         return dict(F, c=c, n=nrm, P=curve), c + max(g["ring_r"] + 0.01, np.linalg.norm(g["c0"] - F["c"])) * u
 
     def draw_plan(self, views, g):
