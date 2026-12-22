@@ -77,6 +77,9 @@ ZONE = (0.37, 20.0)                              # overview aim: this far from t
 OVERVIEWS = ((0.30, 70), (0.25, 60), (0.20, 50), (0.20, 40))   # overview TCP pose: distance (m), deg down (look_poses),
                                                  # the first in reach (2026-12-21: only (0.20, 50), camera 27 cm up)
 KEY_H, FOB_TOP = 0.006, 0.010                    # heights (m) the overview's key pixels are put at: c0, the key points
+WIRE_SKIP = (0.004, 0.008)                       # off_ring: a key point whose overview ray meets the fitted ring's plane inside
+                                                 # the ring or this far past its wire (the second away from the key's side)
+                                                 # is the ring's own pixel, not an obstacle (1222_1940: pixels spread +-8 mm)
 REGION = (0.20, 0.45)                            # c0 must lie this far from the base (key_pick_eval: 0.2-0.45)
 REACH = (0.34, 0.45)                             # c0 the looks reach from the overview, m from the base (2026-12-21
                                                  # grid: kpe.LOOKS from 0.34 m out at -10..70 deg; 0.45 is REGION's)
@@ -195,6 +198,30 @@ def leg_secs(name, path):
 
 def lerp(q0, q1, n=21):
     return np.array([(1 - s) * q0 + s * q1 for s in np.linspace(0, 1, n)])
+
+
+def off_ring(key, F, eye, c0):
+    """The overview's key points less the ring's own pixels: the "keychain" mask holds the ring too, and its pixels put
+    at FOB_TOP and stood down to 3 mm fill a tilted ring's footprint with columns the fingers land in (1222_1940: every
+    centre candidate on 38-39 deg rings). A column is the ring's when the overview ray through its top meets the ring's
+    plane inside the ring or within WIRE_SKIP[0] past its wire, or WIRE_SKIP[1] past it more than 45 deg round from the
+    key (c0): the fob's end at the ring stays."""
+    if key is None or eye is None:
+        return key
+    c, n = np.asarray(F["c"]), np.asarray(F["n"])
+    R = np.median(np.linalg.norm(np.asarray(F["P"]) - c, axis=1))
+    h = np.asarray(c0, float) - c
+    h -= (h @ n) * n
+    h /= max(np.linalg.norm(h), 1e-9)
+    top = np.c_[key[:, :2], np.full(len(key), FOB_TOP)]
+    d = top - eye
+    den = d @ n
+    ok = np.abs(den) > 1e-6
+    X = eye + (((c - eye) @ n) / np.where(ok, den, 1.0))[:, None] * d
+    r = np.linalg.norm(X - c, axis=1)
+    away = (X - c) @ h < np.cos(np.radians(45)) * r
+    ring = ok & ((r < R + WIRE_SKIP[0]) | (away & (r < R + WIRE_SKIP[1])))
+    return key[~ring]
 
 
 def load_pick(run_dir):
@@ -552,6 +579,7 @@ class Pick:
         self.flat_clf = pickle.load(open(FLAT_SCORER, "rb"))
         self.tip_clf = pickle.load(open(TIP_SCORER, "rb"))
         self.grasp_mode = a.grasp
+        self.key_eye = None
         self.touch_dir = a.touch
         self.dz = (a.dz / 1000 if a.dz is not None
                    else json.load(open(DESK_TOUCH))["dz_m"] if DESK_TOUCH.exists() and not a.touch else 0.0)
@@ -673,6 +701,7 @@ class Pick:
             show(self.reach_view(img, cam))
             return None
         mask, score, _ = res[0]
+        self.key_eye = np.asarray(cam[2], float)                 # off_ring: the key points' rays start here
         v, u = np.nonzero(mask)
         c0 = self.P.on_plane(cam, np.c_[u, v], KEY_H).mean(0)
         sub = np.c_[u, v][::3]
@@ -836,12 +865,17 @@ class Pick:
     def centre_grasp(self, F, c0):
         """centre_grasp_bench.plan_real on this planner: the ring's top between the pads' middles, the closing axis
         horizontal along the ring axis's level part (up to 20 deg off), the approach leaning 15-45 deg toward the base,
-        20 mm open, the wire 5 mm inside the finger ends; the closing fingers stand a tilted ring up. Then CENTRE_LIFT
-        straight up (else back along the approach). None otherwise (why: self.centre_why)."""
+        20 mm open, the wire 5 mm (else 3 mm) inside the finger ends; the closing fingers stand a tilted ring up; the
+        key's overview points less the ring's own (off_ring) as obstacles. Then CENTRE_LIFT straight up (else back along
+        the approach). None otherwise (why: self.centre_why)."""
         q = self.now()
         tpb._W.update(pk=self, rp=sys.modules[__name__], q_ov=q)
-        g = cgb.plan_real(F, c0, kpe.W.get("key_pts"))
+        key = kpe.W.get("key_pts")
+        free = off_ring(key, F, self.key_eye, c0)                    # the ring's own pixels are no obstacle here
+        g = cgb.plan_real(F, c0, free)
         self.centre_why = tpb._W["why"]
+        if key is not None and self.key_eye is not None:
+            self.centre_why["ring px off"] = len(key) - len(free)
         return None if g is None else self.straight_lift(dict(g, c0=np.asarray(c0)), CENTRE_LIFT)
 
     def straight_lift(self, g, h):
@@ -1512,7 +1546,8 @@ class Pick:
                 continue
             elev_deg = np.degrees(np.arcsin(min(1.0, abs(F["n"][2]))))
             print(f"링 fit: 중심 {np.round(F['c'] * 1e3).astype(int)} mm, 축 기울기 {elev_deg:.0f}°, RMS {F['rms_px']:.2f} px")
-            json.dump({"c0": c0.tolist(), "c": F["c"].tolist(), "n": F["n"].tolist(), "P": F["P"].tolist(), "rms_px": F["rms_px"]},
+            json.dump({"c0": c0.tolist(), "c": F["c"].tolist(), "n": F["n"].tolist(), "P": F["P"].tolist(), "rms_px": F["rms_px"],
+                       "eye": None if self.key_eye is None else self.key_eye.tolist()},
                       open(self.out / f"fit_{self.n:02d}.json", "w"))
             g = None
             up_deg = 90 - elev_deg                                # the ring's face above the desk
@@ -1566,8 +1601,10 @@ class Pick:
                     self.robot.grip(OPEN_UM)
                 continue
             self.follow(g["down"], DESCEND_S)
+            shot = self.capture("bottom")[2]                     # 1222_2011: both centre tries closed on nothing and the
             w = self.robot.grip(0, effort=FLAT_EFFORT if flat else TIP_EFFORT if tip else CENTRE_EFFORT if centre else EFFORT, secs=1.5)
-            print(f"닫음: 그리퍼 폭 {w / 1000:.2f} mm")
+            shot += ", " + self.capture("closed")[2]             # key moved; the wrist sees the fingers and the ring here
+            print(f"닫음: 그리퍼 폭 {w / 1000:.2f} mm (사진 {shot})")
             json.dump({"jaw_um": int(w)}, open(self.out / f"closed_{self.n:02d}.json", "w"))
             self.follow(g["lift"] if flat or tip or centre else g["down"][::-1], LIFT_S)
             time.sleep(1.0)

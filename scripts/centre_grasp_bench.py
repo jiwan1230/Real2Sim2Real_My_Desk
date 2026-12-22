@@ -279,7 +279,7 @@ def eval_scene(i):
 
 
 # --- a real fit ----------------------------------------------------------------------------------------------------
-def plan_real(F, c0, key_pts=None, depth=PLAN["depth"]):
+def plan_real(F, c0, key_pts=None, depths=(PLAN["depth"], 0.003)):
     """plan_centre for a real fit (real_pick's F: c, n, curve P; c0 the key's overview centre; key_pts its overview
     points) on tip_pinch_bench's planner (real_pick's Pick in tp._W["pk"]): the first way in PLAN's order whose finger
     ends stay REAL_FLOOR above the desk, that the real arm reaches, and whose open finger boxes miss the key's points
@@ -299,8 +299,8 @@ def plan_real(F, c0, key_pts=None, depth=PLAN["depth"]):
     ring = (c, n, R, c + R * h / max(np.linalg.norm(h), 1e-9), body)
     key = None if key_pts is None or not len(key_pts) else key_pts[lf.polyline_dist(key_pts, curve) > 0.004] + [0, 0, pk.dz]
     why = tp._W["why"] = collections.Counter()
-    ways = [(l, y, t) for l in PLAN["lean"] for y in PLAN["yaw"] for t in PLAN["theta"]]
-    for k, (lean, yaw, th) in enumerate(ways):
+    ways = [(d, l, y, t) for d in depths for l in PLAN["lean"] for y in PLAN["yaw"] for t in PLAN["theta"]]
+    for k, (depth, lean, yaw, th) in enumerate(ways):            # depth 3 mm after 5: as held (eval.json), 2 mm higher
         g = dict(theta=th, yaw=yaw, lean=lean, depth=depth, open=PLAN["open"], shift=PLAN["shift"], F=PLAN["F"])
         p = centre_pose(ring, g, P.base)
         if p is None or p[4]["low_z"] < REAL_FLOOR:
