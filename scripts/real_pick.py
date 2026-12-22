@@ -18,8 +18,15 @@ arm holds its last target).
     python real_pick.py --hook 3,4 --dry-hang ../real/pick/1221_1514   # hang plans for a recorded pick, no arm
     python real_pick.py --hook-check 4,5,6                        # empty hand: the hook tips measured close up (clicks)
     python real_pick.py --obj keychain                            # another key: SAM3 "keychain" in the overview
+    python real_pick.py --flat-floor 3                            # a ring within 30 deg of flat: the corner-first pinch
+
+A ring lying within 30 deg of flat (axis more than FLAT_ELEV up) gets key_pinch_bench.py's corner-first pinch instead
+(2026-12-22): the hand turned about its closing axis so one finger corner goes inside the ring, a light 5 N squeeze,
+lifted straight up so the ring turns about the wire and stands between the pads; the bench's scorer for ball-joint
+keys orders the candidates. The standing-ring pinch is the fallback when none of them passes.
 """
 import argparse
+import collections
 import json
 import os
 import pickle
@@ -35,6 +42,7 @@ import numpy as np
 from scipy.spatial.transform import Rotation as Rot
 
 import key_pick_eval as kpe
+import key_pinch_bench as kpb
 import key_skill as ks
 import loop_fit as lf
 import loop_hang as lh
@@ -48,6 +56,8 @@ SCORER = ROOT / "data/loops/grasp_scorer_loop.pkl"
 INSERT_SCORER = ROOT / "data/loops/insert_scorer.pkl"   # loop_hang_eval branch K's (chain17: 33 of 89 picked hung)
 HOOK_TIPS = ROOT / "real/scene/1221b/hook_tips.json"   # hook_locate.py: the six tip ends in base_link
 HOOK_CLOSE = ROOT / "real/scene/1221b/hook_tips_close.json"   # --hook-check's close-up tips, used instead where present
+DESK_TOUCH = ROOT / "real/scene/1221b/desk_touch.json"   # --touch's result: the arm goes dz_m lower than the model at
+                                                 # grasp poses, so every grasp is commanded dz_m higher (--dz overrides)
 SAM = (("127.0.0.1", 47123), os.environ.get("REAL2SIM_SAM_KEY", "").encode())
 SPEED, SLOW = 15, 8                              # MOVE J speed (%): free moves, settling after a stream
 DESCEND_S, LIFT_S = 5.0, 4.0                     # the 6 cm descent and lift, each streamed as one motion (s)
@@ -77,6 +87,28 @@ HANG_DEG_S, THREAD_S = 8.0, 3.0                  # carry: mean speed of the fast
 HANG_TRIES = 50                                  # insertions planned in the scorer's order (all 2 + 48 candidates)
 CLOSED = 0.00075                                 # finger travel each side holding the key ring (jaw 1.4-1.5 mm)
 RETREAT = 0.06                                   # after backing out of the loop: this far straight back toward the robot
+FLAT_ELEV = 60.0                                 # deg: a ring axis this far up (the ring within 30 deg of flat) gets the
+                                                 # corner-first pinch (key_pinch_bench: 0.61 of flat rings hang, 0 with
+                                                 # the standing-ring pinch, which finds no candidate on most of them)
+FLAT_SCORER = ROOT / "data/flat_pinch/key_scorer.pkl"   # the bench's ball-key scorer (FEATURES_V1)
+FLAT_F, FLAT_EFFORT = 5.0, 500                   # N per finger it was planned for; gripper effort (0.5 N m ~ 5 N, the
+                                                 # official piper_ros node's least; 40 N rated at 4 N m)
+FLAT_FLOOR = 0.003                               # the finger ends (REAL_TIP) at least this far above the
+                                                 # desk (bench, 47 flat rings R <= 11.5 mm: 0.3-1 mm 0.57, 2-3 mm 0.43-0.47,
+                                                 # 4 mm 0.34 hang); --flat-floor
+FLAT_WIRE, FLAT_COILS, FLAT_BODY_HZ = 0.0006, 2, 0.004   # the key ring as the scorer sees it (not measured: the user
+                                                 # ruled out fitting the key's own numbers)
+FLAT_TRIES = 300                                 # candidates tried in the scorer's order
+FLAT_LIFT = 0.06                                 # straight up after the squeeze (m)
+REAL_TIP = 0.135                                 # link6 z of the real finger ends: the model's finger boxes end there
+                                                 # and project onto the real tips in the wrist photos (1222_1357
+                                                 # 01_look, v 483 vs 482 px); the bench's 140 mm was the mesh's
+TOUCH_TOP, TOUCH_MAX, TOUCH_STEP = 0.015, 0.014, 0.001   # --touch: from this far above a plan's bottom to this far
+                                                 # below it, straight down in steps (m)
+TOUCH_NM, TOUCH_DEG = 0.4, 0.25                  # contact: J2 or J3 torque this far (N m) toward 0 from the median
+                                                 # of the last free steps (the desk takes load off; 1222_1416: free
+                                                 # steps scatter +-0.15 and J3 jumped 0.35-0.44 AWAY from 0 in the
+                                                 # air, stiction), or a joint's settled error changed by this (deg)
 HOOK_LOOKS = ((0.08, 0), (0.08, -15), (0.08, 15), (0.11, 0))   # hook check: TCP this far from the tip (m), gripper axis
                                                  # deg down at it (look_poses; the camera sits ~9.5 cm behind the TCP)
 HOOK_BASELINE = 0.06                             # the two views' TCPs apart across the line of sight (m)
@@ -356,6 +388,17 @@ class Robot:
         self.p.GripperCtrl(0, 1000, 0x02, 0)
         self.p.GripperCtrl(0, 1000, 0x01, 0)
 
+    def effort(self, secs=0.2):
+        """Joint torques (N m) from the high-speed feedback (motor current times the SDK's fixed coefficient): mean
+        and spread over secs, and that feedback's rate (Hz)."""
+        t_end, s = time.time() + secs, []
+        while time.time() < t_end:
+            h = self.p.GetArmHighSpdInfoMsgs()
+            s.append([getattr(h, f"motor_{i}").effort for i in range(1, 7)])
+            time.sleep(0.005)
+        s = np.array(s, float) / 1000
+        return s.mean(0), s.std(0), h.Hz
+
     def grip(self, width_um, effort=EFFORT, secs=1.2):
         t_end = time.time() + secs
         while time.time() < t_end:
@@ -484,6 +527,10 @@ class Pick:
         self.dry_dir = a.dry_hang
         self.check = [int(k) for k in a.hook_check.split(",")] if a.hook_check else []
         self.obj = a.obj
+        self.flat_clf = pickle.load(open(FLAT_SCORER, "rb"))
+        self.touch_dir = a.touch
+        self.dz = (a.dz / 1000 if a.dz is not None
+                   else json.load(open(DESK_TOUCH))["dz_m"] if DESK_TOUCH.exists() and not a.touch else 0.0)
         if not self.dry:                                         # --dry-hang too: no arm, camera or SAM3
             self.sam = pc.Sam3Client(*SAM)
             self.robot, self.cam = Robot(a.can), Camera()
@@ -668,15 +715,89 @@ class Pick:
 
     # --- step 3: grasp ------------------------------------------------------------------------------------------------
     def grasp(self, F, desk_z=0.0):
+        """kpe.choose with the ring, the key's points and the desk self.dz higher (desk_touch.json: at grasp poses the
+        real arm goes that much lower than the model), so IK, the floor and the scorer all see the raised hand;
+        floor: the fingers' lowest point above the real desk."""
         q = self.now()
         self.P.set_q(q)
-        plan = kpe.choose(self.P.arm, F["c"], F["n"], q, desk_z, fob="seen", curve=F["P"])
+        up, key = self.dz * ks.Z, kpe.W["key_pts"]
+        kpe.W["key_pts"] = None if key is None else key + up
+        try:
+            plan = kpe.choose(self.P.arm, F["c"] + up, F["n"], q, desk_z + self.dz, fob="seen", curve=np.asarray(F["P"]) + up)
+        finally:
+            kpe.W["key_pts"] = key
         if plan is None:
             return None
         q_up, down = plan
         ok, (low, what) = self.P.path_ok(down, need=0.004, fingers=False)
         return dict(q_up=q_up, down=down, score=self.P.arm.score, rim_turn=self.P.arm.rim_turn, cand=self.P.arm.candidate,
-                    ok=ok, low=low, what=what, floor=self.P.arm.finger_floor(down[-1]))
+                    ok=ok, low=low, what=what, floor=self.P.arm.finger_floor(down[-1]) - self.dz, dz=self.dz)
+
+    def flat_grasp(self, F, c0):
+        """A ring within 30 deg of flat: key_pinch_bench's corner-first pinch at FLAT_F, its candidates in the bench
+        scorer's order, the first that IK reaches 6 cm back along its approach and straight down, whose true finger
+        ends (REAL_TIP, put where the bench's 140 mm ends were) stay FLAT_FLOOR above the desk, whose open finger boxes miss the key's points
+        off the ring, and whose straight lift is reachable; None otherwise (why: self.flat_why)."""
+        P, arm = self.P, self.P.arm
+        c, n = np.asarray(F["c"], float), np.asarray(F["n"], float)
+        n = n if n[2] >= 0 else -n
+        dv = np.asarray(F["P"]) - c
+        dv -= np.outer(dv @ n, n)
+        R = float(np.median(np.linalg.norm(dv, axis=1)))
+        h = np.asarray(c0, float) - c
+        h -= (h @ n) * n
+        att = c + R * h / max(np.linalg.norm(h), 1e-9)          # the wire's point toward the key's body
+        ring = (c, n, R, FLAT_WIRE, FLAT_COILS, att)
+        kpb.FLOOR_Z, kpb.fp.TIP = FLAT_FLOOR, REAL_TIP
+        cands = [(g, p) for g in kpb.grid(FLAT_F, ("level", "ring")) for p in [kpb.pose(ring, g)] if p is not None]
+        self.flat_why = collections.Counter(planned=len(cands))
+        if not cands:
+            return None
+        sc = self.flat_clf.predict_proba(kpb.X([dict(p[4], body_hz=FLAT_BODY_HZ) for _, p in cands], kpb.FEATURES_V1))[:, 1]
+        key = kpe.W.get("key_pts")
+        if key is not None and len(key):                         # the body's points, not the ring's own pixels
+            kv = key - c
+            off = np.linalg.norm(kv - np.outer(kv @ n, n), axis=1)
+            key = key[off > R + 0.004]
+        q = self.now()
+        P.set_q(q)
+        seeds = [q, arm.home]
+        for k in np.argsort(-sc)[:FLAT_TRIES]:
+            g, (org, Rh, _, o, f) = cands[k]
+            tcp = org + Rh @ [0, 0, hang.TCP] + self.dz * ks.Z     # commanded dz higher (desk_touch.json)
+            above = tcp - 0.06 * Rh[:, 2]
+            for s_ in seeds:
+                q_up, ok = arm.ik(above, Rh, s_, 1000, check=False)
+                if ok:
+                    break
+            else:
+                self.flat_why["ik"] += 1
+                continue
+            try:
+                down = arm.line(above, Rh, tcp, Rh, q_up)
+                lift = arm.line(tcp, Rh, tcp + [0, 0, FLAT_LIFT], Rh, down[-1])
+            except AssertionError:
+                self.flat_why["line"] += 1
+                continue
+            P.fingers(o)
+            boxes = arm.boxes(down[-1], arm.finger_geoms)
+            P.fingers(hang.OPEN)
+            if key is not None and len(key) and any(np.all(np.abs((key + self.dz * ks.Z - bc) @ Rb) < hb + 0.001, axis=1).any()
+                                                    for bc, Rb, hb in boxes):
+                self.flat_why["key"] += 1
+                continue
+            if any(self.P.check_enc(x)[1] for x in (*down, *lift)):
+                self.flat_why["limits"] += 1
+                continue
+            ok, (low, what) = P.path_ok(list(down) + list(lift), need=0.004, fingers=False)
+            if not ok:
+                self.flat_why["desk"] += 1
+                continue
+            return dict(flat=True, q_up=q_up, down=down, lift=lift, open_um=int(round(2 * o * 1e6)), score=float(sc[k]),
+                        rim_turn=f"theta {g['theta']} {g['mode']} alpha {g['alpha']} s_c {g['s_c'] * 1e3:.0f} dr {g['dr'] * 1e3:.1f} "
+                                 f"depth {g['depth'] * 1e3:.1f}",
+                        cand=int(k), ok=ok, low=low, what=what, floor=float(f["low_z"]), ring_r=R, g=g, dz=self.dz)
+        return None
 
     def draw_plan(self, views, g):
         img, cam = views[-1][0].copy(), views[-1][1]
@@ -1135,6 +1256,81 @@ class Pick:
         P.fingers(hang.OPEN)
 
     # --- the run ------------------------------------------------------------------------------------------------------
+    # --- desk touch: where the fingers really meet the desk at a run's grasp poses ----------------------------------
+    def touch(self, run_dir, q_ov):
+        """At each plan_*.json grasp of a pick run (the key moved away): the fingers, open as in the grasp, from
+        TOUCH_TOP above the plan's bottom straight down to TOUCH_MAX below it in TOUCH_STEP steps, each settled; contact
+        = J2 or J3 torque moved toward 0 (load off) from the median of the last 5 free steps by max(TOUCH_NM, 3 x their
+        spread), or a joint's settled error changed by TOUCH_DEG (blocked). Then back to the top and the plan's q_up. Writes touch.json: the model's
+        lowest finger point (desk frame) at contact, against plan["floor"], where the plan put it."""
+        P, rows = self.P, []
+        for f in sorted(Path(run_dir).glob("plan_*.json")):
+            pl = json.load(open(f))
+            down = np.array(pl["down"], float)
+            q_bot, q_up = down[-1], np.array(pl["q_up"], float)
+            P.fingers(hang.OPEN)
+            p, R = P.arm.pose(q_bot)
+            q_top, _ = P.arm.ik(p + TOUCH_TOP * ks.Z, R, q_bot, 1000, check=False)
+            try:
+                path = P.arm.line(p + TOUCH_TOP * ks.Z, R, p - TOUCH_MAX * ks.Z, R, q_top, step=TOUCH_STEP)
+            except AssertionError:
+                print(f"{f.stem}: 수직선 IK 실패, 건너뜁니다")
+                continue
+            h = np.array([P.arm.finger_floor(q) for q in path])
+            ok, (low, what) = P.path_ok(list(path), need=0.004, fingers=False)
+            bad = sorted({j for q in path for j in P.check_enc(q)[1]})
+            print(f"{f.stem}: 계획의 손가락 최저 {float(pl['floor']) * 1e3:.1f} mm (지금 모델 {h[0] * 1e3 - TOUCH_TOP * 1e3:.1f}); "
+                  f"{h[0] * 1e3:.0f} -> {h[-1] * 1e3:.0f} mm 를 {len(path) - 1} 걸음, 링크 최저 {low * 1e3:.0f} mm ({what}), 한계 밖 {bad}")
+            if not ok or bad or self.dry:
+                continue
+            if ask(f"{f.stem} 자세에서 책상을 더듬습니다 (키는 치워 두세요): 열린 손가락을 모델 높이 {h[0] * 1e3:.0f} mm 에서 "
+                   f"1 mm 씩 최대 {h[-1] * 1e3:.0f} mm 까지 내리고, J2/J3 토크가 튀거나 관절이 막히면 멈춥니다. "
+                   "누르는 게 보이면 Ctrl-C.") != "y":
+                continue
+            self.move(q_up)
+            self.move(path[0], speed=SLOW)
+            time.sleep(0.5)
+            e0, sd0, hz = self.robot.effort(1.0)
+            print(f"  출발 {h[0] * 1e3:.1f} mm: 토크 {np.round(e0, 2)} N·m (흔들림 {np.round(sd0, 3)}), 피드백 {hz:.0f} Hz")
+            if hz < 10:
+                print("  토크 피드백이 없습니다: 관절이 막히는 것만 봅니다.")
+            free, errs, trace, hit = [(0, e0)], [], [], None
+            for i in range(1, len(path)):
+                tgt = P.enc_deg(path[i])
+                blocked = False
+                try:
+                    qr = self.robot.go(tgt, SLOW, tol=1.0, timeout=3.0)
+                except RuntimeError:
+                    qr, blocked = self.robot.q(), True
+                time.sleep(0.2)
+                e = self.robot.effort(0.2)[0]
+                err = qr - tgt
+                derr = float(np.abs(err - (np.median(errs[:3], 0) if errs else err))[[1, 2, 4]].max())
+                E = np.array([v[1:3] for _, v in free])[-5:]
+                pred = np.median(E, 0)
+                dev = -np.sign(e0[1:3]) * (e[1:3] - pred)          # > 0: load taken off (toward 0 torque)
+                th = np.maximum(TOUCH_NM, 3 * np.abs(E - pred).max(0)) if len(E) >= 4 else np.full(2, TOUCH_NM)
+                contact = blocked or derr > TOUCH_DEG or (hz >= 10 and bool((dev > th).any()))
+                trace.append(dict(h_mm=float(h[i] * 1e3), torque=e.round(3).tolist(), dev=dev.round(3).tolist(),
+                                  th=th.round(3).tolist(), derr_deg=round(derr, 3), blocked=blocked))
+                print(f"  {h[i] * 1e3:5.1f} mm: J2 {e[1]:+.2f} ({dev[0]:+.2f}/{th[0]:.2f}) J3 {e[2]:+.2f} ({dev[1]:+.2f}/{th[1]:.2f}) "
+                      f"N·m, 관절 오차 변화 {derr:.2f}°" + (" 막힘" if blocked else "") + ("  <- 닿음" if contact else ""), flush=True)
+                if contact:
+                    hit = i
+                    break
+                free.append((i, e))
+                errs.append(err)
+            self.robot.go(P.enc_deg(path[0]), SLOW, tol=0.5)
+            self.move(q_up)
+            rows.append(dict(plan=f.stem, floor_plan_mm=float(pl["floor"]) * 1e3, contact_mm=float(h[hit] * 1e3) if hit else None,
+                             last_free_mm=float(h[hit - 1] * 1e3) if hit else None, start_torque=e0.round(3).tolist(),
+                             torque_sd=sd0.round(4).tolist(), hz=float(hz), q_bot_enc=P.enc_deg(q_bot).round(3).tolist(),
+                             trace=trace))
+            print(f"  -> " + (f"닿음: 모델 높이 {h[hit] * 1e3:.1f} mm (바로 위 {h[hit - 1] * 1e3:.1f} mm 는 비어 있음). 계획은 "
+                              f"{float(pl['floor']) * 1e3:.1f} mm 였으니 실제 손가락은 모델보다 약 {h[hit] * 1e3:.0f} mm 낮게 갑니다."
+                              if hit else "끝까지 닿지 않았습니다."))
+            json.dump(rows, open(self.out / "touch.json", "w"), indent=1)
+
     def run(self):
         P = self.P
         q_ov, Z0 = self.overview_q()
@@ -1145,6 +1341,8 @@ class Pick:
             self.q_dry = np.zeros(6)
             if self.check:
                 return self.dry_hook_check(q_ov)
+            if self.touch_dir:
+                return self.touch(self.touch_dir, q_ov)
             return self.dry_hang(self.dry_dir, q_ov) if self.dry_dir else self.dry_run(q_ov, Z0)
         q_enc = self.robot.q()
         st = self.robot.status()
@@ -1152,6 +1350,13 @@ class Pick:
         if st.ctrl_mode == 0x01 and all(self.robot.p.GetArmEnableStatus()):   # left enabled by an earlier run
             if ask("팔이 이미 enable 되어 있습니다 (CAN 제어). 이 자세에서 이어서 합니다.") != "y":
                 return
+            q = self.now()
+            low = P.arm.finger_floor(q)
+            if low < LINK_CLEAR + 0.01:                           # e.g. a --touch stopped with Ctrl-C at the desk
+                p, R = P.arm.pose(q)
+                if ask(f"손가락이 책상 가까이 (모델 {low * 1e3:.0f} mm) 있습니다: 먼저 4 cm 곧게 올립니다.") != "y":
+                    return
+                self.follow(P.arm.line(p, R, p + [0, 0, 0.04], R, q), LIFT_S)
             self.robot.grip(OPEN_UM)
             self.empty_um = 0
             return self.after_enable(q_ov)
@@ -1180,6 +1385,9 @@ class Pick:
             self.air_test(q_ov)
         if self.check:
             self.hook_check(q_ov)
+            return self.finish()
+        if self.touch_dir:
+            self.touch(self.touch_dir, q_ov)
             return self.finish()
         self.attempts(q_ov)
 
@@ -1227,7 +1435,19 @@ class Pick:
             print(f"링 fit: 중심 {np.round(F['c'] * 1e3).astype(int)} mm, 축 기울기 {elev_deg:.0f}°, RMS {F['rms_px']:.2f} px")
             json.dump({"c0": c0.tolist(), "c": F["c"].tolist(), "n": F["n"].tolist(), "P": F["P"].tolist(), "rms_px": F["rms_px"]},
                       open(self.out / f"fit_{self.n:02d}.json", "w"))
-            g = self.grasp(F)
+            g = None
+            up_deg = 90 - elev_deg                                # the ring's face above the desk
+            print(f"링 모양: 링 면이 책상에서 {up_deg:.0f}° 서 있음 -> "
+                  + (f"누운 링 (≤ {90 - FLAT_ELEV:.0f}°): 모서리 먼저 집기 ({FLAT_F:.0f} N)" if elev_deg >= FLAT_ELEV
+                     else f"선/기운 링 (> {90 - FLAT_ELEV:.0f}°): 링 위에서 양면 집기"))
+            if elev_deg >= FLAT_ELEV:
+                g = self.flat_grasp(F, c0)
+                if g is None:
+                    print(f"  모서리 먼저 집기 후보 없음 {dict(self.flat_why)}: 양면 집기로 찾습니다")
+            if g is None:
+                g = self.grasp(F)
+            if g is not None and self.dz:
+                print(f"  팔이 모델보다 {self.dz * 1e3:.1f} mm 낮게 가므로 (desk touch) 그만큼 올린 손으로 찾은 계획입니다.")
             if g is None:
                 out = (F["c"] - P.base)[:2] / np.linalg.norm((F["c"] - P.base)[:2])
                 facing = abs(F["n"][:2] @ out) / max(np.linalg.norm(F["n"][:2]), 1e-9) > 0.7
@@ -1238,20 +1458,28 @@ class Pick:
             self.draw_plan(views, g)
             json.dump({k: (np.asarray(v).tolist() if isinstance(v, np.ndarray) else v) for k, v in g.items()},
                       open(self.out / f"plan_{self.n:02d}.json", "w"), default=str)
-            print(f"grasp: scorer {g['score']:.2f}, rim/turn/tilt {g['rim_turn']}, 손가락 최저 {g['floor'] * 1e3:.1f} mm, "
-                  f"내려가는 길 최저 {g['low'] * 1e3:.0f} mm ({g['what']})")
+            print(f"grasp{' (누운 링, 모서리 먼저)' if g.get('flat') else ''}: scorer {g['score']:.2f}, {g['rim_turn']}, "
+                  f"손가락 최저 {g['floor'] * 1e3:.1f} mm, 내려가는 길 최저 {g['low'] * 1e3:.0f} mm ({g['what']})")
             if not g["ok"]:
                 print("내려가는 길에서 팔이나 카메라가 책상에 너무 가깝습니다: 포기합니다.")
                 continue
             if ask("집기 위 6 cm 지점으로 갑니다.") != "y":
                 continue
             self.move(g["q_up"])
-            if ask(f"6 cm 를 {DESCEND_S:.0f}초에 이어서 내려가 그리퍼를 닫고 {LIFT_S:.0f}초에 올라옵니다.") != "y":
+            flat = bool(g.get("flat"))
+            if flat:
+                print(f"그리퍼를 {g['open_um'] / 1000:.0f} mm 로 맞춥니다 (bench 의 손가락 간격).")
+                self.robot.grip(g["open_um"])
+            if ask(f"6 cm 를 {DESCEND_S:.0f}초에 이어서 내려가 그리퍼를 닫고"
+                   + (f" (effort {FLAT_EFFORT / 1000:.1f} N·m, 약 {FLAT_F:.0f} N) {FLAT_LIFT * 100:.0f} cm 곧게" if flat else "")
+                   + f" {LIFT_S:.0f}초에 올라옵니다.") != "y":
+                if flat:
+                    self.robot.grip(OPEN_UM)
                 continue
             self.follow(g["down"], DESCEND_S)
-            w = self.robot.grip(0, secs=1.5)
+            w = self.robot.grip(0, effort=FLAT_EFFORT if flat else EFFORT, secs=1.5)
             print(f"닫음: 그리퍼 폭 {w / 1000:.2f} mm")
-            self.follow(g["down"][::-1], LIFT_S)
+            self.follow(g["lift"] if flat else g["down"][::-1], LIFT_S)
             time.sleep(1.0)
             w = self.robot.width_um()
             held = w > self.empty_um + EMPTY_UM
@@ -1259,7 +1487,10 @@ class Pick:
             img, _, name = self.capture("after")
             show(img)
             json.dump({"jaw_um": int(w), "held_by_jaw": bool(held)}, open(self.out / f"{name}_result.json", "w"))
-            if held and self.hooks and self.hang(F, g, c0, q_ov):
+            if flat:
+                print("누운 링 집기 뒤에는 손 안 링 모양이 걸기 모델과 달라서 걸지 않습니다.")
+            elif held and self.hooks and self.hang(dict(F, c=F["c"] + self.dz * ks.Z, P=np.asarray(F["P"]) + self.dz * ks.Z),
+                                                   g, c0, q_ov):              # the ring where the raised hand took it
                 continue
             if ask("그리퍼를 열어 키를 내려놓습니다 (약 6 cm 높이).") == "y":
                 self.robot.grip(OPEN_UM)
@@ -1313,6 +1544,7 @@ class Pick:
 
 
 def main():
+    global FLAT_FLOOR
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=str(ROOT / "real/pick" / time.strftime("%m%d_%H%M")))
     ap.add_argument("--can", default="can0")
@@ -1323,10 +1555,16 @@ def main():
     ap.add_argument("--hook", default="", help="hang a held key on the first of these hooks with a plan (e.g. 3,4)")
     ap.add_argument("--dry-hang", default="", help="a pick run folder: hang plans for its last fit and plan, no arm")
     ap.add_argument("--hook-check", default="", help="empty hand: measure these hooks' tips close up (e.g. 4,5,6)")
+    ap.add_argument("--flat-floor", type=float, default=FLAT_FLOOR * 1e3,
+                    help="mm: a flat ring's corner-first pinch keeps the finger ends (135 mm) this far above the desk")
+    ap.add_argument("--touch", default="", help="a pick run folder: feel the desk at its grasp poses (key moved away)")
+    ap.add_argument("--dz", type=float, default=None,
+                    help="mm: command every grasp this much higher (default: desk_touch.json's dz_m, else 0)")
     ap.add_argument("--obj", default=kpe.KEY_TEXT, help='SAM3 prompt for the object in the overview (1221_1836, a house '
                     'key: "keychain" 0.44-0.91 where "key fob" gave 0.05-0.79)')
     a = ap.parse_args()
     hang.TCP += a.tip / 1000
+    FLAT_FLOOR = a.flat_floor / 1000
     pk = Pick(a)
     try:
         pk.run()

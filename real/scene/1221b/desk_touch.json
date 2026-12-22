@@ -1,0 +1,5 @@
+{
+  "dz_m": 0.010,
+  "how": "real_pick.py --touch ../real/pick/1222_1357 (run 1222_1421, plan_05 grasp pose of 1222_1357 attempt 1, key moved away): open fingers stepped down 1 mm at a time from model height 23 mm; the user stopped it with Ctrl-C at model 9.5 mm, and the wrist photo there (real/pick/1222_1421/stop_9p5mm.png) shows both fingertips meeting their shadows on the desk. J2/J3 torque did not detect the light touch (moves of 0.1-0.3 N m from stiction at every step). The paper corners put the desk under the wrist camera at z 0 to +1.4 mm near the key, so the arm goes about 8.6-10 mm lower than the model at grasp poses; dz 10 mm errs toward the fingers staying higher. 1222_1357 had planned the fingers 8.0 and 8.3 mm above the desk: really 1-2 mm into it.",
+  "date": "2026-12-22"
+}
