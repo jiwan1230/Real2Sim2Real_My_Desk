@@ -1,0 +1,1174 @@
+[
+ {
+  "run": "1221_1514",
+  "fit": 4,
+  "tip": 0.0,
+  "elev": 5,
+  "facing": 0.9,
+  "dist_mm": 385,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 0,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 900,
+   "plates clear": 896,
+   "IK above": 49,
+   "line down": 23,
+   "floor": 23,
+   "desk on the way down": 17,
+   "move to the top": 17
+  },
+  "expanded_s": 28,
+  "expanded_by_tip": {
+   "0.0": 6,
+   "2.0": 6,
+   "4.0": 5
+  },
+  "expanded_by_tilt": {
+   "0": 0,
+   "20": 0,
+   "-20": 3,
+   "40": 0,
+   "-40": 14
+  },
+  "expanded_rims": [
+   70,
+   81
+  ]
+ },
+ {
+  "run": "1221_1514",
+  "fit": 7,
+  "tip": 0.0,
+  "elev": 26,
+  "facing": 0.23,
+  "dist_mm": 382,
+  "real_plan": true,
+  "real_rim_turn": [
+   -14,
+   1,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   -14,
+   0.67,
+   0
+  ],
+  "current": {
+   "generated": 24,
+   "plates clear": 24,
+   "IK above": 7,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 1500,
+   "plates clear": 1394,
+   "IK above": 505,
+   "line down": 278,
+   "floor": 220,
+   "desk on the way down": 200,
+   "move to the top": 181
+  },
+  "expanded_s": 45,
+  "expanded_by_tip": {
+   "0.0": 55,
+   "2.0": 59,
+   "4.0": 67
+  },
+  "expanded_by_tilt": {
+   "0": 30,
+   "20": 26,
+   "-20": 69,
+   "40": 10,
+   "-40": 46
+  },
+  "expanded_rims": [
+   -89,
+   -70,
+   -47,
+   -24,
+   -14,
+   -12,
+   2,
+   22
+  ]
+ },
+ {
+  "run": "1221_1530",
+  "fit": 3,
+  "tip": 0.0,
+  "elev": 10,
+  "facing": 0.45,
+  "dist_mm": 395,
+  "real_plan": true,
+  "real_rim_turn": [
+   1,
+   0,
+   30
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   1,
+   0,
+   30
+  ],
+  "current": {
+   "generated": 32,
+   "plates clear": 32,
+   "IK above": 8,
+   "line down": 5,
+   "floor": 5,
+   "desk on the way down": 5,
+   "move to the top": 5
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 2100,
+   "plates clear": 2032,
+   "IK above": 542,
+   "line down": 267,
+   "floor": 183,
+   "desk on the way down": 175,
+   "move to the top": 175
+  },
+  "expanded_s": 65,
+  "expanded_by_tip": {
+   "0.0": 49,
+   "2.0": 58,
+   "4.0": 68
+  },
+  "expanded_by_tilt": {
+   "0": 38,
+   "20": 58,
+   "-20": 18,
+   "40": 48,
+   "-40": 13
+  },
+  "expanded_rims": [
+   -12,
+   1,
+   10,
+   18,
+   29,
+   43,
+   59,
+   71
+  ]
+ },
+ {
+  "run": "1221_1530",
+  "fit": 7,
+  "tip": 0.0,
+  "elev": 5,
+  "facing": 0.81,
+  "dist_mm": 372,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 12,
+   "plates clear": 12,
+   "IK above": 0,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 1440,
+   "plates clear": 1296,
+   "IK above": 155,
+   "line down": 71,
+   "floor": 66,
+   "desk on the way down": 52,
+   "move to the top": 52
+  },
+  "expanded_s": 42,
+  "expanded_by_tip": {
+   "0.0": 16,
+   "2.0": 17,
+   "4.0": 19
+  },
+  "expanded_by_tilt": {
+   "0": 0,
+   "20": 0,
+   "-20": 12,
+   "40": 0,
+   "-40": 40
+  },
+  "expanded_rims": [
+   65,
+   80,
+   82,
+   88
+  ]
+ },
+ {
+  "run": "1221_1530",
+  "fit": 12,
+  "tip": 0.0,
+  "elev": 10,
+  "facing": 0.18,
+  "dist_mm": 378,
+  "real_plan": true,
+  "real_rim_turn": [
+   -19,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   1,
+   0,
+   -15
+  ],
+  "current": {
+   "generated": 26,
+   "plates clear": 26,
+   "IK above": 13,
+   "line down": 6,
+   "floor": 6,
+   "desk on the way down": 6,
+   "move to the top": 6
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 1740,
+   "plates clear": 1666,
+   "IK above": 586,
+   "line down": 278,
+   "floor": 258,
+   "desk on the way down": 256,
+   "move to the top": 256
+  },
+  "expanded_s": 56,
+  "expanded_by_tip": {
+   "0.0": 79,
+   "2.0": 86,
+   "4.0": 91
+  },
+  "expanded_by_tilt": {
+   "0": 77,
+   "20": 52,
+   "-20": 39,
+   "40": 46,
+   "-40": 42
+  },
+  "expanded_rims": [
+   -81,
+   -71,
+   -59,
+   -46,
+   -33,
+   -22,
+   -11,
+   1,
+   16
+  ]
+ },
+ {
+  "run": "1221_1701",
+  "fit": 5,
+  "tip": 0.0,
+  "elev": 13,
+  "facing": 0.94,
+  "dist_mm": 411,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 40,
+   "plates clear": 40,
+   "IK above": 0,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 1800,
+   "plates clear": 1776,
+   "IK above": 45,
+   "line down": 17,
+   "floor": 17,
+   "desk on the way down": 13,
+   "move to the top": 10
+  },
+  "expanded_s": 57,
+  "expanded_by_tip": {
+   "0.0": 3,
+   "2.0": 3,
+   "4.0": 4
+  },
+  "expanded_by_tilt": {
+   "0": 1,
+   "20": 0,
+   "-20": 5,
+   "40": 0,
+   "-40": 4
+  },
+  "expanded_rims": [
+   54,
+   81
+  ]
+ },
+ {
+  "run": "1221_1701",
+  "fit": 10,
+  "tip": 0.0,
+  "elev": 32,
+  "facing": 0.35,
+  "dist_mm": 433,
+  "real_plan": true,
+  "real_rim_turn": [
+   23,
+   1,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   23,
+   1,
+   0
+  ],
+  "current": {
+   "generated": 32,
+   "plates clear": 32,
+   "IK above": 8,
+   "line down": 5,
+   "floor": 5,
+   "desk on the way down": 5,
+   "move to the top": 5
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 1500,
+   "plates clear": 1438,
+   "IK above": 466,
+   "line down": 262,
+   "floor": 200,
+   "desk on the way down": 175,
+   "move to the top": 175
+  },
+  "expanded_s": 47,
+  "expanded_by_tip": {
+   "0.0": 53,
+   "2.0": 58,
+   "4.0": 64
+  },
+  "expanded_by_tilt": {
+   "0": 56,
+   "20": 53,
+   "-20": 12,
+   "40": 51,
+   "-40": 3
+  },
+  "expanded_rims": [
+   -24,
+   1,
+   16,
+   23,
+   28,
+   30,
+   38,
+   53,
+   78
+  ]
+ },
+ {
+  "run": "1221_1707",
+  "fit": 5,
+  "tip": 0.0,
+  "elev": 4,
+  "facing": 0.97,
+  "dist_mm": 377,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 16,
+   "plates clear": 16,
+   "IK above": 0,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 570,
+   "plates clear": 570,
+   "IK above": 1,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "expanded_s": 17,
+  "expanded_by_tip": {
+   "0.0": 0,
+   "2.0": 0,
+   "4.0": 0
+  },
+  "expanded_by_tilt": {
+   "0": 0,
+   "20": 0,
+   "-20": 0,
+   "40": 0,
+   "-40": 0
+  },
+  "expanded_rims": []
+ },
+ {
+  "run": "1221_1707",
+  "fit": 11,
+  "tip": 0.0,
+  "elev": 2,
+  "facing": 0.36,
+  "dist_mm": 383,
+  "real_plan": true,
+  "real_rim_turn": [
+   1,
+   0,
+   15
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   1,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 810,
+   "plates clear": 808,
+   "IK above": 208,
+   "line down": 95,
+   "floor": 72,
+   "desk on the way down": 70,
+   "move to the top": 66
+  },
+  "expanded_s": 26,
+  "expanded_by_tip": {
+   "0.0": 19,
+   "2.0": 24,
+   "4.0": 23
+  },
+  "expanded_by_tilt": {
+   "0": 8,
+   "20": 18,
+   "-20": 9,
+   "40": 12,
+   "-40": 19
+  },
+  "expanded_rims": [
+   -17,
+   -7,
+   1,
+   10,
+   21,
+   36,
+   51,
+   64,
+   74,
+   81
+  ]
+ },
+ {
+  "run": "1221_1710",
+  "fit": 3,
+  "tip": 0.0,
+  "elev": 2,
+  "facing": 0.02,
+  "dist_mm": 295,
+  "real_plan": true,
+  "real_rim_turn": [
+   27,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   27,
+   0,
+   0
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 8,
+   "line down": 4,
+   "floor": 4,
+   "desk on the way down": 4,
+   "move to the top": 4
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 960,
+   "plates clear": 960,
+   "IK above": 195,
+   "line down": 70,
+   "floor": 58,
+   "desk on the way down": 58,
+   "move to the top": 56
+  },
+  "expanded_s": 31,
+  "expanded_by_tip": {
+   "0.0": 17,
+   "2.0": 17,
+   "4.0": 22
+  },
+  "expanded_by_tilt": {
+   "0": 18,
+   "20": 6,
+   "-20": 16,
+   "40": 6,
+   "-40": 10
+  },
+  "expanded_rims": [
+   -22,
+   1,
+   19,
+   30,
+   31,
+   32,
+   34,
+   46,
+   65,
+   85
+  ]
+ },
+ {
+  "run": "1221_1723",
+  "fit": 3,
+  "tip": 0.0,
+  "elev": 0,
+  "facing": 0.01,
+  "dist_mm": 293,
+  "real_plan": true,
+  "real_rim_turn": [
+   26,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   26,
+   0,
+   0
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 7,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 450,
+   "plates clear": 450,
+   "IK above": 152,
+   "line down": 50,
+   "floor": 50,
+   "desk on the way down": 50,
+   "move to the top": 48
+  },
+  "expanded_s": 16,
+  "expanded_by_tip": {
+   "0.0": 16,
+   "2.0": 16,
+   "4.0": 16
+  },
+  "expanded_by_tilt": {
+   "0": 15,
+   "20": 9,
+   "-20": 12,
+   "40": 6,
+   "-40": 6
+  },
+  "expanded_rims": [
+   -15,
+   2,
+   16,
+   26,
+   33,
+   39,
+   47,
+   59,
+   74
+  ]
+ },
+ {
+  "run": "1221_1727",
+  "fit": 8,
+  "tip": 0.0,
+  "elev": 8,
+  "facing": 0.99,
+  "dist_mm": 344,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 16,
+   "plates clear": 16,
+   "IK above": 0,
+   "line down": 0,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 1080,
+   "plates clear": 1056,
+   "IK above": 12,
+   "line down": 3,
+   "floor": 1,
+   "desk on the way down": 1,
+   "move to the top": 1
+  },
+  "expanded_s": 30,
+  "expanded_by_tip": {
+   "0.0": 0,
+   "2.0": 0,
+   "4.0": 1
+  },
+  "expanded_by_tilt": {
+   "0": 0,
+   "20": 0,
+   "-20": 0,
+   "40": 0,
+   "-40": 1
+  },
+  "expanded_rims": [
+   85
+  ]
+ },
+ {
+  "run": "1221_1727",
+  "fit": 13,
+  "tip": 0.0,
+  "elev": 5,
+  "facing": 0.42,
+  "dist_mm": 346,
+  "real_plan": true,
+  "real_rim_turn": [
+   1,
+   0,
+   15
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   1,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 1470,
+   "plates clear": 1444,
+   "IK above": 316,
+   "line down": 143,
+   "floor": 117,
+   "desk on the way down": 114,
+   "move to the top": 114
+  },
+  "expanded_s": 46,
+  "expanded_by_tip": {
+   "0.0": 32,
+   "2.0": 39,
+   "4.0": 43
+  },
+  "expanded_by_tilt": {
+   "0": 9,
+   "20": 12,
+   "-20": 38,
+   "40": 12,
+   "-40": 43
+  },
+  "expanded_rims": [
+   -30,
+   -14,
+   1,
+   16,
+   31,
+   44,
+   56,
+   66,
+   73,
+   80
+  ]
+ },
+ {
+  "run": "1221_1855",
+  "fit": 4,
+  "tip": 0.0,
+  "elev": 66,
+  "facing": 0.18,
+  "dist_mm": 318,
+  "real_plan": false,
+  "real_rim_turn": null,
+  "replay_plan": false,
+  "replay_rim_turn": null,
+  "current": {
+   "generated": 64,
+   "plates clear": 38,
+   "IK above": 4,
+   "line down": 1,
+   "floor": 0,
+   "desk on the way down": 0,
+   "move to the top": 0
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 4800,
+   "plates clear": 2990,
+   "IK above": 403,
+   "line down": 200,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "expanded_s": 76,
+  "expanded_by_tip": {
+   "0.0": 0,
+   "2.0": 0,
+   "4.0": 3
+  },
+  "expanded_by_tilt": {
+   "0": 3,
+   "20": 0,
+   "-20": 0,
+   "40": 0,
+   "-40": 0
+  },
+  "expanded_rims": [
+   0
+  ]
+ },
+ {
+  "run": "1221_1855",
+  "fit": 7,
+  "tip": 0.0,
+  "elev": 4,
+  "facing": 0.33,
+  "dist_mm": 311,
+  "real_plan": true,
+  "real_rim_turn": [
+   22,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   -1,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 1080,
+   "plates clear": 1042,
+   "IK above": 281,
+   "line down": 128,
+   "floor": 111,
+   "desk on the way down": 108,
+   "move to the top": 102
+  },
+  "expanded_s": 35,
+  "expanded_by_tip": {
+   "0.0": 30,
+   "2.0": 35,
+   "4.0": 37
+  },
+  "expanded_by_tilt": {
+   "0": 15,
+   "20": 15,
+   "-20": 30,
+   "40": 10,
+   "-40": 32
+  },
+  "expanded_rims": [
+   -27,
+   -14,
+   -1,
+   11,
+   22,
+   32,
+   41,
+   49,
+   57,
+   66,
+   77
+  ]
+ },
+ {
+  "run": "1221_1855",
+  "fit": 18,
+  "tip": 0.0,
+  "elev": 2,
+  "facing": 0.28,
+  "dist_mm": 361,
+  "real_plan": true,
+  "real_rim_turn": [
+   21,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   1,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 16,
+   "plates clear": 16,
+   "IK above": 9,
+   "line down": 4,
+   "floor": 4,
+   "desk on the way down": 4,
+   "move to the top": 4
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 690,
+   "plates clear": 630,
+   "IK above": 153,
+   "line down": 81,
+   "floor": 80,
+   "desk on the way down": 80,
+   "move to the top": 69
+  },
+  "expanded_s": 21,
+  "expanded_by_tip": {
+   "0.0": 24,
+   "2.0": 22,
+   "4.0": 23
+  },
+  "expanded_by_tilt": {
+   "0": 12,
+   "20": 21,
+   "-20": 10,
+   "40": 13,
+   "-40": 13
+  },
+  "expanded_rims": [
+   -30,
+   -15,
+   1,
+   14,
+   23,
+   29,
+   38,
+   51,
+   69,
+   89
+  ]
+ },
+ {
+  "run": "1221_1855",
+  "fit": 27,
+  "tip": 0.0,
+  "elev": 2,
+  "facing": 0.32,
+  "dist_mm": 340,
+  "real_plan": true,
+  "real_rim_turn": [
+   -1,
+   0,
+   15
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   -1,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 540,
+   "plates clear": 540,
+   "IK above": 154,
+   "line down": 65,
+   "floor": 64,
+   "desk on the way down": 64,
+   "move to the top": 61
+  },
+  "expanded_s": 18,
+  "expanded_by_tip": {
+   "0.0": 19,
+   "2.0": 21,
+   "4.0": 21
+  },
+  "expanded_by_tilt": {
+   "0": 11,
+   "20": 12,
+   "-20": 15,
+   "40": 9,
+   "-40": 14
+  },
+  "expanded_rims": [
+   -16,
+   -1,
+   14,
+   29,
+   43,
+   53,
+   60,
+   64,
+   69,
+   81
+  ]
+ },
+ {
+  "run": "1221_1928",
+  "fit": 4,
+  "tip": 3.0,
+  "elev": 20,
+  "facing": 0.43,
+  "dist_mm": 382,
+  "real_plan": true,
+  "real_rim_turn": [
+   0,
+   0,
+   -30
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   -18,
+   0.67,
+   0
+  ],
+  "current": {
+   "generated": 32,
+   "plates clear": 32,
+   "IK above": 7,
+   "line down": 4,
+   "floor": 4,
+   "desk on the way down": 4,
+   "move to the top": 4
+  },
+  "current_s": 1,
+  "expanded": {
+   "generated": 1950,
+   "plates clear": 1814,
+   "IK above": 609,
+   "line down": 376,
+   "floor": 316,
+   "desk on the way down": 286,
+   "move to the top": 258
+  },
+  "expanded_s": 45,
+  "expanded_by_tip": {
+   "0.0": 82,
+   "2.0": 86,
+   "4.0": 90
+  },
+  "expanded_by_tilt": {
+   "0": 55,
+   "20": 37,
+   "-20": 75,
+   "40": 13,
+   "-40": 78
+  },
+  "expanded_rims": [
+   -87,
+   -68,
+   -53,
+   -40,
+   -28,
+   -18,
+   -9,
+   0,
+   12
+  ]
+ },
+ {
+  "run": "1221_1928",
+  "fit": 15,
+  "tip": 3.0,
+  "elev": 3,
+  "facing": 0.55,
+  "dist_mm": 371,
+  "real_plan": true,
+  "real_rim_turn": [
+   0,
+   0,
+   15
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   0,
+   0,
+   15
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 4,
+   "floor": 4,
+   "desk on the way down": 4,
+   "move to the top": 4
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 990,
+   "plates clear": 988,
+   "IK above": 210,
+   "line down": 98,
+   "floor": 98,
+   "desk on the way down": 88,
+   "move to the top": 88
+  },
+  "expanded_s": 27,
+  "expanded_by_tip": {
+   "0.0": 28,
+   "2.0": 29,
+   "4.0": 31
+  },
+  "expanded_by_tilt": {
+   "0": 12,
+   "20": 16,
+   "-20": 18,
+   "40": 15,
+   "-40": 27
+  },
+  "expanded_rims": [
+   -26,
+   -13,
+   0,
+   13,
+   25,
+   38,
+   51,
+   64,
+   76,
+   87
+  ]
+ },
+ {
+  "run": "1221_1936",
+  "fit": 8,
+  "tip": 3.0,
+  "elev": 4,
+  "facing": 0.05,
+  "dist_mm": 396,
+  "real_plan": true,
+  "real_rim_turn": [
+   23,
+   0,
+   0
+  ],
+  "replay_plan": true,
+  "replay_rim_turn": [
+   23,
+   0,
+   0
+  ],
+  "current": {
+   "generated": 14,
+   "plates clear": 14,
+   "IK above": 6,
+   "line down": 3,
+   "floor": 3,
+   "desk on the way down": 3,
+   "move to the top": 3
+  },
+  "current_s": 0,
+  "expanded": {
+   "generated": 630,
+   "plates clear": 630,
+   "IK above": 186,
+   "line down": 98,
+   "floor": 87,
+   "desk on the way down": 87,
+   "move to the top": 76
+  },
+  "expanded_s": 17,
+  "expanded_by_tip": {
+   "0.0": 24,
+   "2.0": 25,
+   "4.0": 27
+  },
+  "expanded_by_tilt": {
+   "0": 15,
+   "20": 12,
+   "-20": 16,
+   "40": 15,
+   "-40": 18
+  },
+  "expanded_rims": [
+   -19,
+   -1,
+   16,
+   25,
+   31,
+   39,
+   54,
+   75
+  ]
+ }
+]

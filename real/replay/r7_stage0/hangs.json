@@ -1,0 +1,160 @@
+[
+ {
+  "run": "1221_1723",
+  "result": "06_hung_result.json",
+  "fit": 3,
+  "hook": 5,
+  "tip": 0.0,
+  "hung": false,
+  "real_rank": 0,
+  "real_p": 0.816,
+  "shift_mm": null,
+  "replay": {
+   "rank": 0,
+   "p": 0.816,
+   "sign": 1,
+   "fails": {}
+  }
+ },
+ {
+  "run": "1221_1727",
+  "result": "16_hung_result.json",
+  "fit": 13,
+  "hook": 5,
+  "tip": 0.0,
+  "hung": false,
+  "real_rank": 11,
+  "real_p": 0.793,
+  "shift_mm": null,
+  "replay": {
+   "rank": 11,
+   "p": 0.793,
+   "sign": 1,
+   "fails": {
+    "IK": 11
+   }
+  }
+ },
+ {
+  "run": "1221_1855",
+  "result": "10_hung_result.json",
+  "fit": 7,
+  "hook": 5,
+  "tip": 0.0,
+  "hung": false,
+  "real_rank": 4,
+  "real_p": 0.766,
+  "shift_mm": null,
+  "replay": {
+   "rank": 4,
+   "p": 0.766,
+   "sign": -1,
+   "fails": {
+    "IK": 4
+   }
+  }
+ },
+ {
+  "run": "1221_1855",
+  "result": "21_hung_result.json",
+  "fit": 18,
+  "hook": 5,
+  "tip": 0.0,
+  "hung": true,
+  "real_rank": 0,
+  "real_p": 0.815,
+  "shift_mm": null,
+  "replay": {
+   "rank": 0,
+   "p": 0.815,
+   "sign": -1,
+   "fails": {}
+  }
+ },
+ {
+  "run": "1221_1855",
+  "result": "30_hung_result.json",
+  "fit": 27,
+  "hook": 5,
+  "tip": 0.0,
+  "hung": false,
+  "real_rank": 11,
+  "real_p": 0.688,
+  "shift_mm": null,
+  "replay": {
+   "rank": 11,
+   "p": 0.688,
+   "sign": 1,
+   "fails": {
+    "IK": 11
+   }
+  }
+ },
+ {
+  "run": "1221_1928",
+  "result": "09_hung_result.json",
+  "fit": 4,
+  "hook": 5,
+  "tip": 3.0,
+  "hung": true,
+  "real_rank": 0,
+  "real_p": 0.825,
+  "shift_mm": [
+   2.1,
+   -1.4,
+   -1.4
+  ],
+  "replay": {
+   "rank": 0,
+   "p": 0.825,
+   "sign": -1,
+   "fails": {}
+  }
+ },
+ {
+  "run": "1221_1928",
+  "result": "20_hung_result.json",
+  "fit": 15,
+  "hook": 5,
+  "tip": 3.0,
+  "hung": true,
+  "real_rank": 5,
+  "real_p": 0.897,
+  "shift_mm": [
+   1.9,
+   -0.9,
+   0.1
+  ],
+  "replay": {
+   "rank": 5,
+   "p": 0.897,
+   "sign": -1,
+   "fails": {
+    "IK": 5
+   }
+  }
+ },
+ {
+  "run": "1221_1936",
+  "result": "13_hung_result.json",
+  "fit": 8,
+  "hook": 4,
+  "tip": 3.0,
+  "hung": true,
+  "real_rank": 1,
+  "real_p": 0.818,
+  "shift_mm": [
+   3.9,
+   -5.8,
+   1.0
+  ],
+  "replay": {
+   "rank": 1,
+   "p": 0.818,
+   "sign": -1,
+   "fails": {
+    "IK": 1
+   }
+  }
+ }
+]
