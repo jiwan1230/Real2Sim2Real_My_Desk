@@ -1,0 +1,14 @@
+# Python 3.10, versions used on the laptop
+numpy==2.2.6
+scipy==1.15.3
+mujoco==3.17.0
+opencv-python==5.1.0.95
+scikit-learn==1.7.2
+matplotlib==3.10.9
+h5py==3.16.0
+pillow==12.3.0
+pycolmap==4.2.1
+torch==2.12.1
+torchvision==0.27.1
+# GPU machine only (SAM3 server): transformers with Sam3Model; dense MVS: pycolmap-cuda12
+# Real arm only: piper_sdk
